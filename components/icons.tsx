@@ -606,6 +606,27 @@ function BandIcon(props: IconProps) {
   );
 }
 
+function LoafersIcon(props: IconProps) {
+  return (
+    <Plate tone="neutral" shape="square" {...props}>
+      {/* Brown leather loafer, top-left lit like HoMM3 artifact icons */}
+      <path
+        d="M14 36 Q16 28 28 26 L46 28 Q54 30 52 38 Q50 44 40 46 H22 Q14 44 14 36 Z"
+        fill="#6b4423"
+      />
+      <path
+        d="M16 34 Q18 29 28 28 L44 30 Q50 31 49 36 Q48 40 40 41 H24 Q16 40 16 34 Z"
+        fill="#8d5a32"
+      />
+      <path d="M20 31 Q28 29 38 31" fill="none" stroke="#c4a574" strokeWidth="1.2" />
+      <ellipse cx="30" cy="33" rx="7" ry="3.2" fill="#5a3820" />
+      <path d="M24 33 Q30 31 36 33" fill="none" stroke="#a67c52" strokeWidth="0.9" />
+      <path d="M14 38 H52" stroke="#3d2814" strokeWidth="1.4" />
+      <path d="M18 30 L22 28" stroke="#d4b896" strokeWidth="1" strokeLinecap="round" />
+    </Plate>
+  );
+}
+
 function DeckIcon(props: IconProps) {
   return (
     <Plate tone="adventure" shape="square" {...props}>
@@ -806,6 +827,7 @@ const icons = {
   hat: HatIcon,
   sash: SashIcon,
   band: BandIcon,
+  loafers: LoafersIcon,
   deck: DeckIcon,
   pot: PotIcon,
   spellbook: SpellbookIcon,
