@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from "react";
 import { Clickable } from "@/components/clickable";
 import {
+  ChestGlyph,
   DismissGlyph,
   FormationGlyph,
   GameIcon,
@@ -31,7 +32,9 @@ import {
   manaEntry,
   morale,
   primary,
+  questLogButton,
   schools,
+  sideHeroes,
   skills,
   specialty,
   spells,
@@ -214,11 +217,12 @@ export function HeroScreen() {
                   onActivate={showBio}
                 >
                   <ScrollGlyph />
-                  <span>Biography</span>
+                </Clickable>
+                <Clickable entry={questLogButton} className="foot-btn" preview={setHover} open={open}>
+                  <ChestGlyph />
                 </Clickable>
                 <Clickable entry={dismiss} className="foot-btn" preview={setHover} open={open}>
                   <DismissGlyph />
-                  <span>Dismiss Hero</span>
                 </Clickable>
               </div>
             </section>
@@ -268,10 +272,23 @@ export function HeroScreen() {
           </section>
         </div>
 
-        <aside className="side" aria-hidden="true">
-          <span className="banner" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="side-portrait" src={publicPath("/portrait.png")} alt="" />
+        <aside className="side" aria-label="Hero list">
+          <span className="banner" aria-hidden="true" />
+          <div className="side-heroes">
+            {sideHeroes.map((slot) =>
+              slot.filled ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={slot.id}
+                  className="side-portrait"
+                  src={publicPath("/portrait.png")}
+                  alt=""
+                />
+              ) : (
+                <span key={slot.id} className="side-portrait is-empty" />
+              ),
+            )}
+          </div>
         </aside>
         <button
           type="button"

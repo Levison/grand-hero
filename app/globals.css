@@ -475,7 +475,7 @@ button:focus-visible {
 .area-helm { left: 444px; top: 22px; }
 .area-neck { left: 444px; top: 72px; }
 .area-armor { left: 444px; top: 123px; }
-.area-boots { left: 316px; top: 287px; }
+.area-boots { left: 444px; top: 287px; }
 .area-cape { left: 503px; top: 234px; }
 .area-weapon { left: 318px; top: 61px; }
 .area-ringr { left: 366px; top: 61px; }
@@ -485,7 +485,7 @@ button:focus-visible {
 .area-misc2 { left: 334px; top: 185px; }
 .area-misc3 { left: 350px; top: 236px; }
 .area-misc4 { left: 366px; top: 287px; }
-.area-misc5 { left: 316px; top: 287px; }
+.area-misc5 { left: 318px; top: 287px; }
 .area-mach1 { left: 499px; top: 22px; }
 .area-mach2 { left: 545px; top: 22px; }
 .area-mach3 { left: 545px; top: 68px; }
@@ -552,28 +552,23 @@ button:focus-visible {
 
 .foot-btn {
   position: absolute;
-  top: 429px;
+  top: 424px;
   display: flex;
-  flex-direction: row;
   align-items: center;
-  gap: 6px;
-  width: 130px;
-  height: 36px;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
   padding: 0;
   pointer-events: auto;
-  background: none;
-  border: 0;
+  background: #24140e;
+  border: 1px solid #8a6830;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.55);
   color: var(--cream);
-  font-family: var(--font-body), Georgia, serif;
-  font-size: 13px;
-  line-height: 1.05;
-  letter-spacing: 0;
-  text-transform: none;
-  text-align: left;
 }
 
-.foot-btn:first-child { left: 314px; }
-.foot-btn:last-child { left: 454px; }
+.foot-btn:nth-child(1) { left: 338px; }
+.foot-btn:nth-child(2) { left: 408px; }
+.foot-btn:nth-child(3) { left: 478px; }
 
 .foot-btn svg {
   width: 32px;
@@ -737,21 +732,39 @@ button:focus-visible {
 .banner {
   display: block;
   width: 46px;
-  height: 56px;
-  margin: 8px auto 0;
+  height: 40px;
+  margin: 6px auto 4px;
   background:
     linear-gradient(90deg, #6a1018 0 7px, #e6c56a 7px 11px, #f4efe2 11px 20px, #e6c56a 20px 24px, #8b1a22 24px 32px, #e6c56a 32px 36px, #f4efe2 36px);
   clip-path: polygon(0 0, 100% 0, 100% 76%, 50% 100%, 0 76%);
+}
+
+.side-heroes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 0 4px;
 }
 
 .side-portrait {
   display: block;
   width: 48px;
   height: 48px;
-  margin: 12px auto 0;
+  margin: 0;
+  flex: none;
   object-fit: cover;
   object-position: center 20%;
   border: 2px solid #f0d48a;
+  background: #24140e;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.55);
+}
+
+.side-portrait.is-empty {
+  border-color: #6a4018;
+  background:
+    linear-gradient(180deg, rgba(20, 10, 4, 0.55), rgba(60, 36, 20, 0.35)),
+    #2a1810;
 }
 
 .quit {

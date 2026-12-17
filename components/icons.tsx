@@ -246,8 +246,22 @@ export function ScrollGlyph({ className }: IconProps) {
 export function DismissGlyph({ className }: IconProps) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-      <circle cx="24" cy="24" r="12" fill="none" stroke="#e6c56a" strokeWidth="2" />
-      <path d="M16 32 L32 16" stroke="#e6c56a" strokeWidth="2" />
+      <circle cx="24" cy="20" r="7" fill="#e6d3a4" />
+      <path d="M12 40 Q12 28 24 28 Q36 28 36 40 Z" fill="#e6d3a4" />
+      <circle cx="24" cy="24" r="14" fill="none" stroke="#e6c56a" strokeWidth="2.2" />
+      <path d="M14 34 L34 14" stroke="#c4552a" strokeWidth="2.4" />
+    </svg>
+  );
+}
+
+export function ChestGlyph({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+      <rect x="10" y="20" width="28" height="18" rx="2" fill="#8a6830" stroke="#e6c56a" strokeWidth="1.4" />
+      <path d="M10 26 H38" stroke="#e6c56a" strokeWidth="1.4" />
+      <rect x="14" y="14" width="20" height="8" rx="1" fill="#c6a15a" stroke="#e6c56a" strokeWidth="1.2" />
+      <circle cx="24" cy="30" r="2.2" fill="#f0d48a" />
+      <rect x="22.5" y="30" width="3" height="6" fill="#f0d48a" />
     </svg>
   );
 }
