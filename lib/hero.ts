@@ -1,3 +1,4 @@
+import { gameArtifacts, gameSkills } from "@/lib/game";
 import type {
   Entry,
   Numbered,
@@ -37,8 +38,10 @@ const knowledgeBase = 7;
 const attackBonus = 1;
 const defenseBonus = 1;
 const knowledgeBonus = 1;
-const moraleValue = 3;
-const luckValue = 1;
+/** Leather belt + wedding band. The helm uses the Sea Captain's Hat relic effect. */
+const moraleValue = 2;
+/** No equipped item grants luck. The cape uses the Ambassador's Sash effect. */
+const luckValue = 0;
 
 const attack = attackBase + attackBonus;
 const defense = defenseBase + defenseBonus;
@@ -138,21 +141,19 @@ export const morale: Numbered = {
   icon: "morale",
   value: moraleValue,
   hover: `Morale +${moraleValue}. Good morale may grant an extra action.`,
-  rule: `Morale +${moraleValue}. Positive morale can let a creature act again in a round. Factors: Leather Belt +1, Sea Captain's Hat +1, Wedding Band +1.`,
-  story:
-    "A belt, a captain's hat, and a plain band. Each is a small thing, and the heart they give is the same size.",
+  rule: `Morale +${moraleValue}. Positive morale can let a creature act again in a round. Factors: Leather Belt +1, Wedding Band +1.`,
+  story: "A belt and a plain band. Each is a small thing, and the heart they give is the same size.",
 };
 
 export const luck: Numbered = {
   id: "luck",
-  title: `Luck +${luckValue}`,
+  title: `Luck ${luckValue}`,
   caption: "Luck",
   icon: "luck",
   value: luckValue,
-  hover: `Luck +${luckValue}. Good luck may deal maximum damage.`,
-  rule: `Luck +${luckValue}. Positive luck can let a creature deal maximum damage. Factors: Ambassador's Sash +1.`,
-  story:
-    "The sash is what moves luck off zero. The Canasta Deck would add another 1, if a slot held it. The deck stays in the backpack.",
+  hover: `Luck ${luckValue}. Nothing worn raises it. Good luck may deal maximum damage.`,
+  rule: `Luck ${luckValue}. Positive luck can let a creature deal maximum damage. Nothing equipped grants it. The Canasta Deck would give Luck +1 in a miscellaneous slot. The deck stays in the backpack.`,
+  story: "Nothing on him raises luck. The deck would, if a slot held it. The deck stays in the backpack.",
 };
 
 export const skills: Skill[] = [
@@ -163,8 +164,8 @@ export const skills: Skill[] = [
     level: "Advanced",
     tone: "earth",
     icon: "earth",
-    hover: "Advanced Earth Magic casts earth spells at advanced effect.",
-    rule: "Earth spells are cast at the advanced level.",
+    hover: `${gameSkills.earthMagic.level} ${gameSkills.earthMagic.name}. ${gameSkills.earthMagic.short}`,
+    rule: gameSkills.earthMagic.effect,
     story:
       "A sailor's second school. Stone, soil, and the ground he came home to. The trowel in his weapon hand is the same idea, smaller, and he uses that one more often.",
   },
@@ -188,8 +189,8 @@ export const skills: Skill[] = [
     level: "Expert",
     tone: "magic",
     icon: "wisdom",
-    hover: "Expert Wisdom allows spells of the fifth level.",
-    rule: "The hero can learn spells of every level, including the fifth.",
+    hover: `${gameSkills.wisdom.level} ${gameSkills.wisdom.name}. ${gameSkills.wisdom.short}`,
+    rule: gameSkills.wisdom.effect,
     story:
       "Implosion is in the book because of this. Most days the book opens nearer the front, on Shield, Slow, and Stone Skin.",
   },
@@ -200,8 +201,8 @@ export const skills: Skill[] = [
     level: "Advanced",
     tone: "adventure",
     icon: "learning",
-    hover: "Advanced Learning increases experience gained by 10%.",
-    rule: "Experience gained is increased by 10%.",
+    hover: `${gameSkills.learning.level} ${gameSkills.learning.name}. ${gameSkills.learning.short}`,
+    rule: gameSkills.learning.effect,
     story:
       "He did learn a second way of being in a room. The skill is advanced, which leaves room in it. Expert would claim the lesson was finished.",
   },
@@ -212,8 +213,8 @@ export const skills: Skill[] = [
     level: "Advanced",
     tone: "combat",
     icon: "tactics",
-    hover: "Advanced Tactics lets him arrange troops before battle, up to five rows out.",
-    rule: "Before combat he may arrange his troops within five rows of his side. This negates two levels of an enemy hero's Tactics.",
+    hover: `${gameSkills.tactics.level} ${gameSkills.tactics.name}. ${gameSkills.tactics.short}`,
+    rule: gameSkills.tactics.effect,
     story:
       "A watch is an arrangement of people. So is a stance in a ring. He learned both early, and he still sets his own where they can see and be seen.",
   },
@@ -224,9 +225,8 @@ export const skills: Skill[] = [
     level: "Expert",
     tone: "adventure",
     icon: "diplomacy",
-    hover:
-      "Expert Diplomacy: creatures that would flee offer to join, and surrender costs 60% less.",
-    rule: "All wandering creatures that would normally flee offer to join instead. The cost of surrender is reduced by 60%.",
+    hover: `${gameSkills.diplomacy.level} ${gameSkills.diplomacy.name}. ${gameSkills.diplomacy.short}`,
+    rule: gameSkills.diplomacy.effect,
     story:
       "This is the skill his grandchildren would have named first. He settles a room. He would rather a stack come over than be broken.",
   },
@@ -237,8 +237,8 @@ export const skills: Skill[] = [
     level: "Advanced",
     tone: "magic",
     icon: "scholar",
-    hover: "Advanced Scholar trades spells of the third level and below.",
-    rule: "On meeting another hero, each teaches the other any spell of the third level or below that the other does not know.",
+    hover: `${gameSkills.scholar.level} ${gameSkills.scholar.name}. ${gameSkills.scholar.short}`,
+    rule: gameSkills.scholar.effect,
     story:
       "A father of three has already been in the habit of passing a useful thing on. He does not hoard one.",
   },
@@ -249,8 +249,8 @@ export const skills: Skill[] = [
     level: "Advanced",
     tone: "combat",
     icon: "offense",
-    hover: "Advanced Offense increases hand-to-hand damage by 20%.",
-    rule: "Hand-to-hand damage dealt by the hero's troops is increased by 20%.",
+    hover: `${gameSkills.offense.level} ${gameSkills.offense.name}. ${gameSkills.offense.short}`,
+    rule: gameSkills.offense.effect,
     story:
       "The boxing years. Advanced, on a man his grandchildren met as diplomatic and gentle. The punch is still in the army. It is no longer the whole of him. He was known, once, for being a little fiery.",
   },
@@ -294,8 +294,8 @@ const hat: Entry = {
   title: "Sea Captain's Hat",
   caption: "Captain's Hat",
   icon: "hat",
-  hover: "Sea Captain's Hat. Morale +1.",
-  rule: "Morale +1.",
+  hover: `${gameArtifacts.seaCaptainsHat.name}. ${gameArtifacts.seaCaptainsHat.short}`,
+  rule: gameArtifacts.seaCaptainsHat.effect,
   story:
     "The helm holds a sea captain's hat: a white crown, a black visor, and a gold band. He was a seaman. The hat is the shape of that work, not a rank.",
 };
@@ -305,10 +305,10 @@ const sash: Entry = {
   title: "Ambassador's Sash",
   caption: "Ambassador's Sash",
   icon: "sash",
-  hover: "Ambassador's Sash. Luck +1.",
-  rule: "Luck +1.",
+  hover: `${gameArtifacts.ambassadorsSash.name}. ${gameArtifacts.ambassadorsSash.short}`,
+  rule: gameArtifacts.ambassadorsSash.effect,
   story:
-    "It sits in the cape slot, which was built for a cloak. This one is an ambassador's sash, blue with a gold edge. Diplomacy is already the skill. The sash is the part you can see.",
+    "It sits in the cape slot, which was built for a cloak. This one is an ambassador's sash, red with a gold edge. Diplomacy is already the skill. The sash is the part you can see, and what it changes is the price of giving up.",
 };
 
 const band: Entry = {
@@ -359,19 +359,20 @@ export const spellbook: Entry = {
   title: "Spell Book",
   caption: "Spell Book",
   icon: "spellbook",
-  hover: "Spell Book. Earth spells, cast at advanced effect. Click to open.",
-  rule: "A book of the earth school. Advanced Earth Magic casts them at advanced effect. Expert Wisdom is why a fifth-level page exists.",
+  hover: "Spell Book. Earth spells at the increased effect, and cheaper for the skill. Click to open.",
+  rule: "A book of the earth school. Advanced Earth Magic casts them at the increased effect, and cheaper by the spell's level. Expert Wisdom is why a fifth-level page exists.",
   story:
     "Click opens the book. The pages he actually turns are mostly Shield, Slow, and Stone Skin. Implosion is in the back and stays there.",
 };
 
 function spell(
-  partial: Omit<Spell, "hover" | "school"> & { school?: Spell["school"] },
+  partial: Omit<Spell, "hover" | "school"> & { school?: Spell["school"]; baseCost: number },
 ): Spell {
+  const { baseCost, school, ...rest } = partial;
   return {
-    ...partial,
-    school: partial.school ?? "earth",
-    hover: `${partial.caption}. Level ${partial.level} earth spell, cost ${partial.cost}. Cast at advanced effect.`,
+    ...rest,
+    school: school ?? "earth",
+    hover: `${rest.caption}. Level ${rest.level} earth spell, cost ${rest.cost} (${baseCost} without Earth Magic). Cast at increased effect.`,
   };
 }
 
@@ -382,9 +383,10 @@ export const spells: Spell[] = [
     caption: "Shield",
     icon: "shieldSpell",
     level: 1,
-    cost: 5,
+    cost: 4,
+    baseCost: 5,
     kind: "combat",
-    rule: "Advanced: one allied stack takes 30% less damage from hand-to-hand attacks.",
+    rule: "Advanced: one allied stack takes 30% less damage from hand-to-hand attacks, for one round per point of Spell Power.",
     story: "He puts something of his between the blow and the people beside him.",
   }),
   spell({
@@ -393,9 +395,10 @@ export const spells: Spell[] = [
     caption: "Slow",
     icon: "slow",
     level: 1,
-    cost: 6,
+    cost: 5,
+    baseCost: 6,
     kind: "combat",
-    rule: "Advanced: one enemy stack has its speed halved.",
+    rule: "Advanced: one enemy stack has its speed halved, for one round per point of Spell Power. The new speed is rounded down.",
     story: "The later man does not hurry a fight. He lets it lose its feet.",
   }),
   spell({
@@ -404,7 +407,8 @@ export const spells: Spell[] = [
     caption: "Stone Skin",
     icon: "stone",
     level: 1,
-    cost: 5,
+    cost: 4,
+    baseCost: 5,
     kind: "combat",
     rule: "Advanced: one allied stack gains 6 Defense, for one round per point of Spell Power.",
     story:
@@ -416,7 +420,8 @@ export const spells: Spell[] = [
     caption: "View Earth",
     icon: "viewEarth",
     level: 1,
-    cost: 2,
+    cost: 1,
+    baseCost: 2,
     kind: "adventure",
     rule: "Advanced: reveals every mine and every loose resource on the world view.",
     story: "After the sea, he learned the ground. Where it holds, and where it gives.",
@@ -427,9 +432,10 @@ export const spells: Spell[] = [
     caption: "Quicksand",
     icon: "quicksand",
     level: 2,
-    cost: 8,
+    cost: 6,
+    baseCost: 8,
     kind: "combat",
-    rule: "Advanced: six hidden pits. A stack that steps in one stops for the round.",
+    rule: "Advanced: six hidden pits, for the whole combat. A stack that steps in one stops for the round.",
     story: "Footwork. He knew it in a ring before he knew it as a spell.",
   }),
   spell({
@@ -438,9 +444,10 @@ export const spells: Spell[] = [
     caption: "Anti-Magic",
     icon: "antimagic",
     level: 3,
-    cost: 15,
+    cost: 12,
+    baseCost: 15,
     kind: "combat",
-    rule: "Advanced: for one round per point of Spell Power, one allied stack can be affected only by fifth-level spells.",
+    rule: "Advanced: for one round per point of Spell Power, one allied stack is immune to spells of levels 1 through 4. A fifth-level spell can still land. Harmful spells already on it are lifted. Helpful ones stay.",
     story: "Some arguments he does not let in.",
   }),
   spell({
@@ -449,7 +456,8 @@ export const spells: Spell[] = [
     caption: "Town Portal",
     icon: "portal",
     level: 4,
-    cost: 16,
+    cost: 12,
+    baseCost: 16,
     kind: "adventure",
     rule: "Advanced: he may return to any allied town with no visiting hero. The casting spends 300 movement.",
     story: "The way home. A father of three keeps a road back.",
@@ -460,7 +468,8 @@ export const spells: Spell[] = [
     caption: "Implosion",
     icon: "implosion",
     level: 5,
-    cost: 30,
+    cost: 25,
+    baseCost: 30,
     kind: "combat",
     rule: `Advanced: one enemy stack takes (Power × 75) + 200 damage. At Spell Power ${power}, that is ${implosionDamage}.`,
     story: "The old fire, written at the back of the book. He does not open with it.",
@@ -577,15 +586,15 @@ export const doll: PaperSlot[] = [
 ];
 
 export const machines: PaperSlot[] = [
-  { id: "ballista", kind: "ballista", label: "Ballista", area: "", item: null },
-  { id: "ammo", kind: "ammo", label: "Ammo Cart", area: "", item: null },
-  { id: "tent", kind: "tent", label: "First Aid Tent", area: "", item: null },
-  { id: "catapult", kind: "catapult", label: "Catapult", area: "", item: null },
+  { id: "ballista", kind: "ballista", label: "Ballista", area: "mach1", item: null },
+  { id: "ammo", kind: "ammo", label: "Ammo Cart", area: "mach2", item: null },
+  { id: "tent", kind: "tent", label: "First Aid Tent", area: "mach3", item: null },
+  { id: "catapult", kind: "catapult", label: "Catapult", area: "mach4", item: null },
   {
     id: "book",
     kind: "spellbook",
     label: "Spell Book",
-    area: "",
+    area: "book",
     item: spellbook,
     opensBook: true,
   },

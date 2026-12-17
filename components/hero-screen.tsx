@@ -2,7 +2,14 @@
 
 import { useEffect, useId, useState } from "react";
 import { Clickable } from "@/components/clickable";
-import { GameIcon, SlotMark } from "@/components/icons";
+import {
+  DismissGlyph,
+  FormationGlyph,
+  GameIcon,
+  HeroSilhouette,
+  ScrollGlyph,
+  SlotMark,
+} from "@/components/icons";
 import { Portrait } from "@/components/portrait";
 import {
   army,
@@ -25,7 +32,6 @@ import {
   schools,
   skills,
   specialty,
-  spellbook,
   spells,
 } from "@/lib/hero";
 import type { Entry, PaperSlot, School } from "@/lib/types";
@@ -88,102 +94,131 @@ export function HeroScreen() {
   return (
     <div className="desk">
       <div className="window">
-        <div className="caption">Hero</div>
-        <div className="sheet">
-          <section className="identity">
-            <Portrait preview={setHover} open={open} />
-            <h1 className="name">{hero.name}</h1>
-            <p className="level-line">
-              Level {hero.level} {hero.heroClass}
-            </p>
-            <Clickable entry={specialty} className="specialty" preview={setHover} open={open}>
-              <GameIcon name="specialty" />
-              <span>{specialty.caption}</span>
-            </Clickable>
-            <Clickable entry={experience} className="meter-block" preview={setHover} open={open}>
-              <span className="kicker">Experience</span>
-              <span className="meter" style={{ ["--p" as string]: progress }}>
-                <span />
-              </span>
-              <span className="meter-num">{fmt(hero.experience)}</span>
-            </Clickable>
-            <Clickable entry={manaEntry} className="meter-block" preview={setHover} open={open}>
-              <span className="kicker">Spell points</span>
-              <span className="meter-num">
-                {manaEntry.value}/{manaEntry.value}
-              </span>
-            </Clickable>
-            <div className="stats">
-              {primary.map((stat) => (
-                <Clickable key={stat.id} entry={stat} className="stat" preview={setHover} open={open}>
-                  <GameIcon name={stat.icon!} />
-                  <span className="stat-label">{stat.caption}</span>
-                  <span className="stat-num">{stat.value}</span>
-                </Clickable>
-              ))}
-              <Clickable entry={morale} className="stat" preview={setHover} open={open}>
-                <GameIcon name="morale" />
-                <span className="stat-label">Morale</span>
-                <span className="stat-num">+{morale.value}</span>
-              </Clickable>
-              <Clickable entry={luck} className="stat" preview={setHover} open={open}>
-                <GameIcon name="luck" />
-                <span className="stat-label">Luck</span>
-                <span className="stat-num">+{luck.value}</span>
-              </Clickable>
-            </div>
-          </section>
+        <div className="bezel">
+          <div className="panels">
+            <section className="info-panel">
+              <header className="who">
+                <Portrait preview={setHover} open={open} />
+                <div className="who-copy">
+                  <h1 className="name">{hero.name}</h1>
+                  <p className="level-line">
+                    Level {hero.level} {hero.heroClass}
+                  </p>
+                </div>
+              </header>
 
-          <section className="skills-col">
-            <h2 className="kicker">Secondary skills</h2>
-            <div className="skills">
-              {skills.map((skill) => (
-                <Clickable key={skill.id} entry={skill} className="skill" preview={setHover} open={open}>
-                  <GameIcon name={skill.icon} />
-                  <span className="skill-name">{skill.caption}</span>
-                  <span className="skill-level" data-level={skill.level}>
-                    {skill.level}
+              <div className="primaries">
+                {primary.map((stat) => (
+                  <Clickable key={stat.id} entry={stat} className="primary" preview={setHover} open={open}>
+                    <span className="prim-label">{stat.caption}</span>
+                    <GameIcon name={stat.icon!} />
+                    <span className="prim-num">{stat.value}</span>
+                  </Clickable>
+                ))}
+              </div>
+
+              <div className="info-grid">
+                <Clickable entry={specialty} className="cell" preview={setHover} open={open}>
+                  <GameIcon name="specialty" />
+                  <span className="cell-text">
+                    <span className="cell-kicker">Specialty</span>
+                    <span className="cell-value">{specialty.caption}</span>
                   </span>
                 </Clickable>
-              ))}
-            </div>
-            <h2 className="kicker pack-heading">Backpack</h2>
-            <p className="aside">Carried, not worn. A loose thing grants nothing.</p>
-            <div className="pack">
-              {backpack.map((item, index) => (
-                <SlotButton
-                  key={item?.id ?? `pack-${index}`}
-                  slot={{
-                    id: item?.id ?? `pack-${index}`,
-                    kind: "pack",
-                    label: "Backpack",
-                    area: "",
-                    item,
-                  }}
+                <div className="mood-pair">
+                  <Clickable entry={morale} className="mood" preview={setHover} open={open}>
+                    <GameIcon name="morale" />
+                    <span className="mood-num">+{morale.value}</span>
+                  </Clickable>
+                  <Clickable entry={luck} className="mood" preview={setHover} open={open}>
+                    <GameIcon name="luck" />
+                    <span className="mood-num">{luck.value}</span>
+                  </Clickable>
+                </div>
+                <Clickable entry={experience} className="cell" preview={setHover} open={open}>
+                  <GameIcon name="xp" />
+                  <span className="cell-text">
+                    <span className="cell-kicker">Experience</span>
+                    <span className="cell-value">{fmt(hero.experience)}</span>
+                    <span className="meter" style={{ ["--p" as string]: progress }}>
+                      <span />
+                    </span>
+                  </span>
+                </Clickable>
+                <Clickable entry={manaEntry} className="cell" preview={setHover} open={open}>
+                  <GameIcon name="mana" />
+                  <span className="cell-text">
+                    <span className="cell-kicker">Spell Points</span>
+                    <span className="cell-value">
+                      {manaEntry.value}/{manaEntry.value}
+                    </span>
+                  </span>
+                </Clickable>
+                {skills.map((skill) => (
+                  <Clickable key={skill.id} entry={skill} className="skill" preview={setHover} open={open}>
+                    <GameIcon name={skill.icon} />
+                    <span className="cell-text">
+                      <span className="skill-level" data-level={skill.level}>
+                        {skill.level}
+                      </span>
+                      <span className="skill-name">{skill.caption}</span>
+                    </span>
+                  </Clickable>
+                ))}
+              </div>
+            </section>
+
+            <section className="doll-panel">
+              <div className="doll-stage">
+                <HeroSilhouette className="silhouette" />
+                {doll.map((slot) => (
+                  <SlotButton key={slot.id} slot={slot} preview={setHover} open={open} onBook={showBook} />
+                ))}
+                {machines.map((slot) => (
+                  <SlotButton key={slot.id} slot={slot} preview={setHover} open={open} onBook={showBook} />
+                ))}
+              </div>
+              <div className="backpack">
+                <h2 className="pack-label">Backpack</h2>
+                <p className="aside">Carried, not worn. A loose thing grants nothing.</p>
+                <div className="pack-row">
+                  {backpack.map((item, index) => (
+                    <SlotButton
+                      key={item?.id ?? `pack-${index}`}
+                      slot={{
+                        id: item?.id ?? `pack-${index}`,
+                        kind: "pack",
+                        label: "Backpack",
+                        area: "",
+                        item,
+                      }}
+                      preview={setHover}
+                      open={open}
+                      onBook={showBook}
+                    />
+                  ))}
+                </div>
+              </div>
+              <div className="doll-commands">
+                <Clickable
+                  entry={biographyButton}
+                  className="foot-btn"
                   preview={setHover}
                   open={open}
-                  onBook={showBook}
-                />
-              ))}
-            </div>
-          </section>
+                  onActivate={showBio}
+                >
+                  <ScrollGlyph />
+                  <span>Biography</span>
+                </Clickable>
+                <Clickable entry={dismiss} className="foot-btn" preview={setHover} open={open}>
+                  <DismissGlyph />
+                  <span>Dismiss Hero</span>
+                </Clickable>
+              </div>
+            </section>
+          </div>
 
-          <section className="doll-col">
-            <h2 className="kicker">Equipped</h2>
-            <div className="doll">
-              {doll.map((slot) => (
-                <SlotButton key={slot.id} slot={slot} preview={setHover} open={open} onBook={showBook} />
-              ))}
-            </div>
-            <div className="machines">
-              {machines.map((slot) => (
-                <SlotButton key={slot.id} slot={slot} preview={setHover} open={open} onBook={showBook} />
-              ))}
-            </div>
-          </section>
-
-          <section className="army">
-            <h2 className="kicker">Army</h2>
+          <section className="army-bar">
             <div className="army-row">
               {army.map((stack, index) => {
                 const entry = stack?.entry ?? emptyTroop(index);
@@ -192,49 +227,37 @@ export function HeroScreen() {
                     {stack?.entry.icon ? (
                       <GameIcon name={stack.entry.icon} />
                     ) : (
-                      <SlotMark kind="troop" />
+                      <SlotMark kind="troop" plain />
                     )}
                     {stack ? <span className="count">{stack.count}</span> : null}
-                    {stack?.entry.caption ? (
-                      <span className="slot-caption">{stack.entry.caption}</span>
-                    ) : null}
                   </Clickable>
                 );
               })}
             </div>
+            <div className="formation">
+              <Clickable
+                entry={formations.tight}
+                className={`form-btn${formation === "tight" ? " is-on" : ""}`}
+                preview={setHover}
+                open={open}
+              >
+                <FormationGlyph kind="tight" />
+              </Clickable>
+              <Clickable
+                entry={formations.loose}
+                className={`form-btn${formation === "loose" ? " is-on" : ""}`}
+                preview={setHover}
+                open={open}
+              >
+                <FormationGlyph kind="loose" />
+              </Clickable>
+            </div>
           </section>
-
-          <div className="commands">
-            <Clickable
-              entry={biographyButton}
-              className="game-button"
-              preview={setHover}
-              open={open}
-              onActivate={showBio}
-            >
-              Biography
-            </Clickable>
-            <Clickable
-              entry={spellbook}
-              className="game-button"
-              preview={setHover}
-              open={open}
-              onActivate={showBook}
-            >
-              Spell Book
-            </Clickable>
-            <Clickable entry={formationEntry} className="game-button" preview={setHover} open={open}>
-              Formation: {formation === "tight" ? "Tight" : "Loose"}
-            </Clickable>
-            <Clickable entry={dismiss} className="game-button" preview={setHover} open={open}>
-              Dismiss
-            </Clickable>
-          </div>
         </div>
-      </div>
 
-      <div className="statusbar" aria-live="polite">
-        <p>{line}</p>
+        <div className="statusbar" aria-live="polite">
+          <p>{line}</p>
+        </div>
       </div>
 
       {bookOpen ? (
@@ -344,8 +367,7 @@ function SlotButton({
       open={open}
       onActivate={slot.opensBook ? onBook : undefined}
     >
-      {slot.item?.icon ? <GameIcon name={slot.item.icon} /> : <SlotMark kind={slot.kind} />}
-      {slot.item?.caption ? <span className="slot-caption">{slot.item.caption}</span> : null}
+      {slot.item?.icon ? <GameIcon name={slot.item.icon} /> : <SlotMark kind={slot.kind} plain />}
     </Clickable>
   );
 }

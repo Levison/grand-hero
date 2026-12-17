@@ -162,14 +162,89 @@ const marks: Record<SlotKind, ReactNode> = {
   ),
 };
 
-export function SlotMark({ kind, className }: { kind: SlotKind; className?: string }) {
+export function SlotMark({
+  kind,
+  className,
+  plain,
+}: {
+  kind: SlotKind;
+  className?: string;
+  plain?: boolean;
+}) {
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      <rect x="1.5" y="1.5" width="61" height="61" rx="4" fill="#120f0c" stroke="#6e5424" strokeWidth="2" />
-      <rect x="6" y="6" width="52" height="52" rx="2" fill="#1c1814" />
-      <g fill="none" stroke="#8a7350" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      {plain ? null : (
+        <>
+          <rect x="1.5" y="1.5" width="61" height="61" rx="2" fill="#24160e" stroke="#e6c56a" strokeWidth="2" />
+          <rect x="6" y="6" width="52" height="52" fill="#1a100c" />
+        </>
+      )}
+      <g
+        fill="none"
+        stroke="#c6a15a"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        opacity={plain ? 0.4 : 1}
+      >
         {marks[kind]}
       </g>
+    </svg>
+  );
+}
+
+export function HeroSilhouette({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 100 112" className={className} aria-hidden="true">
+      <g fill="#8e1e24" stroke="#f0d48a" strokeWidth="0.7" strokeLinejoin="round">
+        <path d="M50 22 C68 34 70 58 60 72 C64 52 60 36 50 26 Z" />
+        <path d="M38 24 C26 26 16 28 6 30 L8 36 C18 34 28 32 40 30 Z" />
+        <path d="M52 24 C60 32 66 36 70 40 L62 44 C60 38 56 32 48 28 Z" />
+        <path d="M34 24 C32 18 38 16 45 16 C54 16 60 20 58 26 L62 42 L56 64 L52 76 L46 76 L44 66 L40 76 L34 76 L38 64 L32 42 Z" />
+        <ellipse cx="45" cy="11" rx="6.5" ry="7.5" />
+      </g>
+      <g fill="none" stroke="#f0d48a" strokeWidth="0.45" strokeLinecap="round" opacity="0.85">
+        <path d="M42 10 H44.5 M46.5 10 H49" />
+        <path d="M43 14 Q45 16 48 14" />
+        <path d="M45 20 V62" />
+      </g>
+    </svg>
+  );
+}
+
+export function FormationGlyph({ kind, className }: { kind: "tight" | "loose"; className?: string }) {
+  const gap = kind === "tight" ? 10 : 16;
+  return (
+    <svg viewBox="0 0 48 36" className={className} aria-hidden="true">
+      {[0, 1, 2].map((index) => {
+        const x = 24 + (index - 1) * gap;
+        return (
+          <g key={index} fill="#f0d48a">
+            <circle cx={x} cy="10" r="3" />
+            <path d={`M${x - 5} 28 Q${x - 5} 16 ${x} 16 Q${x + 5} 16 ${x + 5} 28`} />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+export function ScrollGlyph({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+      <path d="M16 12 H34 V36 H16 Z" fill="#f4efe2" stroke="#e6c56a" strokeWidth="1.4" />
+      <path d="M16 14 Q10 16 12 22 Q10 28 16 30" fill="none" stroke="#e6c56a" strokeWidth="1.6" />
+      <path d="M34 16 Q40 18 38 24 Q40 30 34 32" fill="none" stroke="#e6c56a" strokeWidth="1.6" />
+      <path d="M20 18 H30 M20 23 H30 M20 28 H26" stroke="#6b4423" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
+export function DismissGlyph({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+      <circle cx="24" cy="24" r="12" fill="none" stroke="#e6c56a" strokeWidth="2" />
+      <path d="M16 32 L32 16" stroke="#e6c56a" strokeWidth="2" />
     </svg>
   );
 }
@@ -177,10 +252,11 @@ export function SlotMark({ kind, className }: { kind: SlotKind; className?: stri
 function EarthIcon(props: IconProps) {
   return (
     <Plate tone="earth" shape="round" {...props}>
-      <path d="M8 46 Q32 30 56 46 V54 H8 Z" fill="#3e5a30" />
-      <path d="M12 46 Q32 34 52 46" fill="none" stroke="#6d8a48" strokeWidth="2" />
-      <rect x="29" y="22" width="6" height="20" fill="#b7b7ae" />
-      <circle cx="32" cy="20" r="4" fill="#8ea06a" />
+      <path d="M10 48 L20 32 L28 40 L36 22 L54 48 Z" fill="#6b5344" />
+      <path d="M16 48 L26 36 L34 44 L42 30 L50 48 Z" fill="#8d7360" />
+      <path d="M30 30 Q36 18 42 28" fill="#3e5a30" />
+      <path d="M36 28 V18" stroke="#2f4a24" strokeWidth="1.6" />
+      <circle cx="36" cy="16" r="2.4" fill="#6d8a48" />
     </Plate>
   );
 }
@@ -196,10 +272,15 @@ function CanastaIcon(props: IconProps) {
 function WisdomIcon(props: IconProps) {
   return (
     <Plate tone="magic" shape="round" {...props}>
-      <path d="M12 40 Q32 22 52 40" fill="none" stroke="#e6d3a4" strokeWidth="2" />
-      <path d="M14 28 H30 Q32 40 14 42 Z" fill="#f4efe2" />
-      <path d="M50 28 H34 Q32 40 50 42 Z" fill="#f4efe2" />
-      <polygon points={starPoints(32, 18, 6)} fill="#e6d3a4" />
+      <ellipse cx="32" cy="36" rx="14" ry="15" fill="#c4a574" />
+      <path d="M18 30 L24 16 L30 30" fill="#8d6b3e" />
+      <path d="M46 30 L40 16 L34 30" fill="#8d6b3e" />
+      <circle cx="26" cy="34" r="5" fill="#f7f1e4" />
+      <circle cx="38" cy="34" r="5" fill="#f7f1e4" />
+      <circle cx="26.5" cy="34.5" r="2.2" fill="#1a120c" />
+      <circle cx="38.5" cy="34.5" r="2.2" fill="#1a120c" />
+      <path d="M32 38 L29 43 H35 Z" fill="#e0a04a" />
+      <path d="M22 46 Q32 52 42 46" fill="#a68450" />
     </Plate>
   );
 }
@@ -207,10 +288,15 @@ function WisdomIcon(props: IconProps) {
 function LearningIcon(props: IconProps) {
   return (
     <Plate tone="adventure" shape="round" {...props}>
-      <path d="M18 44 L40 16" stroke="#f4efe2" strokeWidth="3" />
-      <path d="M40 16 L36 18 L42 22 Z" fill="#f4efe2" />
-      <path d="M16 46 Q28 40 34 46" fill="none" stroke="#e6d3a4" strokeWidth="2" />
-      <path d="M40 36 L46 30 L48 38 Z" fill="#e6d3a4" />
+      <path d="M14 30 H30 Q32 42 14 46 Z" fill="#f4efe2" />
+      <path d="M50 30 H34 Q32 42 50 46 Z" fill="#e7d3a4" />
+      <path d="M32 30 V46" stroke="#6b4423" strokeWidth="1.2" />
+      <rect x="20" y="22" width="3" height="12" fill="#f7f1e4" />
+      <rect x="30" y="16" width="3" height="16" fill="#f7f1e4" />
+      <rect x="40" y="22" width="3" height="12" fill="#f7f1e4" />
+      <circle cx="21.5" cy="20" r="1.7" fill="#c4552a" />
+      <circle cx="31.5" cy="14" r="1.7" fill="#6aa4c8" />
+      <circle cx="41.5" cy="20" r="1.7" fill="#6d8a48" />
     </Plate>
   );
 }
@@ -218,19 +304,18 @@ function LearningIcon(props: IconProps) {
 function TacticsIcon(props: IconProps) {
   return (
     <Plate tone="combat" shape="round" {...props}>
+      <path d="M16 16 H46 V48 H18 L16 16 Z" fill="#f4efe2" />
+      <path d="M16 16 L20 12 H48 L46 16" fill="#e6d3a4" />
       {[0, 1, 2].map((row) =>
-        [0, 1, 2].map((col) => {
-          const forward = row === 0 && col !== 1;
-          return (
-            <circle
-              key={`${row}-${col}`}
-              cx={22 + col * 10}
-              cy={22 + row * 10}
-              r={forward ? 3.2 : 2.2}
-              fill={forward ? "#f4efe2" : "#e6d3a4"}
-            />
-          );
-        }),
+        [0, 1, 2].map((col) => (
+          <circle
+            key={`${row}-${col}`}
+            cx={24 + col * 8}
+            cy={24 + row * 8}
+            r={row === 0 ? 2.4 : 1.8}
+            fill={row === 0 ? "#8e1c22" : "#1b3f66"}
+          />
+        )),
       )}
     </Plate>
   );
@@ -240,18 +325,18 @@ function DiplomacyIcon(props: IconProps) {
   return (
     <Plate tone="adventure" shape="round" {...props}>
       <path
-        d="M14 34 Q18 22 26 28 Q30 18 34 30"
+        d="M12 40 Q14 26 24 30 L30 24 L34 32 L28 40 Q18 44 12 40 Z"
         fill="#f4efe2"
         stroke="#2a1c10"
         strokeWidth="1"
       />
       <path
-        d="M50 34 Q46 22 38 28 Q34 18 30 30"
-        fill="#f4efe2"
+        d="M52 40 Q50 26 40 30 L34 24 L30 32 L36 40 Q46 44 52 40 Z"
+        fill="#e7c99a"
         stroke="#2a1c10"
         strokeWidth="1"
       />
-      <path d="M20 36 H44" stroke="#e6d3a4" strokeWidth="2" />
+      <path d="M22 34 H28 M36 34 H42" stroke="#2a1c10" strokeWidth="1" />
     </Plate>
   );
 }
@@ -259,10 +344,13 @@ function DiplomacyIcon(props: IconProps) {
 function ScholarIcon(props: IconProps) {
   return (
     <Plate tone="magic" shape="round" {...props}>
-      <path d="M12 26 H26 V44 H12 Z" fill="#f4efe2" />
-      <path d="M38 20 H52 V38 H38 Z" fill="#d7e4f2" />
-      <path d="M28 32 H36" stroke="#e6d3a4" strokeWidth="2" />
-      <path d="M33 28 L38 32 L33 36" fill="none" stroke="#e6d3a4" strokeWidth="2" />
+      <path d="M14 28 H30 Q32 40 14 46 Z" fill="#f4efe2" />
+      <path d="M50 28 H34 Q32 40 50 46 Z" fill="#d7e4f2" />
+      <circle cx="24" cy="24" r="5" fill="none" stroke="#e6d3a4" strokeWidth="1.5" />
+      <circle cx="36" cy="24" r="5" fill="none" stroke="#e6d3a4" strokeWidth="1.5" />
+      <path d="M29 24 H31" stroke="#e6d3a4" strokeWidth="1.5" />
+      <path d="M40 14 L48 36" stroke="#6b4423" strokeWidth="2" />
+      <path d="M48 36 L44 34 L50 32 Z" fill="#1a120c" />
     </Plate>
   );
 }
@@ -270,8 +358,16 @@ function ScholarIcon(props: IconProps) {
 function OffenseIcon(props: IconProps) {
   return (
     <Plate tone="combat" shape="round" {...props}>
-      <Sword />
-      <path d="M18 22 L26 30" stroke="#f4efe2" strokeWidth="2" />
+      <g transform="rotate(-28 32 32)">
+        <path d="M32 14 L35 40 L32 44 L29 40 Z" fill="#f4f1ea" />
+        <rect x="26" y="40" width="12" height="3" fill="#e6d3a4" />
+        <rect x="30.2" y="43" width="3.6" height="6" fill="#6b4423" />
+      </g>
+      <g transform="rotate(28 32 32)">
+        <path d="M32 14 L35 40 L32 44 L29 40 Z" fill="#d5dde4" />
+        <rect x="26" y="40" width="12" height="3" fill="#c6a15a" />
+        <rect x="30.2" y="43" width="3.6" height="6" fill="#6b4423" />
+      </g>
     </Plate>
   );
 }
@@ -296,18 +392,21 @@ function DefenseIcon(props: IconProps) {
 function PowerIcon(props: IconProps) {
   return (
     <Plate tone="magic" shape="round" {...props}>
-      <polygon points={starPoints(32, 32, 16)} fill="#c9b6f2" />
-      <polygon points={starPoints(32, 32, 7)} fill="#f4efe2" />
+      <path d="M14 26 H30 Q32 40 14 46 Z" fill="#f4efe2" />
+      <path d="M50 26 H34 Q32 40 50 46 Z" fill="#8e2c2c" />
+      <path d="M32 26 V46" stroke="#6b4423" strokeWidth="1.2" />
+      <polygon points={starPoints(32, 18, 8)} fill="#f8efd4" />
     </Plate>
   );
 }
 
 function KnowledgeIcon(props: IconProps) {
   return (
-    <Plate tone="earth" shape="round" {...props}>
-      <path d="M16 18 H46 V46 H16 Z" fill="#1f4d3a" />
-      <path d="M16 18 H46 V46 H16 Z" fill="none" stroke="#e6d3a4" strokeWidth="1.5" />
-      <path d="M22 26 H40 M22 32 H40 M22 38 H34" stroke="#e4d2a8" strokeWidth="2" />
+    <Plate tone="magic" shape="round" {...props}>
+      <path d="M16 16 H46 V48 H16 Z" fill="#1e4d86" />
+      <path d="M16 16 H46 V48 H16 Z" fill="none" stroke="#e6d3a4" strokeWidth="1.5" />
+      <path d="M21 24 H41 M21 30 H41 M21 36 H34" stroke="#d7e4f2" strokeWidth="1.6" />
+      <path d="M16 16 H46 L42 20 H20 Z" fill="#2f6d9a" />
     </Plate>
   );
 }
@@ -325,13 +424,14 @@ function MoraleIcon(props: IconProps) {
 
 function LuckIcon(props: IconProps) {
   return (
-    <Plate tone="neutral" shape="round" {...props}>
-      <g fill="#8a7350">
-        <circle cx="32" cy="24" r="6" />
-        <circle cx="26" cy="34" r="6" />
-        <circle cx="38" cy="34" r="6" />
-        <circle cx="32" cy="42" r="5" />
+    <Plate tone="earth" shape="round" {...props}>
+      <g fill="#6d8a48">
+        <circle cx="32" cy="22" r="7" />
+        <circle cx="23" cy="32" r="7" />
+        <circle cx="41" cy="32" r="7" />
+        <circle cx="32" cy="34" r="5" fill="#8ea86a" />
       </g>
+      <path d="M32 38 V50" stroke="#3e5a30" strokeWidth="2.2" />
     </Plate>
   );
 }
@@ -356,9 +456,11 @@ function XpIcon(props: IconProps) {
 
 function ManaIcon(props: IconProps) {
   return (
-    <Plate tone="magic" shape="round" {...props}>
-      <path d="M26 14 H38 L36 22 L42 28 V48 H22 V28 L28 22 Z" fill="#9fd0ea" stroke="#f4efe2" strokeWidth="1.2" />
-      <path d="M24 34 H40 V48 H24 Z" fill="#2a6f9a" />
+    <Plate tone="adventure" shape="round" {...props}>
+      <path d="M18 18 H42 V40 Q32 48 22 40 V18 Z" fill="#f4efe2" />
+      <path d="M18 18 Q12 24 18 30" fill="none" stroke="#c6a15a" strokeWidth="2" />
+      <path d="M42 18 Q48 24 42 30" fill="none" stroke="#c6a15a" strokeWidth="2" />
+      <path d="M24 26 H38 M24 32 H34" stroke="#6b4423" strokeWidth="1.4" />
     </Plate>
   );
 }
@@ -450,10 +552,22 @@ function HatIcon(props: IconProps) {
 function SashIcon(props: IconProps) {
   return (
     <Plate tone="neutral" shape="square" {...props}>
-      <path d="M14 14 L28 14 L52 52 L38 52 Z" fill="#1b3f66" stroke="#e6d3a4" strokeWidth="1.3" />
-      <path d="M18 14 L24 14 L48 52 L42 52 Z" fill="#2f6d9a" />
-      <circle cx="33" cy="33" r="5.5" fill="#e6d3a4" />
-      <circle cx="33" cy="33" r="2.4" fill="#1b3f66" />
+      <path
+        d="M18 16 C36 12 50 26 44 40 C38 52 22 50 16 38 C12 28 20 22 30 26 L26 50"
+        fill="none"
+        stroke="#e6c56a"
+        strokeWidth="9"
+        strokeLinecap="round"
+      />
+      <path
+        d="M18 16 C36 12 50 26 44 40 C38 52 22 50 16 38 C12 28 20 22 30 26 L26 50"
+        fill="none"
+        stroke="#a32030"
+        strokeWidth="5"
+        strokeLinecap="round"
+      />
+      <circle cx="30" cy="30" r="5.5" fill="#e6c56a" stroke="#8a6a32" />
+      <circle cx="30" cy="30" r="2.2" fill="#a32030" />
     </Plate>
   );
 }

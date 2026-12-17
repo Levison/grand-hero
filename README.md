@@ -8,6 +8,8 @@ The name on the sheet is **Seaman** until his name is set. Change `name` in `lib
 
 Equipped: a sea captain's hat, an ambassador's sash, a plaid shirt in the armor slot, a leather belt, a wedding band in the left ring, a garden trowel in the main hand, and a paintbrush in the off hand. The other slots are empty.
 
+The hat is the relic of that name: more movement on water, Summon Boat and Scuttle Boat, and whirlpools spare the army. It is headwear, not a rank. The sash is the major cape of that name, and surrender costs 10% less. The belt, the shirt, the trowel, the brush, the band, the deck, and the pot stay his own.
+
 Loose, in the backpack, so they grant nothing until a slot takes them: a canasta deck, and the Everflow Pot of Long Jokes.
 
 The eight skills are Earth Magic, Canasta, Wisdom, Learning, Tactics, Diplomacy, Scholar, and Offense.
