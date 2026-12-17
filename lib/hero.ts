@@ -34,11 +34,12 @@ const defenseBase = 6;
 const power = 4;
 const knowledgeBase = 7;
 const attackBonus = 1;
-const defenseBonus = 1;
+const shirtDefenseBonus = 1;
+const bandDefenseBonus = 1;
+const defenseBonus = shirtDefenseBonus + bandDefenseBonus;
 const knowledgeBonus = 1;
-/** Band, the pot in a misc slot, and two that are only his. The helm uses the Sea Captain's Hat relic effect. */
+/** Pot in a misc slot, and two that are only his. The helm uses the Sea Captain's Hat relic effect. */
 const moraleFactors = [
-  { label: "Wedding Band", amount: 1 },
   { label: "Everflow Pot of Long Jokes", amount: 1 },
   { label: "looked at Noodle", amount: 1 },
   { label: "not bad for an old guy", amount: 1 },
@@ -124,9 +125,9 @@ export const primary: Numbered[] = [
     image: "/stats/defense.png",
     value: defense,
     hover: `Defense ${defense}. Added to every creature's defense.`,
-    rule: `Defense ${defense}. ${defenseBase} from the hero and ${defenseBonus} from the Plaid Shirt. Defense is added to each creature's own defense, and they take the hit more softly for it.`,
+    rule: `Defense ${defense}. ${defenseBase} from the hero, ${shirtDefenseBonus} from the Plaid Shirt, and ${bandDefenseBonus} from the Wedding Band. Defense is added to each creature's own defense, and they take the hit more softly for it.`,
     story:
-      "Six of this is his. The seventh is a plaid shirt, which is a modest sort of armor.",
+      "Six of this is his. One more is a plaid shirt, and one is the wedding band.",
   },
   {
     id: "power",
@@ -164,7 +165,7 @@ export const morale: Numbered = {
   rule: `Morale +${moraleValue}. Positive morale can let a creature act again in a round. Heroes III clamps the battle effect at +3.`,
   factors: moraleFactors,
   story:
-    "The band, the pot of long jokes, and two more that are only his. He looked at Noodle. Not bad for an old guy.",
+    "The pot of long jokes, and two more that are only his. He looked at Noodle. Not bad for an old guy.",
 };
 
 export const luck: Numbered = {
@@ -348,9 +349,9 @@ const band: Entry = {
   title: "Wedding Band",
   caption: "Wedding Band",
   icon: "band",
-  hover: "Wedding Band. Morale +1.",
-  rule: "Morale +1.",
-  story: "A plain gold band in the left ring. He wears it. The rest is his.",
+  hover: "Grammy Goodwitch",
+  rule: "Defense +1.",
+  story: "Grammy Goodwitch",
 };
 
 const deck: Entry = {
