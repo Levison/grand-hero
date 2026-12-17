@@ -37,15 +37,16 @@ const knowledgeBase = 7;
 const attackBonus = 1;
 const defenseBonus = 1;
 const knowledgeBonus = 1;
-/** Band, and two that are only his. The helm uses the Sea Captain's Hat relic effect. */
+/** Band, the pot in a misc slot, and two that are only his. The helm uses the Sea Captain's Hat relic effect. */
 const moraleFactors = [
   { label: "Wedding Band", amount: 1 },
+  { label: "Everflow Pot of Long Jokes", amount: 1 },
   { label: "looked at Noodle", amount: 1 },
   { label: "not bad for an old guy", amount: 1 },
 ];
 const moraleValue = moraleFactors.reduce((sum, factor) => sum + factor.amount, 0);
-/** No equipped item grants luck. The cape uses the Ambassador's Sash effect. */
-const luckValue = 0;
+/** Canasta Deck in a miscellaneous slot. The cape uses the Ambassador's Sash effect. */
+const luckValue = 1;
 
 /** Heroes III clamps morale to −3…+3; each step has its own eagle count. */
 function moraleIcon(value: number) {
@@ -161,22 +162,22 @@ export const morale: Numbered = {
   image: moraleIcon(moraleValue),
   value: moraleValue,
   hover: `Morale +${moraleValue}. Good morale may grant an extra action.`,
-  rule: `Morale +${moraleValue}. Positive morale can let a creature act again in a round.`,
+  rule: `Morale +${moraleValue}. Positive morale can let a creature act again in a round. Heroes III clamps the battle effect at +3.`,
   factors: moraleFactors,
   story:
-    "The band, and two more that are only his. He looked at Noodle. Not bad for an old guy.",
+    "The band, the pot of long jokes, and two more that are only his. He looked at Noodle. Not bad for an old guy.",
 };
 
 export const luck: Numbered = {
   id: "luck",
-  title: `Luck ${luckValue}`,
+  title: `Luck +${luckValue}`,
   caption: "Luck",
   icon: "luck",
   image: "/stats/luck.gif",
   value: luckValue,
-  hover: `Luck ${luckValue}. Nothing worn raises it. Good luck may deal maximum damage.`,
-  rule: `Luck ${luckValue}. Positive luck can let a creature deal maximum damage. Nothing equipped grants it. The Canasta Deck would give Luck +1 in a miscellaneous slot. The deck stays in the backpack.`,
-  story: "Nothing on him raises luck. The deck would, if a slot held it. The deck stays in the backpack.",
+  hover: `Luck +${luckValue}. The Canasta Deck raises it. Good luck may deal maximum damage.`,
+  rule: `Luck +${luckValue}. Positive luck can let a creature deal maximum damage. The Canasta Deck in a miscellaneous slot grants Luck +1.`,
+  story: "The deck sits in a miscellaneous slot now, so the luck is awake.",
 };
 
 export const skills: Skill[] = [
@@ -204,7 +205,7 @@ export const skills: Skill[] = [
       "Expert Canasta: stacks sharing a flank gain +2 Attack, and the first counterstrike may be taken back once.",
     rule: "When two allied stacks share a flank, each gains +2 Attack. Once each combat, the first retaliatory strike made by this army may be taken back and played again.",
     story:
-      "The real game is the one he plays well. Two decks, a partnership, and a canasta of seven before anyone goes out. The deck itself is in the backpack, which is where a table game belongs.",
+      "The real game is the one he plays well. Two decks, a partnership, and a canasta of seven before anyone goes out. The deck itself sits in a miscellaneous slot, where the luck can work.",
   },
   {
     id: "wisdom",
@@ -358,10 +359,10 @@ const deck: Entry = {
   title: "Canasta Deck",
   caption: "Canasta Deck",
   icon: "deck",
-  hover: "Canasta Deck, in the backpack. Not equipped.",
-  rule: "Carried, not equipped, so it grants nothing. In a miscellaneous slot it would give Luck +1.",
+  hover: "Canasta Deck. Luck +1.",
+  rule: "Luck +1. Equipped in a miscellaneous slot.",
   story:
-    "Two packs. Red threes count, and a canasta is seven of a kind before anyone goes out. He plays it well. The deck stays in the bag because the game is for a table, not a march.",
+    "Two packs. Red threes count, and a canasta is seven of a kind before anyone goes out. He plays it well. The deck sits among the miscellaneous gear, where the luck can work.",
 };
 
 const pot: Entry = {
@@ -369,10 +370,10 @@ const pot: Entry = {
   title: "Everflow Pot of Long Jokes",
   caption: "Everflow Pot",
   icon: "pot",
-  hover: "Everflow Pot of Long Jokes, in the backpack. Not equipped.",
-  rule: "Carried, not equipped, so the bonus sleeps. In a miscellaneous slot it would give Morale +1, and the joke would still be going.",
+  hover: "Everflow Pot of Long Jokes. Morale +1.",
+  rule: "Morale +1, and the joke is still going. Equipped in a miscellaneous slot.",
   story:
-    "A pot in the manner of the everflowing vials, except what never runs out is a long joke. He tells them long.",
+    "A pot in the manner of the everflowing vials, except what never runs out is a long joke. He tells them long. It rides in a miscellaneous slot now, so the morale is awake.",
 };
 
 export const spellbook: Entry = {
@@ -397,6 +398,18 @@ const catapult: Entry = {
   rule: gameMachines.catapult.effect,
   story:
     "Every hero brings one. His fires at walls and gates when the fight is a siege, and stays quiet otherwise.",
+};
+
+const tent: Entry = {
+  id: "tent",
+  title: "First Aid Tent",
+  caption: "First Aid Tent",
+  icon: "tent",
+  image: "/artifacts/tent.gif",
+  hover: `${gameMachines.firstAidTent.name}. ${gameMachines.firstAidTent.short}`,
+  rule: gameMachines.firstAidTent.effect,
+  story:
+    "A canvas shelter for the wounded. He bought it for the march, and it tends the top creature in a stack each round.",
 };
 
 function spell(
@@ -630,9 +643,9 @@ export const doll: PaperSlot[] = [
   { id: "weapon", kind: "weapon", label: "Main Hand", area: "weapon", item: trowel },
   { id: "armor", kind: "armor", label: "Armor", area: "armor", item: shirt },
   { id: "shield", kind: "shield", label: "Off Hand", area: "shield", item: brush },
-  { id: "misc-1", kind: "misc", label: "Miscellaneous", area: "misc1", item: null },
+  { id: "misc-1", kind: "misc", label: "Miscellaneous", area: "misc1", item: deck },
   { id: "ring-l", kind: "ring", label: "Left Ring", area: "ringl", item: band },
-  { id: "misc-2", kind: "misc", label: "Miscellaneous", area: "misc2", item: null },
+  { id: "misc-2", kind: "misc", label: "Miscellaneous", area: "misc2", item: pot },
   { id: "boots", kind: "boots", label: "Boots", area: "boots", item: null },
   { id: "misc-3", kind: "misc", label: "Miscellaneous", area: "misc3", item: null },
   { id: "misc-4", kind: "misc", label: "Miscellaneous", area: "misc4", item: null },
@@ -642,7 +655,7 @@ export const doll: PaperSlot[] = [
 export const machines: PaperSlot[] = [
   { id: "ballista", kind: "ballista", label: "Ballista", area: "mach1", item: null },
   { id: "ammo", kind: "ammo", label: "Ammo Cart", area: "mach2", item: null },
-  { id: "tent", kind: "tent", label: "First Aid Tent", area: "mach3", item: null },
+  { id: "tent", kind: "tent", label: "First Aid Tent", area: "mach3", item: tent },
   { id: "catapult", kind: "catapult", label: "Catapult", area: "mach4", item: catapult },
   {
     id: "book",
@@ -655,8 +668,8 @@ export const machines: PaperSlot[] = [
 ];
 
 export const backpack: Array<Entry | null> = [
-  deck,
-  pot,
+  null,
+  null,
   null,
   null,
   null,
@@ -737,7 +750,7 @@ export const biography = {
   paragraphs: [
     "A seaman in the navy, and a father of three. As a younger man he boxed, and he was known for being a little fiery. His grandchildren know him diplomatic and gentle, and as a good player of canasta.",
     "This sheet reads his first skills as Offense and Tactics, the ring and the watch, and the later ones as the man they met: Diplomacy, Canasta, and Wisdom. Earth Magic is the ground after the sea. Learning and Scholar are the habit of picking a useful thing up and passing it on.",
-    "He wears a sea captain's hat, an ambassador's sash, a plaid shirt, and a wedding band, and, in place of a sword and a shield, a garden trowel and a paintbrush. The canasta deck and the Everflow Pot of Long Jokes ride in the backpack. They are his, and they are not equipped, because a game and a long joke belong at a table.",
+    "He wears a sea captain's hat, an ambassador's sash, a plaid shirt, and a wedding band, and, in place of a sword and a shield, a garden trowel and a paintbrush. The canasta deck and the Everflow Pot of Long Jokes sit in the miscellaneous slots, where the luck and the morale can work. He also brings a First Aid Tent for the wounded on the march.",
   ],
 };
 

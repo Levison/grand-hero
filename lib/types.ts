@@ -29,6 +29,7 @@ export type IconName =
   | "pot"
   | "spellbook"
   | "catapult"
+  | "tent"
   | "seamen"
   | "lookouts"
   | "deckhands"

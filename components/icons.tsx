@@ -649,6 +649,17 @@ function CatapultIcon(props: IconProps) {
   );
 }
 
+function TentIcon(props: IconProps) {
+  return (
+    <Plate tone="neutral" shape="square" {...props}>
+      <path d="M12 48 L32 16 L52 48 Z" fill="#c6a15a" stroke="#6b4423" strokeWidth="1.6" />
+      <path d="M32 16 V48" stroke="#8a6830" strokeWidth="1.8" />
+      <path d="M24 48 H40" stroke="#6b4423" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="28" cy="36" r="2.2" fill="#e6c56a" stroke="#6b4423" strokeWidth="1" />
+    </Plate>
+  );
+}
+
 function SeamenIcon(props: IconProps) {
   return (
     <Plate tone="magic" shape="square" {...props}>
@@ -783,6 +794,7 @@ const icons = {
   pot: PotIcon,
   spellbook: SpellbookIcon,
   catapult: CatapultIcon,
+  tent: TentIcon,
   seamen: SeamenIcon,
   lookouts: LookoutsIcon,
   deckhands: DeckhandsIcon,
