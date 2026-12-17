@@ -312,6 +312,18 @@ button:focus-visible {
   image-rendering: pixelated;
 }
 
+.skill {
+  gap: 2px;
+  padding: 0;
+}
+
+.skill .skill-icon,
+.skill .skill-icon img,
+.skill .skill-icon svg {
+  width: 42px;
+  height: 42px;
+}
+
 .skill-icon {
   position: relative;
   display: inline-flex;
