@@ -17,6 +17,7 @@
  * Hat          https://heroes.thelazy.net/index.php/Sea_Captain%27s_Hat
  * Catapult     https://heroes.thelazy.net/index.php/War_Machine
  * Spell Book   https://heroes.thelazy.net/index.php/Spell_Book
+ * Disguise     https://heroes.thelazy.net/index.php/Disguise
  * Shield, Slow, Stone Skin, View Earth, Quicksand, Anti-Magic,
  * Town Portal, Implosion: same wiki, under those names.
  *

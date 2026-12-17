@@ -20,7 +20,9 @@ The frame starts with a painted portrait, a little rough, in the manner of the o
 
 Secondary skills whose names match [heroes.thelazy](https://heroes.thelazy.net/) pages use that wiki's rank icons from `public/skills/`. Canasta stays drawn in code. Hover a skill icon for **Place** / **Clear**, or drop an image on it, to replace the art in that browser. Refresh the wiki icons with `npm run fetch-skill-icons`.
 
-Inventory pieces that match real Heroes III artifacts, the spell book, or the catapult use that wiki's inventory icons from `public/artifacts/`. Custom gear stays drawn in code. Refresh those with `npm run fetch-artifact-icons`. Any photograph committed to the repo has to be under 1MB. `npm run build` checks.
+Inventory pieces that match real Heroes III artifacts, the spell book, or the catapult use that wiki's inventory icons from `public/artifacts/`. Custom gear stays drawn in code. Refresh those with `npm run fetch-artifact-icons`.
+
+His specialty is Disguise; the icon is the wiki's Disguise spell art in `public/specialty/` (`npm run fetch-specialty-icons`). Any photograph committed to the repo has to be under 1MB. `npm run build` checks.
 
 ## The plaid
 

@@ -9,7 +9,8 @@
     "lint": "eslint",
     "check-images": "node scripts/check-images.mjs",
     "fetch-skill-icons": "node scripts/fetch-skill-icons.mjs",
-    "fetch-artifact-icons": "node scripts/fetch-artifact-icons.mjs"
+    "fetch-artifact-icons": "node scripts/fetch-artifact-icons.mjs",
+    "fetch-specialty-icons": "node scripts/fetch-specialty-icons.mjs"
   },
   "dependencies": {
     "next": "16.5.2",

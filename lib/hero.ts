@@ -62,13 +62,14 @@ export const defaultStatus =
 
 export const specialty: Entry = {
   id: "specialty",
-  title: "Father of Three",
-  caption: "Father of Three",
+  title: "Disguise",
+  caption: "Disguise",
   icon: "specialty",
-  hover: "Father of Three gives +1 Attack and +1 Defense to the first three stacks.",
-  rule: "The first three stacks in this army gain +1 Attack and +1 Defense.",
+  image: "/specialty/disguise.png",
+  hover: "Disguise. He starts with the spell. The army looks other than it is.",
+  rule: "He starts with Disguise. Casts of that spell mask the army on the adventure map: troops are shown as if they were the strongest creatures he fields, and their counts read as zero.",
   story:
-    "Three children. He has three stacks on this sheet, so the bonus sits on all of them. The empty slots under the army are empty on purpose.",
+    "A seaman learns not to show the whole hold. Three children still, and three stacks on the sheet, but the specialty is the one that keeps the odds unread.",
 };
 
 export const experience: Entry = {
@@ -364,10 +365,10 @@ export const spellbook: Entry = {
   caption: "Spell Book",
   icon: "spellbook",
   image: "/artifacts/spellbook.gif",
-  hover: "Spell Book. Earth spells at the increased effect, and cheaper for the skill. Click to open.",
-  rule: "A book of the earth school. Advanced Earth Magic casts them at the increased effect, and cheaper by the spell's level. Expert Wisdom is why a fifth-level page exists.",
+  hover: "Spell Book. Earth spells at the increased effect, and cheaper for the skill. Disguise is there too. Click to open.",
+  rule: "Mostly a book of the earth school. Advanced Earth Magic casts those at the increased effect, and cheaper by the spell's level. Expert Wisdom is why a fifth-level page exists. Disguise is the air page his specialty puts in his hand.",
   story:
-    "Click opens the book. The pages he actually turns are mostly Shield, Slow, and Stone Skin. Implosion is in the back and stays there.",
+    "Click opens the book. The pages he actually turns are mostly Shield, Slow, and Stone Skin. Disguise keeps the march unread. Implosion is in the back and stays there.",
 };
 
 const catapult: Entry = {
@@ -385,11 +386,17 @@ const catapult: Entry = {
 function spell(
   partial: Omit<Spell, "hover" | "school"> & { school?: Spell["school"]; baseCost: number },
 ): Spell {
-  const { baseCost, school, ...rest } = partial;
+  const { baseCost, school: schoolOpt, ...rest } = partial;
+  const school = schoolOpt ?? "earth";
+  const schoolLabel = school.charAt(0).toUpperCase() + school.slice(1);
+  const discount =
+    school === "earth"
+      ? ` (${baseCost} without Earth Magic). Cast at increased effect.`
+      : ".";
   return {
     ...rest,
-    school: school ?? "earth",
-    hover: `${rest.caption}. Level ${rest.level} earth spell, cost ${rest.cost} (${baseCost} without Earth Magic). Cast at increased effect.`,
+    school,
+    hover: `${rest.caption}. Level ${rest.level} ${schoolLabel} spell, cost ${rest.cost}${discount}`,
   };
 }
 
@@ -442,6 +449,20 @@ export const spells: Spell[] = [
     kind: "adventure",
     rule: "Advanced: reveals every mine and every loose resource on the world view.",
     story: "After the sea, he learned the ground. Where it holds, and where it gives.",
+  }),
+  spell({
+    id: "disguise",
+    title: "Disguise",
+    caption: "Disguise",
+    icon: "specialty",
+    image: "/specialty/disguise.png",
+    level: 2,
+    cost: 4,
+    baseCost: 4,
+    school: "air",
+    kind: "adventure",
+    rule: "Specialty: the army is shown as if composed of its most powerful creatures, and troop counts read as zero, for one day.",
+    story: "What the other side thinks it sees is not what marches with him.",
   }),
   spell({
     id: "quicksand",
@@ -529,7 +550,7 @@ function creature(stack: {
 }
 
 const crewNote =
-  "These are the creature's own stats. In battle the hero's Attack and Defense are added as well, and Father of Three adds 1 Attack and 1 Defense because this stack is among the first three.";
+  "These are the creature's own stats. In battle the hero's Attack and Defense are added as well.";
 
 export const army: Array<Stack | null> = [
   creature({

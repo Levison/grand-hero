@@ -123,7 +123,7 @@ export function HeroScreen() {
 
               <div className="info-grid">
                 <Clickable entry={specialty} className="cell" preview={setHover} open={open}>
-                  <GameIcon name="specialty" />
+                  <ItemIcon icon={specialty.icon} image={specialty.image} />
                   <span className="cell-text">
                     <span className="cell-kicker">Specialty</span>
                     <span className="cell-value">{specialty.caption}</span>
@@ -423,7 +423,7 @@ function SpellRow({
 }) {
   return (
     <Clickable entry={spell} className="spell" preview={preview} open={open}>
-      <GameIcon name={spell.icon} />
+      <ItemIcon icon={spell.icon} image={spell.image} />
       <span>{spell.caption}</span>
       <span className="cost">{spell.cost}</span>
     </Clickable>

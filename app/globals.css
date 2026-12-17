@@ -300,12 +300,14 @@ button:focus-visible {
 }
 
 .cell svg,
+.cell img,
 .skill svg,
 .skill img,
 .skill-icon img {
   width: 32px;
   height: 32px;
   flex: none;
+  object-fit: contain;
   image-rendering: pixelated;
 }
 
@@ -958,9 +960,12 @@ button:focus-visible {
   padding: 4px 2px;
 }
 
-.spell svg {
+.spell svg,
+.spell img {
   width: 48px;
   height: 48px;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .cost {
