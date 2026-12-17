@@ -101,6 +101,12 @@ export function HeroScreen() {
       <div className="screen">
       <div className="window">
         <div className="bezel">
+          <div className="character-frame" aria-hidden="true">
+            <FrameCorner />
+            <FrameCorner className="tr" />
+            <FrameCorner className="bl" />
+            <FrameCorner className="br" />
+          </div>
           <div className="panels">
             <section className="info-panel">
               <header className="who">
@@ -396,6 +402,16 @@ export function HeroScreen() {
       ) : null}
       </div>
     </div>
+  );
+}
+
+function FrameCorner({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 36 36" aria-hidden="true">
+      <path d="M4 32 V10 Q4 4 10 4 H32" fill="none" stroke="#f0d48a" strokeWidth="2" />
+      <path d="M8 24 Q8 8 24 8" fill="none" stroke="#e6c56a" strokeWidth="1.2" />
+      <path d="M12 18 Q14 12 20 12" fill="none" stroke="#c6a15a" strokeWidth="1" />
+    </svg>
   );
 }
 

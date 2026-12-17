@@ -567,17 +567,17 @@ button:focus-visible {
 
 .foot-btn {
   position: absolute;
-  top: 422px;
+  top: 430px;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 54px;
-  height: 46px;
+  height: 36px;
   padding: 0;
   pointer-events: auto;
   background: #24140e;
   border: 1px solid #8a6830;
-  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 170, 0.16);
   color: var(--cream);
 }
 
@@ -587,9 +587,52 @@ button:focus-visible {
 .foot-btn:nth-child(3) { left: 539px; }
 
 .foot-btn svg {
-  width: 32px;
-  height: 32px;
+  width: 26px;
+  height: 26px;
   flex: none;
+}
+
+.character-frame {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 592px;
+  height: 466px;
+  z-index: 3;
+  pointer-events: none;
+  border: 1px solid #c6a15a;
+  box-shadow:
+    inset 0 0 0 1px #3a2414,
+    0 0 0 1px #3a2414;
+}
+
+.character-frame svg {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+}
+
+.character-frame svg.tr {
+  top: -2px;
+  right: -2px;
+  transform: scaleX(-1);
+}
+
+.character-frame svg.bl {
+  bottom: -2px;
+  left: -2px;
+  transform: scaleY(-1);
+}
+
+.character-frame svg.br {
+  right: -2px;
+  bottom: -2px;
+  transform: scale(-1);
+}
+
+.character-frame svg:first-child {
+  top: -2px;
+  left: -2px;
 }
 
 .army-plate {
