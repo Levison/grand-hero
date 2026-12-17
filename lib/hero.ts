@@ -12,22 +12,21 @@ import type {
  * Bupah. The class line is the word knight with the pronunciation he uses.
  * He was a seaman in the navy. That is the work, not the class on this sheet.
  *
- * Skill ranks, Basic 1 / Advanced 2 / Expert 3:
- * Earth 2, Canasta 3, Wisdom 3, Learning 2, Tactics 2,
- * Diplomacy 3, Scholar 2, Offense 2 = 19.
- * Two ranks at level 1, then one rank each level, so this is level 18.
+ * Experience is 29,200 (80 × 365 days). On the Heroes III table that is
+ * level 14 (floor 28,784 → next 34,140). Skill ranks on the sheet still
+ * add as if he were level 18 (19 ranks: two at level 1, then one per level);
+ * XP and the skill-rank story diverge on purpose for this private sheet.
  *
- * Primary points: 17 from levels 2–18, on a start of
- * Attack 2, Defense 2, Power 1, Knowledge 1.
- * Grown to Attack 6, Defense 6, Power 4, Knowledge 7 before gear.
+ * Primary points shown are the level-18 growth (Attack 6, Defense 6,
+ * Power 4, Knowledge 7 before gear), not recomputed for level 14.
  */
 export const hero = {
   name: "Bupah",
   heroClass: "knight /kə-nĭg′ĭt/",
-  level: 18,
-  experience: 64110,
-  experienceFloor: 57533,
-  nextLevel: 68637,
+  level: 14,
+  experience: 29200,
+  experienceFloor: 28784,
+  nextLevel: 34140,
 };
 
 const attackBase = 6;
