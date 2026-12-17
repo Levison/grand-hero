@@ -2,6 +2,7 @@
  * Pull inventory icons from heroes.thelazy.net for the sheet items that
  * match real Heroes III artifacts / war machines / the spell book.
  * Custom gear (shirt, trowel, brush, band, deck, pot) stays drawn in code.
+ * War machines fetched here: Catapult, First Aid Tent.
  *
  * Usage: node scripts/fetch-artifact-icons.mjs
  */
@@ -17,6 +18,7 @@ const ARTIFACTS = [
   { id: "sash", file: "Artifact Ambassador's Sash.gif" },
   { id: "spellbook", file: "Artifact Spell book.gif" },
   { id: "catapult", file: "Artifact Catapult.gif" },
+  { id: "tent", file: "Artifact First Aid Tent.gif" },
 ];
 
 const titles = ARTIFACTS.map((item) => `File:${item.file}`);

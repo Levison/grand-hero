@@ -16,6 +16,7 @@
  * Sash         https://heroes.thelazy.net/index.php/Ambassador%27s_Sash
  * Hat          https://heroes.thelazy.net/index.php/Sea_Captain%27s_Hat
  * Catapult     https://heroes.thelazy.net/index.php/War_Machine
+ * First Aid Tent https://heroes.thelazy.net/index.php/War_Machine
  * Spell Book   https://heroes.thelazy.net/index.php/Spell_Book
  * Disguise     https://heroes.thelazy.net/index.php/Disguise
  * Shield, Slow, Stone Skin, View Earth, Quicksand, Anti-Magic,
@@ -26,6 +27,7 @@
  * those artifacts either.
  * Sea Captain's Hat is the relic of that name, so the helm uses its effect.
  * Every hero carries a Catapult; it is a war machine, not an artifact.
+ * The First Aid Tent is a purchased war machine in the C slot.
  */
 
 export type SkillRank = "Basic" | "Advanced" | "Expert";
@@ -124,5 +126,11 @@ export const gameMachines = {
     short: "War machine. Siege combat only; damages castle walls.",
     effect:
       "Every hero carries a Catapult. In a siege it fires at the walls and gates. It does not join creature-bank or shipwreck fights, and it does not affect movement.",
+  },
+  firstAidTent: {
+    name: "First Aid Tent",
+    short: "War machine. Heals 1–25 hit points of one allied stack each round.",
+    effect:
+      "War machine, slot C. Each round it heals 1–25 hit points of the top creature in an allied stack, and acts last. Without the First Aid skill the computer chooses the stack. It does not join creature-bank or shipwreck fights, and it does not affect movement.",
   },
 } as const;
