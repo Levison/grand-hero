@@ -207,9 +207,9 @@ button:focus-visible {
 
 .name {
   position: absolute;
-  left: 80px;
-  top: 27px;
-  width: 220px;
+  left: 18px;
+  top: 36px;
+  width: 280px;
   margin: 0;
   font-family: var(--font-body), Georgia, "Palatino Linotype", serif;
   font-size: 22px;
@@ -222,9 +222,9 @@ button:focus-visible {
 
 .level-line {
   position: absolute;
-  left: 78px;
-  top: 56px;
-  width: 224px;
+  left: 18px;
+  top: 58px;
+  width: 280px;
   margin: 0;
   text-align: center;
   color: var(--cream);
@@ -254,10 +254,12 @@ button:focus-visible {
 .primary:nth-child(4) { left: 228px; }
 
 .prim-label {
+  width: 100%;
   font-family: var(--font-body), Georgia, serif;
   font-size: 11px;
   letter-spacing: 0;
   line-height: 14px;
+  text-align: center;
   color: #f0d060;
   white-space: nowrap;
 }
@@ -269,6 +271,7 @@ button:focus-visible {
 }
 
 .prim-num {
+  width: 100%;
   min-width: 0;
   padding: 0;
   text-align: center;
@@ -552,12 +555,12 @@ button:focus-visible {
 
 .foot-btn {
   position: absolute;
-  top: 424px;
+  top: 422px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: 54px;
+  height: 46px;
   padding: 0;
   pointer-events: auto;
   background: #24140e;
@@ -566,9 +569,10 @@ button:focus-visible {
   color: var(--cream);
 }
 
-.foot-btn:nth-child(1) { left: 338px; }
-.foot-btn:nth-child(2) { left: 408px; }
-.foot-btn:nth-child(3) { left: 478px; }
+/* Centers sit on the backpack's left edge, midpoint, and right edge. */
+.foot-btn:nth-child(1) { left: 311px; }
+.foot-btn:nth-child(2) { left: 425px; }
+.foot-btn:nth-child(3) { left: 539px; }
 
 .foot-btn svg {
   width: 32px;
