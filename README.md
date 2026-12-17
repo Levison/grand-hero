@@ -8,9 +8,9 @@ His name is **Bupah**. The class line reads knight /kə-nĭg′ĭt/. He was a se
 
 ## What he carries
 
-Equipped: a sea captain's hat, an ambassador's sash, a plaid shirt in the armor slot, a wedding band in the left ring, a garden trowel in the main hand, and a paintbrush in the off hand. The other slots are empty.
+Equipped: a sea captain's hat, an ambassador's sash, a plaid shirt in the armor slot, a wedding band in the left ring, a garden trowel in the main hand, a paintbrush in the off hand, a catapult, and the spell book. The other slots are empty.
 
-The hat is the relic of that name: more movement on water, Summon Boat and Scuttle Boat, and whirlpools spare the army. It is headwear, not a rank. The sash is the major cape of that name, and surrender costs 10% less. The shirt, the trowel, the brush, the band, the deck, and the pot stay his own.
+The hat is the relic of that name: more movement on water, Summon Boat and Scuttle Boat, and whirlpools spare the army. It is headwear, not a rank. The sash is the major cape of that name, and surrender costs 10% less. The catapult is the war machine every hero carries. The shirt, the trowel, the brush, the band, the deck, and the pot stay his own.
 
 Loose, in the backpack, so they grant nothing until a slot takes them: a canasta deck, and the Everflow Pot of Long Jokes.
 
@@ -20,7 +20,13 @@ The eight skills are Earth Magic, Canasta, Wisdom, Learning, Tactics, Diplomacy,
 
 The frame starts with a painted portrait, a little rough, in the manner of the old hero portraits. **Place portrait**, or drop an image on the frame, to use a different likeness in that browser. **Clear** brings the painted one back.
 
-Secondary skills whose names match [heroes.thelazy](https://heroes.thelazy.net/) pages use that wiki's rank icons from `public/skills/`. Canasta stays drawn in code. Hover a skill icon for **Place** / **Clear**, or drop an image on it, to replace the art in that browser. Refresh the wiki icons with `npm run fetch-skill-icons`. Any photograph committed to the repo has to be under 1MB. `npm run build` checks.
+Secondary skills whose names match [heroes.thelazy](https://heroes.thelazy.net/) pages use that wiki's rank icons from `public/skills/`. Canasta stays drawn in code. Hover a skill icon for **Place** / **Clear**, or drop an image on it, to replace the art in that browser. Refresh the wiki icons with `npm run fetch-skill-icons`.
+
+Inventory pieces that match real Heroes III artifacts, the spell book, or the catapult use that wiki's inventory icons from `public/artifacts/`. Custom gear stays drawn in code. Refresh those with `npm run fetch-artifact-icons`.
+
+His specialty is Disguise; the icon is the wiki's Disguise spell art in `public/specialty/` (`npm run fetch-specialty-icons`).
+
+Primary skills, morale, luck, experience, and spell points use the wiki's hero-screen icons from `public/stats/` (`npm run fetch-stat-icons`). Morale picks the value-specific art (−3…+3 eagles). Any photograph committed to the repo has to be under 1MB. `npm run build` checks.
 
 ## The plaid
 
