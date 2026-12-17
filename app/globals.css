@@ -262,10 +262,13 @@ button:focus-visible {
   white-space: nowrap;
 }
 
-.primary svg {
+.primary svg,
+.primary img {
   width: 42px;
-  height: 42px;
+  height: 48px;
   margin-top: 5px;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .prim-num {
@@ -366,10 +369,13 @@ button:focus-visible {
   cursor: pointer;
 }
 
-.mood svg {
+.mood svg,
+.mood img {
   width: 28px;
-  height: 28px;
+  height: 32px;
   flex: none;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .cell:nth-child(1) { left: 18px; top: 180px; }
@@ -425,11 +431,6 @@ button:focus-visible {
   justify-content: center;
   gap: 0;
   color: var(--cream);
-}
-
-.mood svg {
-  width: 28px;
-  height: 28px;
 }
 
 .mood-num {

@@ -115,7 +115,7 @@ export function HeroScreen() {
                 {primary.map((stat) => (
                   <Clickable key={stat.id} entry={stat} className="primary" preview={setHover} open={open}>
                     <span className="prim-label">{stat.caption}</span>
-                    <GameIcon name={stat.icon!} />
+                    <ItemIcon icon={stat.icon} image={stat.image} />
                     <span className="prim-num">{stat.value}</span>
                   </Clickable>
                 ))}
@@ -130,15 +130,15 @@ export function HeroScreen() {
                   </span>
                 </Clickable>
                 <Clickable entry={morale} className="mood" preview={setHover} open={open}>
-                  <GameIcon name="morale" />
+                  <ItemIcon icon={morale.icon} image={morale.image} />
                   <span className="mood-num">+{morale.value}</span>
                 </Clickable>
                 <Clickable entry={luck} className="mood luck" preview={setHover} open={open}>
-                  <GameIcon name="luck" />
+                  <ItemIcon icon={luck.icon} image={luck.image} />
                   <span className="mood-num">{luck.value}</span>
                 </Clickable>
                 <Clickable entry={experience} className="cell" preview={setHover} open={open}>
-                  <GameIcon name="xp" />
+                  <ItemIcon icon={experience.icon} image={experience.image} />
                   <span className="cell-text">
                     <span className="cell-kicker">Experience</span>
                     <span className="cell-value">{fmt(hero.experience)}</span>
@@ -148,7 +148,7 @@ export function HeroScreen() {
                   </span>
                 </Clickable>
                 <Clickable entry={manaEntry} className="cell" preview={setHover} open={open}>
-                  <GameIcon name="mana" />
+                  <ItemIcon icon={manaEntry.icon} image={manaEntry.image} />
                   <span className="cell-text">
                     <span className="cell-kicker">Spell Points</span>
                     <span className="cell-value">
