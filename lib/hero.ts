@@ -37,8 +37,14 @@ const knowledgeBase = 7;
 const attackBonus = 1;
 const defenseBonus = 1;
 const knowledgeBonus = 1;
-/** Leather belt + wedding band. The helm uses the Sea Captain's Hat relic effect. */
-const moraleValue = 2;
+/** Belt, band, and two that are only his. The helm uses the Sea Captain's Hat relic effect. */
+const moraleFactors = [
+  { label: "Leather Belt", amount: 1 },
+  { label: "Wedding Band", amount: 1 },
+  { label: "looked at Noodle", amount: 1 },
+  { label: "not bad for an old guy", amount: 1 },
+];
+const moraleValue = moraleFactors.reduce((sum, factor) => sum + factor.amount, 0);
 /** No equipped item grants luck. The cape uses the Ambassador's Sash effect. */
 const luckValue = 0;
 
@@ -140,8 +146,10 @@ export const morale: Numbered = {
   icon: "morale",
   value: moraleValue,
   hover: `Morale +${moraleValue}. Good morale may grant an extra action.`,
-  rule: `Morale +${moraleValue}. Positive morale can let a creature act again in a round. Factors: Leather Belt +1, Wedding Band +1.`,
-  story: "A belt and a plain band. Each is a small thing, and the heart they give is the same size.",
+  rule: `Morale +${moraleValue}. Positive morale can let a creature act again in a round.`,
+  factors: moraleFactors,
+  story:
+    "The belt and the band, and two more that are only his. He looked at Noodle. Not bad for an old guy.",
 };
 
 export const luck: Numbered = {

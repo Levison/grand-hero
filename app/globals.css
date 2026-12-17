@@ -124,6 +124,26 @@ button:focus-visible {
   min-width: 0;
 }
 
+.panels,
+.info-panel,
+.doll-panel,
+.doll-stage,
+.who,
+.who-copy,
+.primaries,
+.info-grid,
+.army-bar,
+.backpack,
+.doll-commands {
+  pointer-events: none;
+}
+
+.bezel button,
+.bezel input,
+.bezel label {
+  pointer-events: auto;
+}
+
 .portrait-wrap {
   position: absolute;
   left: 19px;
@@ -770,6 +790,24 @@ button:focus-visible {
   width: 76px;
   height: 76px;
   flex: none;
+}
+
+.factors {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+.factors li {
+  display: flex;
+  gap: 12px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.factors li span:first-child {
+  min-width: 2.2ch;
+  font-variant-numeric: tabular-nums;
 }
 
 .story {

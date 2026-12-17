@@ -448,6 +448,16 @@ function InfoDialog({
           <h2 id={titleId}>{entry.title}</h2>
         </header>
         <p>{entry.rule}</p>
+        {entry.factors?.length ? (
+          <ul className="factors">
+            {entry.factors.map((factor) => (
+              <li key={factor.label}>
+                <span>{factor.amount > 0 ? `+${factor.amount}` : factor.amount}</span>
+                <span>{factor.label}</span>
+              </li>
+            ))}
+          </ul>
+        ) : null}
         {entry.story ? <p className="story">{entry.story}</p> : null}
         <div className="dialog-actions">
           {entry.id === "formation" ? (

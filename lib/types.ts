@@ -60,6 +60,11 @@ export type SlotKind =
   | "pack"
   | "troop";
 
+export type MoraleFactor = {
+  label: string;
+  amount: number;
+};
+
 export type Entry = {
   id: string;
   title: string;
@@ -69,6 +74,7 @@ export type Entry = {
   icon?: IconName;
   mark?: SlotKind;
   caption?: string;
+  factors?: MoraleFactor[];
 };
 
 export type Numbered = Entry & { value: number };
