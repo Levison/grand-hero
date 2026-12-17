@@ -10,6 +10,7 @@ import {
   ScrollGlyph,
   SlotMark,
 } from "@/components/icons";
+import { ItemIcon } from "@/components/item-icon";
 import { Portrait } from "@/components/portrait";
 import { SkillIcon } from "@/components/skill-icon";
 import { publicPath } from "@/lib/public-path";
@@ -114,7 +115,7 @@ export function HeroScreen() {
                 {primary.map((stat) => (
                   <Clickable key={stat.id} entry={stat} className="primary" preview={setHover} open={open}>
                     <span className="prim-label">{stat.caption}</span>
-                    <GameIcon name={stat.icon!} />
+                    <ItemIcon icon={stat.icon} image={stat.image} />
                     <span className="prim-num">{stat.value}</span>
                   </Clickable>
                 ))}
@@ -122,22 +123,22 @@ export function HeroScreen() {
 
               <div className="info-grid">
                 <Clickable entry={specialty} className="cell" preview={setHover} open={open}>
-                  <GameIcon name="specialty" />
+                  <ItemIcon icon={specialty.icon} image={specialty.image} />
                   <span className="cell-text">
                     <span className="cell-kicker">Specialty</span>
                     <span className="cell-value">{specialty.caption}</span>
                   </span>
                 </Clickable>
                 <Clickable entry={morale} className="mood" preview={setHover} open={open}>
-                  <GameIcon name="morale" />
+                  <ItemIcon icon={morale.icon} image={morale.image} />
                   <span className="mood-num">+{morale.value}</span>
                 </Clickable>
                 <Clickable entry={luck} className="mood luck" preview={setHover} open={open}>
-                  <GameIcon name="luck" />
+                  <ItemIcon icon={luck.icon} image={luck.image} />
                   <span className="mood-num">{luck.value}</span>
                 </Clickable>
                 <Clickable entry={experience} className="cell" preview={setHover} open={open}>
-                  <GameIcon name="xp" />
+                  <ItemIcon icon={experience.icon} image={experience.image} />
                   <span className="cell-text">
                     <span className="cell-kicker">Experience</span>
                     <span className="cell-value">{fmt(hero.experience)}</span>
@@ -147,7 +148,7 @@ export function HeroScreen() {
                   </span>
                 </Clickable>
                 <Clickable entry={manaEntry} className="cell" preview={setHover} open={open}>
-                  <GameIcon name="mana" />
+                  <ItemIcon icon={manaEntry.icon} image={manaEntry.image} />
                   <span className="cell-text">
                     <span className="cell-kicker">Spell Points</span>
                     <span className="cell-value">
@@ -402,7 +403,11 @@ function SlotButton({
       open={open}
       onActivate={slot.opensBook ? onBook : undefined}
     >
-      {slot.item?.icon ? <GameIcon name={slot.item.icon} /> : <SlotMark kind={slot.kind} plain />}
+      {slot.item?.image || slot.item?.icon ? (
+        <ItemIcon icon={slot.item.icon} image={slot.item.image} />
+      ) : (
+        <SlotMark kind={slot.kind} plain />
+      )}
     </Clickable>
   );
 }
@@ -418,7 +423,7 @@ function SpellRow({
 }) {
   return (
     <Clickable entry={spell} className="spell" preview={preview} open={open}>
-      <GameIcon name={spell.icon} />
+      <ItemIcon icon={spell.icon} image={spell.image} />
       <span>{spell.caption}</span>
       <span className="cost">{spell.cost}</span>
     </Clickable>
@@ -457,8 +462,8 @@ function InfoDialog({
         <header className="dialog-head">
           {skill ? (
             <SkillIcon id={skill.id} icon={skill.icon} image={skill.image} />
-          ) : entry.icon ? (
-            <GameIcon name={entry.icon} />
+          ) : entry.image || entry.icon ? (
+            <ItemIcon icon={entry.icon} image={entry.image} />
           ) : entry.mark ? (
             <SlotMark kind={entry.mark} />
           ) : null}

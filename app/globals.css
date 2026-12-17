@@ -262,10 +262,13 @@ button:focus-visible {
   white-space: nowrap;
 }
 
-.primary svg {
+.primary svg,
+.primary img {
   width: 42px;
-  height: 42px;
+  height: 48px;
   margin-top: 5px;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .prim-num {
@@ -300,12 +303,14 @@ button:focus-visible {
 }
 
 .cell svg,
+.cell img,
 .skill svg,
 .skill img,
 .skill-icon img {
   width: 32px;
   height: 32px;
   flex: none;
+  object-fit: contain;
   image-rendering: pixelated;
 }
 
@@ -364,10 +369,13 @@ button:focus-visible {
   cursor: pointer;
 }
 
-.mood svg {
+.mood svg,
+.mood img {
   width: 28px;
-  height: 28px;
+  height: 32px;
   flex: none;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .cell:nth-child(1) { left: 18px; top: 180px; }
@@ -425,11 +433,6 @@ button:focus-visible {
   color: var(--cream);
 }
 
-.mood svg {
-  width: 28px;
-  height: 28px;
-}
-
 .mood-num {
   font-family: var(--font-display), Georgia, serif;
   font-size: 16px;
@@ -466,10 +469,13 @@ button:focus-visible {
   box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.55);
 }
 
-.doll-stage .slot svg {
+.doll-stage .slot svg,
+.doll-stage .slot img {
   width: 100%;
   height: 100%;
   display: block;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .area-helm { left: 444px; top: 22px; }
@@ -538,10 +544,13 @@ button:focus-visible {
   box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.55);
 }
 
-.pack-row .slot svg {
+.pack-row .slot svg,
+.pack-row .slot img {
   width: 100%;
   height: 100%;
   display: block;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .doll-commands {
@@ -844,12 +853,15 @@ button:focus-visible {
 }
 
 .dialog-head svg,
+.dialog-head img,
 .dialog-head .skill-icon,
 .dialog-head .skill-icon img,
 .dialog-head .skill-icon svg {
   width: 76px;
   height: 76px;
   flex: none;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .factors {
@@ -949,9 +961,12 @@ button:focus-visible {
   padding: 4px 2px;
 }
 
-.spell svg {
+.spell svg,
+.spell img {
   width: 48px;
   height: 48px;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .cost {

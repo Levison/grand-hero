@@ -1,4 +1,4 @@
-import { gameArtifacts, gameSkills } from "@/lib/game";
+import { gameArtifacts, gameMachines, gameSkills } from "@/lib/game";
 import type {
   Entry,
   Numbered,
@@ -47,6 +47,14 @@ const moraleValue = moraleFactors.reduce((sum, factor) => sum + factor.amount, 0
 /** No equipped item grants luck. The cape uses the Ambassador's Sash effect. */
 const luckValue = 0;
 
+/** Heroes III clamps morale to −3…+3; each step has its own eagle count. */
+function moraleIcon(value: number) {
+  const clamped = Math.max(-3, Math.min(3, Math.trunc(value)));
+  if (clamped === 0) return "/stats/morale_0.gif";
+  if (clamped > 0) return `/stats/morale_${clamped}.gif`;
+  return `/stats/morale_neg${Math.abs(clamped)}.gif`;
+}
+
 const attack = attackBase + attackBonus;
 const defense = defenseBase + defenseBonus;
 const knowledge = knowledgeBase + knowledgeBonus;
@@ -62,19 +70,21 @@ export const defaultStatus =
 
 export const specialty: Entry = {
   id: "specialty",
-  title: "Father of Three",
-  caption: "Father of Three",
+  title: "Disguise",
+  caption: "Disguise",
   icon: "specialty",
-  hover: "Father of Three gives +1 Attack and +1 Defense to the first three stacks.",
-  rule: "The first three stacks in this army gain +1 Attack and +1 Defense.",
+  image: "/specialty/disguise.png",
+  hover: "Disguise. He starts with the spell. The army looks other than it is.",
+  rule: "He starts with Disguise. Casts of that spell mask the army on the adventure map: troops are shown as if they were the strongest creatures he fields, and their counts read as zero.",
   story:
-    "Three children. He has three stacks on this sheet, so the bonus sits on all of them. The empty slots under the army are empty on purpose.",
+    "A seaman learns not to show the whole hold. Three children still, and three stacks on the sheet, but the specialty is the one that keeps the odds unread.",
 };
 
 export const experience: Entry = {
   id: "experience",
   title: "Experience",
   icon: "xp",
+  image: "/stats/xp.png",
   hover: `Level ${hero.level}. ${fmt(hero.experience)} experience.`,
   rule: `Level ${hero.level}. ${fmt(hero.experience)} experience. Level ${hero.level + 1} comes at ${fmt(hero.nextLevel)}, which is ${fmt(hero.nextLevel - hero.experience)} away.`,
   story:
@@ -86,6 +96,7 @@ export const manaEntry: Numbered = {
   title: "Spell Points",
   caption: "Spell points",
   icon: "mana",
+  image: "/stats/mana.gif",
   value: mana,
   hover: `Spell points ${mana}/${mana}.`,
   rule: `${mana} of ${mana} spell points. Knowledge of ${knowledge} grants ten points for each point.`,
@@ -98,6 +109,7 @@ export const primary: Numbered[] = [
     title: `Attack ${attack}`,
     caption: "Attack",
     icon: "attack",
+    image: "/stats/attack.png",
     value: attack,
     hover: `Attack ${attack}. Added to every creature's attack.`,
     rule: `Attack ${attack}. ${attackBase} from the hero and ${attackBonus} from the Garden Trowel. Attack is added to each creature's own attack, and the blow lands harder for it.`,
@@ -109,6 +121,7 @@ export const primary: Numbered[] = [
     title: `Defense ${defense}`,
     caption: "Defense",
     icon: "defense",
+    image: "/stats/defense.png",
     value: defense,
     hover: `Defense ${defense}. Added to every creature's defense.`,
     rule: `Defense ${defense}. ${defenseBase} from the hero and ${defenseBonus} from the Plaid Shirt. Defense is added to each creature's own defense, and they take the hit more softly for it.`,
@@ -120,6 +133,7 @@ export const primary: Numbered[] = [
     title: `Spell Power ${power}`,
     caption: "Power",
     icon: "power",
+    image: "/stats/power.png",
     value: power,
     hover: `Spell Power ${power}. Sets how long a spell lasts, and how hard it hits.`,
     rule: `Spell Power ${power}. No possession raises it. Power sets how long many spells last, and how much damage the damaging ones deal.`,
@@ -130,6 +144,7 @@ export const primary: Numbered[] = [
     title: `Knowledge ${knowledge}`,
     caption: "Knowledge",
     icon: "knowledge",
+    image: "/stats/knowledge.png",
     value: knowledge,
     hover: `Knowledge ${knowledge}. Ten spell points for each point, ${mana} in all.`,
     rule: `Knowledge ${knowledge}. ${knowledgeBase} from the hero and ${knowledgeBonus} from the Paintbrush. Each point grants ten spell points.`,
@@ -143,6 +158,7 @@ export const morale: Numbered = {
   title: `Morale +${moraleValue}`,
   caption: "Morale",
   icon: "morale",
+  image: moraleIcon(moraleValue),
   value: moraleValue,
   hover: `Morale +${moraleValue}. Good morale may grant an extra action.`,
   rule: `Morale +${moraleValue}. Positive morale can let a creature act again in a round.`,
@@ -156,6 +172,7 @@ export const luck: Numbered = {
   title: `Luck ${luckValue}`,
   caption: "Luck",
   icon: "luck",
+  image: "/stats/luck.gif",
   value: luckValue,
   hover: `Luck ${luckValue}. Nothing worn raises it. Good luck may deal maximum damage.`,
   rule: `Luck ${luckValue}. Positive luck can let a creature deal maximum damage. Nothing equipped grants it. The Canasta Deck would give Luck +1 in a miscellaneous slot. The deck stays in the backpack.`,
@@ -307,6 +324,7 @@ const hat: Entry = {
   title: "Sea Captain's Hat",
   caption: "Captain's Hat",
   icon: "hat",
+  image: "/artifacts/hat.gif",
   hover: `${gameArtifacts.seaCaptainsHat.name}. ${gameArtifacts.seaCaptainsHat.short}`,
   rule: gameArtifacts.seaCaptainsHat.effect,
   story:
@@ -318,6 +336,7 @@ const sash: Entry = {
   title: "Ambassador's Sash",
   caption: "Ambassador's Sash",
   icon: "sash",
+  image: "/artifacts/sash.gif",
   hover: `${gameArtifacts.ambassadorsSash.name}. ${gameArtifacts.ambassadorsSash.short}`,
   rule: gameArtifacts.ambassadorsSash.effect,
   story:
@@ -361,20 +380,39 @@ export const spellbook: Entry = {
   title: "Spell Book",
   caption: "Spell Book",
   icon: "spellbook",
-  hover: "Spell Book. Earth spells at the increased effect, and cheaper for the skill. Click to open.",
-  rule: "A book of the earth school. Advanced Earth Magic casts them at the increased effect, and cheaper by the spell's level. Expert Wisdom is why a fifth-level page exists.",
+  image: "/artifacts/spellbook.gif",
+  hover: "Spell Book. Earth spells at the increased effect, and cheaper for the skill. Disguise is there too. Click to open.",
+  rule: "Mostly a book of the earth school. Advanced Earth Magic casts those at the increased effect, and cheaper by the spell's level. Expert Wisdom is why a fifth-level page exists. Disguise is the air page his specialty puts in his hand.",
   story:
-    "Click opens the book. The pages he actually turns are mostly Shield, Slow, and Stone Skin. Implosion is in the back and stays there.",
+    "Click opens the book. The pages he actually turns are mostly Shield, Slow, and Stone Skin. Disguise keeps the march unread. Implosion is in the back and stays there.",
+};
+
+const catapult: Entry = {
+  id: "catapult",
+  title: "Catapult",
+  caption: "Catapult",
+  icon: "catapult",
+  image: "/artifacts/catapult.gif",
+  hover: `${gameMachines.catapult.name}. ${gameMachines.catapult.short}`,
+  rule: gameMachines.catapult.effect,
+  story:
+    "Every hero brings one. His fires at walls and gates when the fight is a siege, and stays quiet otherwise.",
 };
 
 function spell(
   partial: Omit<Spell, "hover" | "school"> & { school?: Spell["school"]; baseCost: number },
 ): Spell {
-  const { baseCost, school, ...rest } = partial;
+  const { baseCost, school: schoolOpt, ...rest } = partial;
+  const school = schoolOpt ?? "earth";
+  const schoolLabel = school.charAt(0).toUpperCase() + school.slice(1);
+  const discount =
+    school === "earth"
+      ? ` (${baseCost} without Earth Magic). Cast at increased effect.`
+      : ".";
   return {
     ...rest,
-    school: school ?? "earth",
-    hover: `${rest.caption}. Level ${rest.level} earth spell, cost ${rest.cost} (${baseCost} without Earth Magic). Cast at increased effect.`,
+    school,
+    hover: `${rest.caption}. Level ${rest.level} ${schoolLabel} spell, cost ${rest.cost}${discount}`,
   };
 }
 
@@ -427,6 +465,20 @@ export const spells: Spell[] = [
     kind: "adventure",
     rule: "Advanced: reveals every mine and every loose resource on the world view.",
     story: "After the sea, he learned the ground. Where it holds, and where it gives.",
+  }),
+  spell({
+    id: "disguise",
+    title: "Disguise",
+    caption: "Disguise",
+    icon: "specialty",
+    image: "/specialty/disguise.png",
+    level: 2,
+    cost: 4,
+    baseCost: 4,
+    school: "air",
+    kind: "adventure",
+    rule: "Specialty: the army is shown as if composed of its most powerful creatures, and troop counts read as zero, for one day.",
+    story: "What the other side thinks it sees is not what marches with him.",
   }),
   spell({
     id: "quicksand",
@@ -514,7 +566,7 @@ function creature(stack: {
 }
 
 const crewNote =
-  "These are the creature's own stats. In battle the hero's Attack and Defense are added as well, and Father of Three adds 1 Attack and 1 Defense because this stack is among the first three.";
+  "These are the creature's own stats. In battle the hero's Attack and Defense are added as well.";
 
 export const army: Array<Stack | null> = [
   creature({
@@ -590,7 +642,7 @@ export const machines: PaperSlot[] = [
   { id: "ballista", kind: "ballista", label: "Ballista", area: "mach1", item: null },
   { id: "ammo", kind: "ammo", label: "Ammo Cart", area: "mach2", item: null },
   { id: "tent", kind: "tent", label: "First Aid Tent", area: "mach3", item: null },
-  { id: "catapult", kind: "catapult", label: "Catapult", area: "mach4", item: null },
+  { id: "catapult", kind: "catapult", label: "Catapult", area: "mach4", item: catapult },
   {
     id: "book",
     kind: "spellbook",

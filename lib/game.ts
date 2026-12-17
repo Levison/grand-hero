@@ -15,6 +15,9 @@
  * Offense      https://heroes.thelazy.net/index.php/Offense
  * Sash         https://heroes.thelazy.net/index.php/Ambassador%27s_Sash
  * Hat          https://heroes.thelazy.net/index.php/Sea_Captain%27s_Hat
+ * Catapult     https://heroes.thelazy.net/index.php/War_Machine
+ * Spell Book   https://heroes.thelazy.net/index.php/Spell_Book
+ * Disguise     https://heroes.thelazy.net/index.php/Disguise
  * Shield, Slow, Stone Skin, View Earth, Quicksand, Anti-Magic,
  * Town Portal, Implosion: same wiki, under those names.
  *
@@ -22,6 +25,7 @@
  * paintbrush, wedding band, canasta deck, and Everflow Pot are not
  * those artifacts either.
  * Sea Captain's Hat is the relic of that name, so the helm uses its effect.
+ * Every hero carries a Catapult; it is a war machine, not an artifact.
  */
 
 export type SkillRank = "Basic" | "Advanced" | "Expert";
@@ -113,3 +117,12 @@ export const gameArtifacts = {
       "Relic, helmet. While it is worn he has 500 more movement on water, he can cast Summon Boat and Scuttle Boat, and a whirlpool spares the army.",
   },
 } satisfies Record<string, GameArtifact>;
+
+export const gameMachines = {
+  catapult: {
+    name: "Catapult",
+    short: "War machine. Siege combat only; damages castle walls.",
+    effect:
+      "Every hero carries a Catapult. In a siege it fires at the walls and gates. It does not join creature-bank or shipwreck fights, and it does not affect movement.",
+  },
+} as const;
