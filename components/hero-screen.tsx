@@ -3,6 +3,7 @@
 import { useEffect, useId, useState } from "react";
 import { Clickable } from "@/components/clickable";
 import {
+  ChestGlyph,
   DismissGlyph,
   FormationGlyph,
   GameIcon,
@@ -32,7 +33,9 @@ import {
   manaEntry,
   morale,
   primary,
+  questLogButton,
   schools,
+  sideHeroes,
   skills,
   specialty,
   spells,
@@ -99,6 +102,12 @@ export function HeroScreen() {
       <div className="screen">
       <div className="window">
         <div className="bezel">
+          <div className="character-frame" aria-hidden="true">
+            <FrameCorner />
+            <FrameCorner className="tr" />
+            <FrameCorner className="bl" />
+            <FrameCorner className="br" />
+          </div>
           <div className="panels">
             <section className="info-panel">
               <header className="who">
@@ -131,11 +140,9 @@ export function HeroScreen() {
                 </Clickable>
                 <Clickable entry={morale} className="mood" preview={setHover} open={open}>
                   <ItemIcon icon={morale.icon} image={morale.image} />
-                  <span className="mood-num">+{morale.value}</span>
                 </Clickable>
                 <Clickable entry={luck} className="mood luck" preview={setHover} open={open}>
                   <ItemIcon icon={luck.icon} image={luck.image} />
-                  <span className="mood-num">{luck.value}</span>
                 </Clickable>
                 <Clickable entry={experience} className="cell" preview={setHover} open={open}>
                   <ItemIcon icon={experience.icon} image={experience.image} />
@@ -215,11 +222,12 @@ export function HeroScreen() {
                   onActivate={showBio}
                 >
                   <ScrollGlyph />
-                  <span>Biography</span>
+                </Clickable>
+                <Clickable entry={questLogButton} className="foot-btn" preview={setHover} open={open}>
+                  <ChestGlyph />
                 </Clickable>
                 <Clickable entry={dismiss} className="foot-btn" preview={setHover} open={open}>
                   <DismissGlyph />
-                  <span>Dismiss Hero</span>
                 </Clickable>
               </div>
             </section>
@@ -269,10 +277,23 @@ export function HeroScreen() {
           </section>
         </div>
 
-        <aside className="side" aria-hidden="true">
-          <span className="banner" />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="side-portrait" src={publicPath("/portrait.png")} alt="" />
+        <aside className="side" aria-label="Hero list">
+          <span className="banner" aria-hidden="true" />
+          <div className="side-heroes">
+            {sideHeroes.map((slot) =>
+              slot.filled ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={slot.id}
+                  className="side-portrait"
+                  src={publicPath("/portrait.png")}
+                  alt=""
+                />
+              ) : (
+                <span key={slot.id} className="side-portrait is-empty" />
+              ),
+            )}
+          </div>
         </aside>
         <button
           type="button"
@@ -380,6 +401,16 @@ export function HeroScreen() {
       ) : null}
       </div>
     </div>
+  );
+}
+
+function FrameCorner({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 36 36" aria-hidden="true">
+      <path d="M4 32 V10 Q4 4 10 4 H32" fill="none" stroke="#f0d48a" strokeWidth="2" />
+      <path d="M8 24 Q8 8 24 8" fill="none" stroke="#e6c56a" strokeWidth="1.2" />
+      <path d="M12 18 Q14 12 20 12" fill="none" stroke="#c6a15a" strokeWidth="1" />
+    </svg>
   );
 }
 

@@ -246,8 +246,22 @@ export function ScrollGlyph({ className }: IconProps) {
 export function DismissGlyph({ className }: IconProps) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-      <circle cx="24" cy="24" r="12" fill="none" stroke="#e6c56a" strokeWidth="2" />
-      <path d="M16 32 L32 16" stroke="#e6c56a" strokeWidth="2" />
+      <circle cx="24" cy="20" r="7" fill="#e6d3a4" />
+      <path d="M12 40 Q12 28 24 28 Q36 28 36 40 Z" fill="#e6d3a4" />
+      <circle cx="24" cy="24" r="14" fill="none" stroke="#e6c56a" strokeWidth="2.2" />
+      <path d="M14 34 L34 14" stroke="#c4552a" strokeWidth="2.4" />
+    </svg>
+  );
+}
+
+export function ChestGlyph({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+      <rect x="10" y="20" width="28" height="18" rx="2" fill="#8a6830" stroke="#e6c56a" strokeWidth="1.4" />
+      <path d="M10 26 H38" stroke="#e6c56a" strokeWidth="1.4" />
+      <rect x="14" y="14" width="20" height="8" rx="1" fill="#c6a15a" stroke="#e6c56a" strokeWidth="1.2" />
+      <circle cx="24" cy="30" r="2.2" fill="#f0d48a" />
+      <rect x="22.5" y="30" width="3" height="6" fill="#f0d48a" />
     </svg>
   );
 }
@@ -416,26 +430,34 @@ function KnowledgeIcon(props: IconProps) {
 
 function MoraleIcon(props: IconProps) {
   return (
-    <Plate tone="adventure" shape="square" {...props}>
-      <circle cx="32" cy="32" r="14" fill="#f4efe2" />
-      <circle cx="27" cy="30" r="1.4" fill="#2a1c10" />
-      <circle cx="37" cy="30" r="1.4" fill="#2a1c10" />
-      <path d="M26 36 Q32 41 38 36" fill="none" stroke="#2a1c10" strokeWidth="1.6" />
-    </Plate>
+    <svg viewBox="0 0 64 64" className={props.className} aria-hidden="true">
+      <path d="M32 26 L6 22 L4 30 L18 32 L28 40 Z" fill="#a6843d" />
+      <path d="M32 26 L58 22 L60 30 L46 32 L36 40 Z" fill="#e6c56a" />
+      <path d="M18 28 L8 24 L14 34 Z" fill="#6a4420" />
+      <path d="M46 28 L56 24 L50 34 Z" fill="#f0d48a" />
+      <path d="M28 30 H36 L33 52 Z" fill="#8a6830" />
+      <circle cx="32" cy="16" r="6" fill="#f0d48a" />
+      <path d="M36 14 L46 12 L37 20 Z" fill="#e6c56a" />
+      <circle cx="30" cy="15" r="1.2" fill="#2a1c10" />
+    </svg>
   );
 }
 
 function LuckIcon(props: IconProps) {
   return (
-    <Plate tone="earth" shape="square" {...props}>
-      <g fill="#6d8a48">
-        <circle cx="32" cy="22" r="7" />
-        <circle cx="23" cy="32" r="7" />
-        <circle cx="41" cy="32" r="7" />
-        <circle cx="32" cy="34" r="5" fill="#8ea86a" />
-      </g>
-      <path d="M32 38 V50" stroke="#3e5a30" strokeWidth="2.2" />
-    </Plate>
+    <svg viewBox="0 0 64 64" className={props.className} aria-hidden="true">
+      <circle cx="18" cy="20" r="10" fill="#efe8dc" />
+      <circle cx="14.5" cy="19" r="2.2" fill="#1a120c" />
+      <circle cx="21.5" cy="19" r="2.2" fill="#1a120c" />
+      <path d="M14 25 H22" stroke="#1a120c" strokeWidth="1.4" />
+      <path d="M15 28 H21 L19 36 H17 Z" fill="#d7d0c4" />
+      <circle cx="46" cy="14" r="7" fill="none" stroke="#e6e2d8" strokeWidth="2.4" />
+      <path d="M44 8 L46 4 L48 8" fill="#f8efd4" />
+      <path d="M28 42 H56" stroke="#e6c56a" strokeWidth="2" />
+      <path d="M34 42 L28 54 H42 Z" fill="#c6a15a" stroke="#f0d48a" strokeWidth="1" />
+      <path d="M50 42 L44 54 H58 Z" fill="#c6a15a" stroke="#f0d48a" strokeWidth="1" />
+      <path d="M42 42 V50" stroke="#f0d48a" strokeWidth="1.6" />
+    </svg>
   );
 }
 

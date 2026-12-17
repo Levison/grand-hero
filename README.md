@@ -2,6 +2,8 @@
 
 A hero screen in the manner of Heroes of Might and Magic III. Hover any skill, stat, spell, or possession for the short line in the bar at the bottom. Click it for the longer account. Right-click does the same, except on the spell book, where a left click opens the book and a right click describes it.
 
+The box layout matches the reference screenshot in [`public/reference/homm3-hero-screen.jpg`](public/reference/homm3-hero-screen.jpg): **65** recessed boxes in the same places. See [`public/reference/BOXES.md`](public/reference/BOXES.md).
+
 His name is **Bupah**. The class line reads knight /kə-nĭg′ĭt/. He was a seaman in the navy. That is the work, not the class on this sheet.
 
 ## What he carries

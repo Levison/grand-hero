@@ -207,9 +207,9 @@ button:focus-visible {
 
 .name {
   position: absolute;
-  left: 80px;
-  top: 27px;
-  width: 220px;
+  left: 18px;
+  top: 36px;
+  width: 280px;
   margin: 0;
   font-family: var(--font-body), Georgia, "Palatino Linotype", serif;
   font-size: 22px;
@@ -222,9 +222,9 @@ button:focus-visible {
 
 .level-line {
   position: absolute;
-  left: 78px;
-  top: 56px;
-  width: 224px;
+  left: 18px;
+  top: 58px;
+  width: 280px;
   margin: 0;
   text-align: center;
   color: var(--cream);
@@ -254,10 +254,12 @@ button:focus-visible {
 .primary:nth-child(4) { left: 228px; }
 
 .prim-label {
+  width: 100%;
   font-family: var(--font-body), Georgia, serif;
   font-size: 11px;
   letter-spacing: 0;
   line-height: 14px;
+  text-align: center;
   color: #f0d060;
   white-space: nowrap;
 }
@@ -272,6 +274,7 @@ button:focus-visible {
 }
 
 .prim-num {
+  width: 100%;
   min-width: 0;
   padding: 0;
   text-align: center;
@@ -312,6 +315,18 @@ button:focus-visible {
   flex: none;
   object-fit: contain;
   image-rendering: pixelated;
+}
+
+.skill {
+  gap: 2px;
+  padding: 0;
+}
+
+.skill .skill-icon,
+.skill .skill-icon img,
+.skill .skill-icon svg {
+  width: 42px;
+  height: 42px;
 }
 
 .skill-icon {
@@ -369,18 +384,9 @@ button:focus-visible {
   cursor: pointer;
 }
 
-.mood svg,
-.mood img {
-  width: 28px;
-  height: 32px;
-  flex: none;
-  object-fit: contain;
-  image-rendering: pixelated;
-}
-
 .cell:nth-child(1) { left: 18px; top: 180px; }
-.mood { left: 175px; top: 179px; }
-.mood.luck { left: 233px; }
+.mood { left: 162px; top: 180px; }
+.mood.luck { left: 230px; }
 .cell:nth-child(4) { left: 18px; top: 228px; }
 .cell:nth-child(5) { left: 162px; top: 228px; }
 .skill:nth-child(6) { left: 18px; top: 276px; }
@@ -423,20 +429,27 @@ button:focus-visible {
 
 .mood {
   position: absolute;
-  width: 53px;
-  height: 45px;
+  width: 66px;
+  height: 42px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0;
+  padding: 2px;
+  background: linear-gradient(180deg, rgba(20, 10, 4, 0.35), rgba(90, 58, 32, 0.2));
+  border: 0;
+  box-shadow:
+    inset 1px 1px 0 rgba(0, 0, 0, 0.55),
+    inset -1px -1px 0 rgba(255, 220, 170, 0.16);
   color: var(--cream);
 }
 
-.mood-num {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 16px;
-  color: var(--cream);
+.mood svg,
+.mood img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .meter-unused {
@@ -481,7 +494,7 @@ button:focus-visible {
 .area-helm { left: 444px; top: 22px; }
 .area-neck { left: 444px; top: 72px; }
 .area-armor { left: 444px; top: 123px; }
-.area-boots { left: 316px; top: 287px; }
+.area-boots { left: 444px; top: 287px; }
 .area-cape { left: 503px; top: 234px; }
 .area-weapon { left: 318px; top: 61px; }
 .area-ringr { left: 366px; top: 61px; }
@@ -491,7 +504,7 @@ button:focus-visible {
 .area-misc2 { left: 334px; top: 185px; }
 .area-misc3 { left: 350px; top: 236px; }
 .area-misc4 { left: 366px; top: 287px; }
-.area-misc5 { left: 316px; top: 287px; }
+.area-misc5 { left: 318px; top: 287px; }
 .area-mach1 { left: 499px; top: 22px; }
 .area-mach2 { left: 545px; top: 22px; }
 .area-mach3 { left: 545px; top: 68px; }
@@ -561,33 +574,72 @@ button:focus-visible {
 
 .foot-btn {
   position: absolute;
-  top: 429px;
+  top: 430px;
   display: flex;
-  flex-direction: row;
   align-items: center;
-  gap: 6px;
-  width: 130px;
+  justify-content: center;
+  width: 54px;
   height: 36px;
   padding: 0;
   pointer-events: auto;
-  background: none;
-  border: 0;
+  background: #24140e;
+  border: 1px solid #8a6830;
+  box-shadow: inset 0 1px 0 rgba(255, 220, 170, 0.16);
   color: var(--cream);
-  font-family: var(--font-body), Georgia, serif;
-  font-size: 13px;
-  line-height: 1.05;
-  letter-spacing: 0;
-  text-transform: none;
-  text-align: left;
 }
 
-.foot-btn:first-child { left: 314px; }
-.foot-btn:last-child { left: 454px; }
+/* Centers sit on the backpack's left edge, midpoint, and right edge. */
+.foot-btn:nth-child(1) { left: 311px; }
+.foot-btn:nth-child(2) { left: 425px; }
+.foot-btn:nth-child(3) { left: 539px; }
 
 .foot-btn svg {
-  width: 32px;
-  height: 32px;
+  width: 26px;
+  height: 26px;
   flex: none;
+}
+
+.character-frame {
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 592px;
+  height: 466px;
+  z-index: 3;
+  pointer-events: none;
+  border: 1px solid #c6a15a;
+  box-shadow:
+    inset 0 0 0 1px #3a2414,
+    0 0 0 1px #3a2414;
+}
+
+.character-frame svg {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+}
+
+.character-frame svg.tr {
+  top: -2px;
+  right: -2px;
+  transform: scaleX(-1);
+}
+
+.character-frame svg.bl {
+  bottom: -2px;
+  left: -2px;
+  transform: scaleY(-1);
+}
+
+.character-frame svg.br {
+  right: -2px;
+  bottom: -2px;
+  transform: scale(-1);
+}
+
+.character-frame svg:first-child {
+  top: -2px;
+  left: -2px;
 }
 
 .army-plate {
@@ -746,21 +798,39 @@ button:focus-visible {
 .banner {
   display: block;
   width: 46px;
-  height: 56px;
-  margin: 8px auto 0;
+  height: 40px;
+  margin: 6px auto 4px;
   background:
     linear-gradient(90deg, #6a1018 0 7px, #e6c56a 7px 11px, #f4efe2 11px 20px, #e6c56a 20px 24px, #8b1a22 24px 32px, #e6c56a 32px 36px, #f4efe2 36px);
   clip-path: polygon(0 0, 100% 0, 100% 76%, 50% 100%, 0 76%);
+}
+
+.side-heroes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 0 4px;
 }
 
 .side-portrait {
   display: block;
   width: 48px;
   height: 48px;
-  margin: 12px auto 0;
+  margin: 0;
+  flex: none;
   object-fit: cover;
   object-position: center 20%;
   border: 2px solid #f0d48a;
+  background: #24140e;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.55);
+}
+
+.side-portrait.is-empty {
+  border-color: #6a4018;
+  background:
+    linear-gradient(180deg, rgba(20, 10, 4, 0.55), rgba(60, 36, 20, 0.35)),
+    #2a1810;
 }
 
 .quit {

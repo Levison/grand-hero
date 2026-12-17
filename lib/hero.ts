@@ -636,6 +636,7 @@ export const doll: PaperSlot[] = [
   { id: "boots", kind: "boots", label: "Boots", area: "boots", item: null },
   { id: "misc-3", kind: "misc", label: "Miscellaneous", area: "misc3", item: null },
   { id: "misc-4", kind: "misc", label: "Miscellaneous", area: "misc4", item: null },
+  { id: "misc-5", kind: "misc", label: "Miscellaneous", area: "misc5", item: null },
 ];
 
 export const machines: PaperSlot[] = [
@@ -709,6 +710,27 @@ export const biographyButton: Entry = {
   rule: "A seaman in the navy, a father of three, and the man his grandchildren know.",
   story: "Click the biography button to open the full account.",
 };
+
+/** Middle command button under the backpack (chest icon on the reference screen). */
+export const questLogButton: Entry = {
+  id: "quest-log",
+  title: "Quest Log",
+  hover: "Quest log. No quests on this sheet.",
+  rule: "No quests are written here. The chest matches the third command box on the Heroes III hero screen.",
+  story: "The scroll opens the life. The slash keeps him on the roster. The chest is the middle box.",
+};
+
+/** Eight hero-selector slots on the right strip, matching the reference. */
+export const sideHeroes: Array<{ id: string; filled: boolean }> = [
+  { id: "side-1", filled: true },
+  { id: "side-2", filled: false },
+  { id: "side-3", filled: false },
+  { id: "side-4", filled: false },
+  { id: "side-5", filled: false },
+  { id: "side-6", filled: false },
+  { id: "side-7", filled: false },
+  { id: "side-8", filled: false },
+];
 
 export const biography = {
   title: "Biography",
