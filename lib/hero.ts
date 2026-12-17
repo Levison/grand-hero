@@ -570,16 +570,17 @@ const crewNote =
 
 export const army: Array<Stack | null> = [
   creature({
-    id: "seamen",
-    title: "Able Seamen",
-    icon: "seamen",
-    count: 24,
-    attack: 6,
+    id: "grand-elves-left",
+    title: "Grand Elves",
+    icon: "grandElves",
+    count: 20,
+    attack: 9,
     defense: 5,
-    damage: "2–4",
+    damage: "3–5",
     health: 15,
-    speed: 5,
-    story: `They keep a watch, and they keep a gap closed. ${crewNote}`,
+    speed: 7,
+    shots: 24,
+    story: `Rampart shooters on the left flank. ${crewNote}`,
   }),
   creature({
     id: "lookouts",
@@ -609,7 +610,19 @@ export const army: Array<Stack | null> = [
   null,
   null,
   null,
-  null,
+  creature({
+    id: "grand-elves-right",
+    title: "Grand Elves",
+    icon: "grandElves",
+    count: 20,
+    attack: 9,
+    defense: 5,
+    damage: "3–5",
+    health: 15,
+    speed: 7,
+    shots: 24,
+    story: `Rampart shooters on the right flank. ${crewNote}`,
+  }),
 ];
 
 export function emptyTroop(index: number): Entry {

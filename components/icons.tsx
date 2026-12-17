@@ -680,6 +680,22 @@ function DeckhandsIcon(props: IconProps) {
   );
 }
 
+function GrandElvesIcon(props: IconProps) {
+  return (
+    <Plate tone="earth" shape="square" {...props}>
+      <Bust
+        mark={
+          <g stroke="#1b3f66" strokeWidth="1.5" fill="none">
+            <path d="M38 26 L46 34" />
+            <path d="M40 28 L34 42" />
+            <path d="M42 30 Q36 34 40 40" />
+          </g>
+        }
+      />
+    </Plate>
+  );
+}
+
 function ShieldSpellIcon(props: IconProps) {
   return (
     <Plate tone="earth" shape="square" {...props}>
@@ -786,6 +802,7 @@ const icons = {
   seamen: SeamenIcon,
   lookouts: LookoutsIcon,
   deckhands: DeckhandsIcon,
+  grandElves: GrandElvesIcon,
   shieldSpell: ShieldSpellIcon,
   slow: SlowIcon,
   stone: StoneIcon,
