@@ -129,7 +129,7 @@ export function HeroScreen() {
               <Clickable entry={luck} className="stat" preview={setHover} open={open}>
                 <GameIcon name="luck" />
                 <span className="stat-label">Luck</span>
-                <span className="stat-num">{luck.value}</span>
+                <span className="stat-num">+{luck.value}</span>
               </Clickable>
             </div>
           </section>

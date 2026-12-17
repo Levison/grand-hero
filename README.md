@@ -6,7 +6,7 @@ The name on the sheet is **Seaman** until his name is set. Change `name` in `lib
 
 ## What he carries
 
-Equipped: a plaid shirt in the armor slot, a leather belt, a garden trowel in the main hand, and a paintbrush in the off hand. The other slots are empty.
+Equipped: a sea captain's hat, an ambassador's sash, a plaid shirt in the armor slot, a leather belt, a wedding band in the left ring, a garden trowel in the main hand, and a paintbrush in the off hand. The other slots are empty.
 
 Loose, in the backpack, so they grant nothing until a slot takes them: a canasta deck, and the Everflow Pot of Long Jokes.
 
@@ -14,7 +14,7 @@ The eight skills are Earth Magic, Canasta, Wisdom, Learning, Tactics, Diplomacy,
 
 ## Portrait
 
-Use **Place portrait** under the frame, or drop an image onto it. The likeness stays in that browser.
+The frame starts with a painted portrait, a little rough, in the manner of the old hero portraits. **Place portrait**, or drop an image on the frame, to use a different likeness in that browser. **Clear** brings the painted one back.
 
 Icons on the sheet are drawn in code. Any photograph committed to the repo has to be under 1MB. `npm run build` checks.
 

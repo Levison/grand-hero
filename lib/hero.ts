@@ -37,8 +37,8 @@ const knowledgeBase = 7;
 const attackBonus = 1;
 const defenseBonus = 1;
 const knowledgeBonus = 1;
-const moraleValue = 1;
-const luckValue = 0;
+const moraleValue = 3;
+const luckValue = 1;
 
 const attack = attackBase + attackBonus;
 const defense = defenseBase + defenseBonus;
@@ -138,21 +138,21 @@ export const morale: Numbered = {
   icon: "morale",
   value: moraleValue,
   hover: `Morale +${moraleValue}. Good morale may grant an extra action.`,
-  rule: `Morale +${moraleValue}. Positive morale can let a creature act again in a round. Factors: Leather Belt +1.`,
+  rule: `Morale +${moraleValue}. Positive morale can let a creature act again in a round. Factors: Leather Belt +1, Sea Captain's Hat +1, Wedding Band +1.`,
   story:
-    "The belt is an ordinary one. The lift it gives is the same size as the thing: a day that fits.",
+    "A belt, a captain's hat, and a plain band. Each is a small thing, and the heart they give is the same size.",
 };
 
 export const luck: Numbered = {
   id: "luck",
-  title: `Luck ${luckValue}`,
+  title: `Luck +${luckValue}`,
   caption: "Luck",
   icon: "luck",
   value: luckValue,
-  hover: "Luck 0. Neutral. Nothing equipped changes it.",
-  rule: "Luck 0. Neutral luck leaves a creature's chance of maximum damage where the world set it. Factors: none.",
+  hover: `Luck +${luckValue}. Good luck may deal maximum damage.`,
+  rule: `Luck +${luckValue}. Positive luck can let a creature deal maximum damage. Factors: Ambassador's Sash +1.`,
   story:
-    "The Canasta Deck would add 1 Luck, if a slot held it. It rides in the backpack. The game is for a table.",
+    "The sash is what moves luck off zero. The Canasta Deck would add another 1, if a slot held it. The deck stays in the backpack.",
 };
 
 export const skills: Skill[] = [
@@ -287,6 +287,38 @@ const brush: Entry = {
   rule: "Knowledge +1.",
   story:
     "The off hand holds a paintbrush. Knowledge, here, is the long look before the mark.",
+};
+
+const hat: Entry = {
+  id: "hat",
+  title: "Sea Captain's Hat",
+  caption: "Captain's Hat",
+  icon: "hat",
+  hover: "Sea Captain's Hat. Morale +1.",
+  rule: "Morale +1.",
+  story:
+    "The helm holds a sea captain's hat: a white crown, a black visor, and a gold band. He was a seaman. The hat is the shape of that work, not a rank.",
+};
+
+const sash: Entry = {
+  id: "sash",
+  title: "Ambassador's Sash",
+  caption: "Ambassador's Sash",
+  icon: "sash",
+  hover: "Ambassador's Sash. Luck +1.",
+  rule: "Luck +1.",
+  story:
+    "It sits in the cape slot, which was built for a cloak. This one is an ambassador's sash, blue with a gold edge. Diplomacy is already the skill. The sash is the part you can see.",
+};
+
+const band: Entry = {
+  id: "band",
+  title: "Wedding Band",
+  caption: "Wedding Band",
+  icon: "band",
+  hover: "Wedding Band. Morale +1.",
+  rule: "Morale +1.",
+  story: "A plain gold band in the left ring. He wears it. The rest is his.",
 };
 
 const belt: Entry = {
@@ -528,8 +560,8 @@ export function emptyTroop(index: number): Entry {
 }
 
 export const doll: PaperSlot[] = [
-  { id: "helm", kind: "helm", label: "Headwear", area: "helm", item: null },
-  { id: "cape", kind: "cape", label: "Cape", area: "cape", item: null },
+  { id: "helm", kind: "helm", label: "Headwear", area: "helm", item: hat },
+  { id: "cape", kind: "cape", label: "Cape", area: "cape", item: sash },
   { id: "neck", kind: "neck", label: "Necklace", area: "neck", item: null },
   { id: "ring-r", kind: "ring", label: "Right Ring", area: "ringr", item: null },
   { id: "weapon", kind: "weapon", label: "Main Hand", area: "weapon", item: trowel },
@@ -537,7 +569,7 @@ export const doll: PaperSlot[] = [
   { id: "shield", kind: "shield", label: "Off Hand", area: "shield", item: brush },
   { id: "misc-1", kind: "misc", label: "Miscellaneous", area: "misc1", item: null },
   { id: "belt", kind: "belt", label: "Belt", area: "belt", item: belt },
-  { id: "ring-l", kind: "ring", label: "Left Ring", area: "ringl", item: null },
+  { id: "ring-l", kind: "ring", label: "Left Ring", area: "ringl", item: band },
   { id: "misc-2", kind: "misc", label: "Miscellaneous", area: "misc2", item: null },
   { id: "boots", kind: "boots", label: "Boots", area: "boots", item: null },
   { id: "misc-3", kind: "misc", label: "Miscellaneous", area: "misc3", item: null },
@@ -621,19 +653,29 @@ export const biography = {
   paragraphs: [
     "A seaman in the navy, and a father of three. As a younger man he boxed, and he was known for being a little fiery. His grandchildren know him diplomatic and gentle, and as a good player of canasta.",
     "This sheet reads his first skills as Offense and Tactics, the ring and the watch, and the later ones as the man they met: Diplomacy, Canasta, and Wisdom. Earth Magic is the ground after the sea. Learning and Scholar are the habit of picking a useful thing up and passing it on.",
-    "He wears a plaid shirt, a leather belt, and, in place of a sword and a shield, a garden trowel and a paintbrush. The canasta deck and the Everflow Pot of Long Jokes ride in the backpack. They are his, and they are not equipped, because a game and a long joke belong at a table.",
+    "He wears a sea captain's hat, an ambassador's sash, a plaid shirt, a leather belt, and a wedding band, and, in place of a sword and a shield, a garden trowel and a paintbrush. The canasta deck and the Everflow Pot of Long Jokes ride in the backpack. They are his, and they are not equipped, because a game and a long joke belong at a table.",
   ],
 };
 
-export function portraitEntry(hasImage: boolean): Entry {
-  if (hasImage) {
+export function portraitEntry(kind: "bundled" | "local" | "empty"): Entry {
+  if (kind === "local") {
     return {
       id: "portrait",
       title: "Portrait",
       icon: "emblem",
       hover: "Portrait.",
       rule: "A likeness, placed in the frame.",
-      story: "It stays in this browser until it is cleared.",
+      story: "It stays in this browser until it is cleared. Clearing brings back the painted portrait.",
+    };
+  }
+  if (kind === "bundled") {
+    return {
+      id: "portrait",
+      title: "Portrait",
+      icon: "emblem",
+      hover: "Portrait.",
+      rule: "A likeness, painted a little rough, the way the old hero portraits are.",
+      story: "The cap, the beard, and the striped shirt. Painted from a photograph, and left a little crude.",
     };
   }
   return {

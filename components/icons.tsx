@@ -435,6 +435,38 @@ function BrushIcon(props: IconProps) {
   );
 }
 
+function HatIcon(props: IconProps) {
+  return (
+    <Plate tone="neutral" shape="square" {...props}>
+      <path d="M12 40 Q32 50 54 36 L50 42 Q32 54 14 44 Z" fill="#1a140c" />
+      <path d="M16 38 Q18 18 34 16 Q50 18 48 36 L16 40 Z" fill="#f7f1e4" />
+      <path d="M18 34 H46" stroke="#c6a15a" strokeWidth="2.4" />
+      <circle cx="33" cy="26" r="3.2" fill="none" stroke="#c6a15a" strokeWidth="1.2" />
+      <path d="M33 23.2 V28.8 M30.2 26 H35.8" stroke="#c6a15a" strokeWidth="1" />
+    </Plate>
+  );
+}
+
+function SashIcon(props: IconProps) {
+  return (
+    <Plate tone="neutral" shape="square" {...props}>
+      <path d="M14 14 L28 14 L52 52 L38 52 Z" fill="#1b3f66" stroke="#e6d3a4" strokeWidth="1.3" />
+      <path d="M18 14 L24 14 L48 52 L42 52 Z" fill="#2f6d9a" />
+      <circle cx="33" cy="33" r="5.5" fill="#e6d3a4" />
+      <circle cx="33" cy="33" r="2.4" fill="#1b3f66" />
+    </Plate>
+  );
+}
+
+function BandIcon(props: IconProps) {
+  return (
+    <Plate tone="neutral" shape="square" {...props}>
+      <ellipse cx="32" cy="34" rx="15" ry="11" fill="none" stroke="#c6a15a" strokeWidth="5" />
+      <ellipse cx="32" cy="34" rx="15" ry="11" fill="none" stroke="#f7e7a8" strokeWidth="1.5" />
+    </Plate>
+  );
+}
+
 function BeltIcon(props: IconProps) {
   return (
     <Plate tone="neutral" shape="square" {...props}>
@@ -606,6 +638,9 @@ const icons = {
   trowel: TrowelIcon,
   brush: BrushIcon,
   belt: BeltIcon,
+  hat: HatIcon,
+  sash: SashIcon,
+  band: BandIcon,
   deck: DeckIcon,
   pot: PotIcon,
   spellbook: SpellbookIcon,

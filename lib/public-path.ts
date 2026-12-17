@@ -1,0 +1,6 @@
+/** Prefix a public-file path with the GitHub Pages base path, when one is set. */
+export function publicPath(path: string) {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const suffix = path.startsWith("/") ? path : `/${path}`;
+  return `${base}${suffix}`;
+}

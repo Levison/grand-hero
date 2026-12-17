@@ -4,7 +4,10 @@ import { useRef, useState, useSyncExternalStore } from "react";
 import { Clickable } from "@/components/clickable";
 import { PortraitEmblem } from "@/components/icons";
 import { portraitEntry } from "@/lib/hero";
+import { publicPath } from "@/lib/public-path";
 import type { Entry } from "@/lib/types";
+
+const bundledPortrait = publicPath("/portrait.png");
 
 const STORAGE_KEY = "seaman-hero-portrait";
 const listeners = new Set<() => void>();
@@ -76,10 +79,10 @@ export function Portrait({
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const local = useSyncExternalStore(subscribe, storedPortrait, () => null);
-  const [hidden, setHidden] = useState(false);
+  const [broken, setBroken] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const src = hidden ? null : local;
-  const entry = portraitEntry(Boolean(src));
+  const src = local ?? (broken ? null : bundledPortrait);
+  const entry = portraitEntry(local ? "local" : src ? "bundled" : "empty");
 
   async function take(file: File | undefined) {
     if (!file) return;
@@ -90,7 +93,7 @@ export function Portrait({
     try {
       const url = await compress(file);
       rememberPortrait(url);
-      setHidden(false);
+      setBroken(false);
       setError(null);
     } catch {
       setError("That image could not be read. Try another file.");
@@ -99,7 +102,7 @@ export function Portrait({
 
   function clear() {
     rememberPortrait(null);
-    setHidden(true);
+    setBroken(false);
     setError(null);
   }
 
@@ -116,7 +119,18 @@ export function Portrait({
         {src ? (
           // Data URLs and a dropped-in portrait.png are not next/image sources.
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={src} alt="" />
+          <img
+            src={src}
+            alt=""
+            onError={() => {
+              if (local) {
+                rememberPortrait(null);
+                setError("That image could not be shown.");
+                return;
+              }
+              setBroken(true);
+            }}
+          />
         ) : (
           <PortraitEmblem />
         )}
@@ -125,7 +139,7 @@ export function Portrait({
         <button type="button" className="game-button" onClick={() => inputRef.current?.click()}>
           Place portrait
         </button>
-        {src ? (
+        {local ? (
           <button type="button" className="game-button quiet" onClick={clear}>
             Clear
           </button>
