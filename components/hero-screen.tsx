@@ -139,11 +139,9 @@ export function HeroScreen() {
                 </Clickable>
                 <Clickable entry={morale} className="mood" preview={setHover} open={open}>
                   <GameIcon name="morale" />
-                  <span className="mood-num">+{morale.value}</span>
                 </Clickable>
                 <Clickable entry={luck} className="mood luck" preview={setHover} open={open}>
                   <GameIcon name="luck" />
-                  <span className="mood-num">{luck.value}</span>
                 </Clickable>
                 <Clickable entry={experience} className="cell" preview={setHover} open={open}>
                   <GameIcon name="xp" />

@@ -379,15 +379,9 @@ button:focus-visible {
   cursor: pointer;
 }
 
-.mood svg {
-  width: 28px;
-  height: 28px;
-  flex: none;
-}
-
 .cell:nth-child(1) { left: 18px; top: 180px; }
-.mood { left: 175px; top: 179px; }
-.mood.luck { left: 233px; }
+.mood { left: 162px; top: 180px; }
+.mood.luck { left: 230px; }
 .cell:nth-child(4) { left: 18px; top: 228px; }
 .cell:nth-child(5) { left: 162px; top: 228px; }
 .skill:nth-child(6) { left: 18px; top: 276px; }
@@ -430,25 +424,24 @@ button:focus-visible {
 
 .mood {
   position: absolute;
-  width: 53px;
-  height: 45px;
+  width: 66px;
+  height: 42px;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0;
+  padding: 2px;
+  background: linear-gradient(180deg, rgba(20, 10, 4, 0.35), rgba(90, 58, 32, 0.2));
+  border: 0;
+  box-shadow:
+    inset 1px 1px 0 rgba(0, 0, 0, 0.55),
+    inset -1px -1px 0 rgba(255, 220, 170, 0.16);
   color: var(--cream);
 }
 
 .mood svg {
-  width: 28px;
-  height: 28px;
-}
-
-.mood-num {
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 16px;
-  color: var(--cream);
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .meter-unused {
