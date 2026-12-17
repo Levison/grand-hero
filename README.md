@@ -41,6 +41,6 @@ writes a static site to `out/`, which is what GitHub Pages serves.
 
 ## GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` builds on every push to `main` and deploys to Pages. Pull requests run the same build without publishing. In the repository settings, set Pages to deploy from GitHub Actions. A user site (`yourname.github.io`) is served from the root. A project site is served from `/repository-name`, and the workflow sets that base path itself.
+The workflow in `.github/workflows/pages.yml` builds on every push to `main` and deploys to Pages. Pull requests run the same build without publishing. In the repository settings, Pages must deploy from GitHub Actions. A branch deploy publishes this README through Jekyll and hides the hero screen. A user site (`yourname.github.io`) is served from the root. A project site is served from `/repository-name`, and the workflow sets that base path itself.
 
 This project site is published at [https://levison.github.io/grand-hero/](https://levison.github.io/grand-hero/).
