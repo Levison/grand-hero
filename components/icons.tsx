@@ -195,24 +195,33 @@ export function SlotMark({
 
 export function HeroSilhouette({ className }: IconProps) {
   return (
-    <svg viewBox="0 0 100 112" className={className} aria-hidden="true">
-      <g fill="#8e1e24" stroke="#f0d48a" strokeWidth="0.7" strokeLinejoin="round">
-        <path d="M50 22 C68 34 70 58 60 72 C64 52 60 36 50 26 Z" />
-        <path d="M38 24 C26 26 16 28 6 30 L8 36 C18 34 28 32 40 30 Z" />
-        <path d="M52 24 C60 32 66 36 70 40 L62 44 C60 38 56 32 48 28 Z" />
-        <path d="M34 24 C32 18 38 16 45 16 C54 16 60 20 58 26 L62 42 L56 64 L52 76 L46 76 L44 66 L40 76 L34 76 L38 64 L32 42 Z" />
-        <ellipse cx="45" cy="11" rx="6.5" ry="7.5" />
-      </g>
-      <g fill="none" stroke="#f0d48a" strokeWidth="0.45" strokeLinecap="round" opacity="0.85">
-        <path d="M42 10 H44.5 M46.5 10 H49" />
-        <path d="M43 14 Q45 16 48 14" />
-        <path d="M45 20 V62" />
+    <svg viewBox="0 0 270 340" className={className} aria-hidden="true">
+      <g fill="#9a1e26" stroke="#f0d48a" strokeWidth="2" strokeLinejoin="round">
+        <path d="M154 74 C110 66 70 64 36 72 C28 76 26 88 36 92 C72 98 112 94 152 98 Z" />
+        <path d="M36 62 C22 62 14 78 22 92 C32 104 52 100 54 84 C56 70 48 62 36 62 Z" />
+        <path d="M148 80 C146 130 128 180 116 236 C106 278 126 308 152 318 L170 334 L190 316 C216 302 232 248 222 186 C214 140 204 108 194 84 Z" />
+        <path d="M188 98 C222 124 254 168 256 214 C258 258 244 292 224 306 C210 272 218 214 206 164 C200 132 194 110 188 98 Z" />
+        <path d="M176 12 C200 12 216 32 214 54 C212 74 196 84 176 84 C156 84 140 72 142 50 C144 26 154 12 176 12 Z" />
       </g>
     </svg>
   );
 }
 
-export function FormationGlyph({ kind, className }: { kind: "tight" | "loose"; className?: string }) {
+export function FormationGlyph({
+  kind,
+  className,
+}: {
+  kind: "tight" | "loose" | "split";
+  className?: string;
+}) {
+  if (kind === "split") {
+    return (
+      <svg viewBox="0 0 48 36" className={className} aria-hidden="true">
+        <path d="M10 18 H22 M26 18 H38" stroke="#f0d48a" strokeWidth="2" />
+        <path d="M16 12 L8 18 L16 24 M32 12 L40 18 L32 24" fill="none" stroke="#f0d48a" strokeWidth="2" />
+      </svg>
+    );
+  }
   const gap = kind === "tight" ? 10 : 16;
   return (
     <svg viewBox="0 0 48 36" className={className} aria-hidden="true">
@@ -251,7 +260,7 @@ export function DismissGlyph({ className }: IconProps) {
 
 function EarthIcon(props: IconProps) {
   return (
-    <Plate tone="earth" shape="round" {...props}>
+    <Plate tone="earth" shape="square" {...props}>
       <path d="M10 48 L20 32 L28 40 L36 22 L54 48 Z" fill="#6b5344" />
       <path d="M16 48 L26 36 L34 44 L42 30 L50 48 Z" fill="#8d7360" />
       <path d="M30 30 Q36 18 42 28" fill="#3e5a30" />
@@ -263,7 +272,7 @@ function EarthIcon(props: IconProps) {
 
 function CanastaIcon(props: IconProps) {
   return (
-    <Plate tone="adventure" shape="round" {...props}>
+    <Plate tone="adventure" shape="square" {...props}>
       <Cards />
     </Plate>
   );
@@ -271,7 +280,7 @@ function CanastaIcon(props: IconProps) {
 
 function WisdomIcon(props: IconProps) {
   return (
-    <Plate tone="magic" shape="round" {...props}>
+    <Plate tone="magic" shape="square" {...props}>
       <ellipse cx="32" cy="36" rx="14" ry="15" fill="#c4a574" />
       <path d="M18 30 L24 16 L30 30" fill="#8d6b3e" />
       <path d="M46 30 L40 16 L34 30" fill="#8d6b3e" />
@@ -287,7 +296,7 @@ function WisdomIcon(props: IconProps) {
 
 function LearningIcon(props: IconProps) {
   return (
-    <Plate tone="adventure" shape="round" {...props}>
+    <Plate tone="adventure" shape="square" {...props}>
       <path d="M14 30 H30 Q32 42 14 46 Z" fill="#f4efe2" />
       <path d="M50 30 H34 Q32 42 50 46 Z" fill="#e7d3a4" />
       <path d="M32 30 V46" stroke="#6b4423" strokeWidth="1.2" />
@@ -303,7 +312,7 @@ function LearningIcon(props: IconProps) {
 
 function TacticsIcon(props: IconProps) {
   return (
-    <Plate tone="combat" shape="round" {...props}>
+    <Plate tone="combat" shape="square" {...props}>
       <path d="M16 16 H46 V48 H18 L16 16 Z" fill="#f4efe2" />
       <path d="M16 16 L20 12 H48 L46 16" fill="#e6d3a4" />
       {[0, 1, 2].map((row) =>
@@ -323,7 +332,7 @@ function TacticsIcon(props: IconProps) {
 
 function DiplomacyIcon(props: IconProps) {
   return (
-    <Plate tone="adventure" shape="round" {...props}>
+    <Plate tone="adventure" shape="square" {...props}>
       <path
         d="M12 40 Q14 26 24 30 L30 24 L34 32 L28 40 Q18 44 12 40 Z"
         fill="#f4efe2"
@@ -343,7 +352,7 @@ function DiplomacyIcon(props: IconProps) {
 
 function ScholarIcon(props: IconProps) {
   return (
-    <Plate tone="magic" shape="round" {...props}>
+    <Plate tone="magic" shape="square" {...props}>
       <path d="M14 28 H30 Q32 40 14 46 Z" fill="#f4efe2" />
       <path d="M50 28 H34 Q32 40 50 46 Z" fill="#d7e4f2" />
       <circle cx="24" cy="24" r="5" fill="none" stroke="#e6d3a4" strokeWidth="1.5" />
@@ -357,7 +366,7 @@ function ScholarIcon(props: IconProps) {
 
 function OffenseIcon(props: IconProps) {
   return (
-    <Plate tone="combat" shape="round" {...props}>
+    <Plate tone="combat" shape="square" {...props}>
       <g transform="rotate(-28 32 32)">
         <path d="M32 14 L35 40 L32 44 L29 40 Z" fill="#f4f1ea" />
         <rect x="26" y="40" width="12" height="3" fill="#e6d3a4" />
@@ -374,7 +383,7 @@ function OffenseIcon(props: IconProps) {
 
 function AttackIcon(props: IconProps) {
   return (
-    <Plate tone="combat" shape="round" {...props}>
+    <Plate tone="combat" shape="square" {...props}>
       <Sword />
     </Plate>
   );
@@ -382,7 +391,7 @@ function AttackIcon(props: IconProps) {
 
 function DefenseIcon(props: IconProps) {
   return (
-    <Plate tone="magic" shape="round" {...props}>
+    <Plate tone="magic" shape="square" {...props}>
       <path d="M20 14 H44 L44 34 Q32 54 20 34 Z" fill="#8eb4d8" stroke="#f4efe2" strokeWidth="1.4" />
       <path d="M32 18 V40" stroke="#1a3a5c" strokeWidth="2" />
     </Plate>
@@ -391,7 +400,7 @@ function DefenseIcon(props: IconProps) {
 
 function PowerIcon(props: IconProps) {
   return (
-    <Plate tone="magic" shape="round" {...props}>
+    <Plate tone="magic" shape="square" {...props}>
       <path d="M14 26 H30 Q32 40 14 46 Z" fill="#f4efe2" />
       <path d="M50 26 H34 Q32 40 50 46 Z" fill="#8e2c2c" />
       <path d="M32 26 V46" stroke="#6b4423" strokeWidth="1.2" />
@@ -402,7 +411,7 @@ function PowerIcon(props: IconProps) {
 
 function KnowledgeIcon(props: IconProps) {
   return (
-    <Plate tone="magic" shape="round" {...props}>
+    <Plate tone="magic" shape="square" {...props}>
       <path d="M16 16 H46 V48 H16 Z" fill="#1e4d86" />
       <path d="M16 16 H46 V48 H16 Z" fill="none" stroke="#e6d3a4" strokeWidth="1.5" />
       <path d="M21 24 H41 M21 30 H41 M21 36 H34" stroke="#d7e4f2" strokeWidth="1.6" />
@@ -413,7 +422,7 @@ function KnowledgeIcon(props: IconProps) {
 
 function MoraleIcon(props: IconProps) {
   return (
-    <Plate tone="adventure" shape="round" {...props}>
+    <Plate tone="adventure" shape="square" {...props}>
       <circle cx="32" cy="32" r="14" fill="#f4efe2" />
       <circle cx="27" cy="30" r="1.4" fill="#2a1c10" />
       <circle cx="37" cy="30" r="1.4" fill="#2a1c10" />
@@ -424,7 +433,7 @@ function MoraleIcon(props: IconProps) {
 
 function LuckIcon(props: IconProps) {
   return (
-    <Plate tone="earth" shape="round" {...props}>
+    <Plate tone="earth" shape="square" {...props}>
       <g fill="#6d8a48">
         <circle cx="32" cy="22" r="7" />
         <circle cx="23" cy="32" r="7" />
@@ -438,7 +447,7 @@ function LuckIcon(props: IconProps) {
 
 function SpecialtyIcon(props: IconProps) {
   return (
-    <Plate tone="adventure" shape="round" {...props}>
+    <Plate tone="adventure" shape="square" {...props}>
       <polygon points={starPoints(20, 34, 7)} fill="#e6d3a4" />
       <polygon points={starPoints(32, 24, 8)} fill="#f8efd4" />
       <polygon points={starPoints(44, 34, 7)} fill="#e6d3a4" />
@@ -448,7 +457,7 @@ function SpecialtyIcon(props: IconProps) {
 
 function XpIcon(props: IconProps) {
   return (
-    <Plate tone="adventure" shape="round" {...props}>
+    <Plate tone="adventure" shape="square" {...props}>
       <polygon points={starPoints(32, 32, 14)} fill="#e6d3a4" />
     </Plate>
   );
@@ -456,7 +465,7 @@ function XpIcon(props: IconProps) {
 
 function ManaIcon(props: IconProps) {
   return (
-    <Plate tone="adventure" shape="round" {...props}>
+    <Plate tone="adventure" shape="square" {...props}>
       <path d="M18 18 H42 V40 Q32 48 22 40 V18 Z" fill="#f4efe2" />
       <path d="M18 18 Q12 24 18 30" fill="none" stroke="#c6a15a" strokeWidth="2" />
       <path d="M42 18 Q48 24 42 30" fill="none" stroke="#c6a15a" strokeWidth="2" />
@@ -467,7 +476,7 @@ function ManaIcon(props: IconProps) {
 
 function EmblemIcon(props: IconProps) {
   return (
-    <Plate tone="magic" shape="round" {...props}>
+    <Plate tone="magic" shape="square" {...props}>
       <g fill="none" stroke="#e6d3a4" strokeWidth="2" strokeLinecap="round">
         <circle cx="32" cy="22" r="5" />
         <path d="M32 27 V46 M22 34 H42" />
@@ -626,7 +635,7 @@ function SpellbookIcon(props: IconProps) {
 
 function SeamenIcon(props: IconProps) {
   return (
-    <Plate tone="magic" shape="round" {...props}>
+    <Plate tone="magic" shape="square" {...props}>
       <Bust mark={<path d="M28 40 H36 M32 37 V44" stroke="#1b3f66" strokeWidth="1.4" />} />
     </Plate>
   );
@@ -634,7 +643,7 @@ function SeamenIcon(props: IconProps) {
 
 function LookoutsIcon(props: IconProps) {
   return (
-    <Plate tone="magic" shape="round" {...props}>
+    <Plate tone="magic" shape="square" {...props}>
       <Bust
         mark={
           <g stroke="#1b3f66" strokeWidth="1.6" fill="none">
@@ -649,7 +658,7 @@ function LookoutsIcon(props: IconProps) {
 
 function DeckhandsIcon(props: IconProps) {
   return (
-    <Plate tone="magic" shape="round" {...props}>
+    <Plate tone="magic" shape="square" {...props}>
       <Bust mark={<circle cx="32" cy="44" r="4" fill="none" stroke="#1b3f66" strokeWidth="1.5" />} />
     </Plate>
   );
@@ -657,7 +666,7 @@ function DeckhandsIcon(props: IconProps) {
 
 function ShieldSpellIcon(props: IconProps) {
   return (
-    <Plate tone="earth" shape="round" {...props}>
+    <Plate tone="earth" shape="square" {...props}>
       <path d="M20 16 H44 L44 34 Q32 52 20 34 Z" fill="#d7e4c8" stroke="#f4efe2" strokeWidth="1.2" />
     </Plate>
   );
@@ -665,7 +674,7 @@ function ShieldSpellIcon(props: IconProps) {
 
 function SlowIcon(props: IconProps) {
   return (
-    <Plate tone="earth" shape="round" {...props}>
+    <Plate tone="earth" shape="square" {...props}>
       <path d="M24 18 H40 L32 32 L40 46 H24 L32 32 Z" fill="#e6d3a4" />
     </Plate>
   );
@@ -673,7 +682,7 @@ function SlowIcon(props: IconProps) {
 
 function StoneIcon(props: IconProps) {
   return (
-    <Plate tone="earth" shape="round" {...props}>
+    <Plate tone="earth" shape="square" {...props}>
       <rect x="18" y="28" width="12" height="10" fill="#b7b7ae" />
       <rect x="30" y="22" width="14" height="12" fill="#9aa39a" />
       <rect x="22" y="38" width="18" height="10" fill="#c5ccc4" />
@@ -683,7 +692,7 @@ function StoneIcon(props: IconProps) {
 
 function ViewEarthIcon(props: IconProps) {
   return (
-    <Plate tone="earth" shape="round" {...props}>
+    <Plate tone="earth" shape="square" {...props}>
       <path d="M12 42 Q24 30 32 40 Q42 28 54 42 V50 H12 Z" fill="#3e5a30" />
       <circle cx="32" cy="24" r="7" fill="#f4efe2" />
       <circle cx="32" cy="24" r="3" fill="#1a3a5c" />
@@ -693,7 +702,7 @@ function ViewEarthIcon(props: IconProps) {
 
 function QuicksandIcon(props: IconProps) {
   return (
-    <Plate tone="earth" shape="round" {...props}>
+    <Plate tone="earth" shape="square" {...props}>
       <ellipse cx="32" cy="40" rx="16" ry="8" fill="#c6a15a" />
       <circle cx="26" cy="38" r="2" fill="#6b4423" />
       <circle cx="34" cy="42" r="2" fill="#6b4423" />
@@ -704,7 +713,7 @@ function QuicksandIcon(props: IconProps) {
 
 function AntimagicIcon(props: IconProps) {
   return (
-    <Plate tone="earth" shape="round" {...props}>
+    <Plate tone="earth" shape="square" {...props}>
       <polygon points={starPoints(32, 32, 12)} fill="#e6d3a4" />
       <path d="M18 18 L46 46" stroke="#7a382c" strokeWidth="3" />
     </Plate>
@@ -713,7 +722,7 @@ function AntimagicIcon(props: IconProps) {
 
 function PortalIcon(props: IconProps) {
   return (
-    <Plate tone="earth" shape="round" {...props}>
+    <Plate tone="earth" shape="square" {...props}>
       <path d="M20 48 V28 Q32 12 44 28 V48" fill="#1b3f66" stroke="#e6d3a4" strokeWidth="1.4" />
       <path d="M28 48 V34 H36 V48" fill="#e6d3a4" />
     </Plate>
@@ -722,7 +731,7 @@ function PortalIcon(props: IconProps) {
 
 function ImplosionIcon(props: IconProps) {
   return (
-    <Plate tone="combat" shape="round" {...props}>
+    <Plate tone="combat" shape="square" {...props}>
       <circle cx="32" cy="32" r="12" fill="#2a1c10" stroke="#e6d3a4" strokeWidth="1.4" />
       <path d="M32 20 V44 M20 32 H44 M24 24 L40 40 M40 24 L24 40" stroke="#c4552a" strokeWidth="1.4" />
     </Plate>

@@ -11,6 +11,7 @@ import {
   SlotMark,
 } from "@/components/icons";
 import { Portrait } from "@/components/portrait";
+import { publicPath } from "@/lib/public-path";
 import {
   army,
   backpack,
@@ -93,6 +94,7 @@ export function HeroScreen() {
 
   return (
     <div className="desk">
+      <div className="screen">
       <div className="window">
         <div className="bezel">
           <div className="panels">
@@ -125,16 +127,14 @@ export function HeroScreen() {
                     <span className="cell-value">{specialty.caption}</span>
                   </span>
                 </Clickable>
-                <div className="mood-pair">
-                  <Clickable entry={morale} className="mood" preview={setHover} open={open}>
-                    <GameIcon name="morale" />
-                    <span className="mood-num">+{morale.value}</span>
-                  </Clickable>
-                  <Clickable entry={luck} className="mood" preview={setHover} open={open}>
-                    <GameIcon name="luck" />
-                    <span className="mood-num">{luck.value}</span>
-                  </Clickable>
-                </div>
+                <Clickable entry={morale} className="mood" preview={setHover} open={open}>
+                  <GameIcon name="morale" />
+                  <span className="mood-num">+{morale.value}</span>
+                </Clickable>
+                <Clickable entry={luck} className="mood luck" preview={setHover} open={open}>
+                  <GameIcon name="luck" />
+                  <span className="mood-num">{luck.value}</span>
+                </Clickable>
                 <Clickable entry={experience} className="cell" preview={setHover} open={open}>
                   <GameIcon name="xp" />
                   <span className="cell-text">
@@ -179,10 +179,8 @@ export function HeroScreen() {
                 ))}
               </div>
               <div className="backpack">
-                <h2 className="pack-label">Backpack</h2>
-                <p className="aside">Carried, not worn. A loose thing grants nothing.</p>
                 <div className="pack-row">
-                  {backpack.map((item, index) => (
+                  {backpack.slice(0, 5).map((item, index) => (
                     <SlotButton
                       key={item?.id ?? `pack-${index}`}
                       slot={{
@@ -219,6 +217,7 @@ export function HeroScreen() {
           </div>
 
           <section className="army-bar">
+            <div className="army-plate" />
             <div className="army-row">
               {army.map((stack, index) => {
                 const entry = stack?.entry ?? emptyTroop(index);
@@ -243,6 +242,9 @@ export function HeroScreen() {
               >
                 <FormationGlyph kind="tight" />
               </Clickable>
+              <span className="form-btn form-idle" aria-hidden="true">
+                <FormationGlyph kind="loose" />
+              </span>
               <Clickable
                 entry={formations.loose}
                 className={`form-btn${formation === "loose" ? " is-on" : ""}`}
@@ -251,13 +253,36 @@ export function HeroScreen() {
               >
                 <FormationGlyph kind="loose" />
               </Clickable>
+              <span className="form-btn form-idle" aria-hidden="true">
+                <FormationGlyph kind="split" />
+              </span>
             </div>
           </section>
         </div>
 
+        <aside className="side" aria-hidden="true">
+          <span className="banner" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="side-portrait" src={publicPath("/portrait.png")} alt="" />
+        </aside>
+        <button
+          type="button"
+          className="quit"
+          aria-label="Close"
+          onClick={() => {
+            setInfo(null);
+            setBookOpen(false);
+            setBioOpen(false);
+          }}
+        >
+          <svg viewBox="0 0 28 22" aria-hidden="true">
+            <path d="M2 12 L10 19 L26 2" fill="none" stroke="currentColor" strokeWidth="3" />
+          </svg>
+        </button>
         <div className="statusbar" aria-live="polite">
           <p>{line}</p>
         </div>
+        <div className="frame" />
       </div>
 
       {bookOpen ? (
@@ -343,6 +368,7 @@ export function HeroScreen() {
           onClose={() => setInfo(null)}
         />
       ) : null}
+      </div>
     </div>
   );
 }
