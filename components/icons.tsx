@@ -139,12 +139,6 @@ const marks: Record<SlotKind, ReactNode> = {
   weapon: <path d="M40 16 L24 44 M22 46 H34" />,
   shield: <path d="M22 16 H42 L42 32 Q32 50 22 32 Z" />,
   armor: <path d="M22 20 L16 28 L22 30 V48 H42 V30 L48 28 L42 20 L32 28 Z" />,
-  belt: (
-    <>
-      <path d="M12 32 H52" />
-      <rect x="26" y="26" width="12" height="12" />
-    </>
-  ),
   ring: <circle cx="32" cy="32" r="8" />,
   boots: <path d="M26 16 H36 V36 H44 V46 H22 V36 H26 Z" />,
   misc: <path d="M32 16 L44 32 L32 48 L20 32 Z" />,
@@ -590,18 +584,6 @@ function BandIcon(props: IconProps) {
   );
 }
 
-function BeltIcon(props: IconProps) {
-  return (
-    <Plate tone="neutral" shape="square" {...props}>
-      <rect x="8" y="28" width="48" height="8" rx="2" fill="#6b4423" />
-      <rect x="26" y="24" width="12" height="16" rx="1" fill="#e6d3a4" stroke="#8a6a32" />
-      <path d="M32 26 V38" stroke="#8a6a32" strokeWidth="1.4" />
-      <circle cx="16" cy="32" r="1" fill="#2a1c10" />
-      <circle cx="22" cy="32" r="1" fill="#2a1c10" />
-    </Plate>
-  );
-}
-
 function DeckIcon(props: IconProps) {
   return (
     <Plate tone="adventure" shape="square" {...props}>
@@ -760,7 +742,6 @@ const icons = {
   shirt: ShirtIcon,
   trowel: TrowelIcon,
   brush: BrushIcon,
-  belt: BeltIcon,
   hat: HatIcon,
   sash: SashIcon,
   band: BandIcon,

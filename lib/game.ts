@@ -18,10 +18,9 @@
  * Shield, Slow, Stone Skin, View Earth, Quicksand, Anti-Magic,
  * Town Portal, Implosion: same wiki, under those names.
  *
- * Leather Belt is not on the artifact list. There is no belt slot in the
- * game. The belt stays a custom morale item.
- * The plaid shirt, garden trowel, paintbrush, wedding band, canasta deck,
- * and Everflow Pot are not those artifacts either.
+ * There is no belt slot on this sheet. The plaid shirt, garden trowel,
+ * paintbrush, wedding band, canasta deck, and Everflow Pot are not
+ * those artifacts either.
  * Sea Captain's Hat is the relic of that name, so the helm uses its effect.
  */
 
