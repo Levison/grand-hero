@@ -24,7 +24,7 @@ Inventory pieces that match real Heroes III artifacts, the spell book, or the ca
 
 His specialty is Disguise; the icon is the wiki's Disguise spell art in `public/specialty/` (`npm run fetch-specialty-icons`).
 
-Primary skills, morale, luck, experience, and spell points use the wiki's hero-screen icons from `public/stats/` (`npm run fetch-stat-icons`). Any photograph committed to the repo has to be under 1MB. `npm run build` checks.
+Primary skills, morale, luck, experience, and spell points use the wiki's hero-screen icons from `public/stats/` (`npm run fetch-stat-icons`). Morale picks the value-specific art (−3…+3 eagles). Any photograph committed to the repo has to be under 1MB. `npm run build` checks.
 
 ## The plaid
 

@@ -2,6 +2,8 @@
  * Pull primary-skill, morale, luck, experience, and spell-point icons from
  * heroes.thelazy.net — the same art used on the Heroes III hero screen.
  *
+ * Morale icons are value-specific: +3 shows three eagles, 0 is neutral, etc.
+ *
  * Usage: node scripts/fetch-stat-icons.mjs
  */
 import { mkdir, writeFile } from "node:fs/promises";
@@ -16,7 +18,13 @@ const STATS = [
   { id: "defense", file: "Defense skill.png" },
   { id: "power", file: "Power skill.png" },
   { id: "knowledge", file: "Knowledge skill.png" },
-  { id: "morale", file: "Morale.gif" },
+  { id: "morale_0", file: "MoraleN.gif" },
+  { id: "morale_1", file: "Morale.gif" },
+  { id: "morale_2", file: "Morale+2.gif" },
+  { id: "morale_3", file: "Morale+3.gif" },
+  { id: "morale_neg1", file: "Morale-1.gif" },
+  { id: "morale_neg2", file: "Morale-2.gif" },
+  { id: "morale_neg3", file: "Morale-3.gif" },
   { id: "luck", file: "LuckN.gif" },
   { id: "xp", file: "Exp.png" },
   { id: "mana", file: "Spell points.gif" },

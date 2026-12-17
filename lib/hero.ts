@@ -47,6 +47,14 @@ const moraleValue = moraleFactors.reduce((sum, factor) => sum + factor.amount, 0
 /** No equipped item grants luck. The cape uses the Ambassador's Sash effect. */
 const luckValue = 0;
 
+/** Heroes III clamps morale to −3…+3; each step has its own eagle count. */
+function moraleIcon(value: number) {
+  const clamped = Math.max(-3, Math.min(3, Math.trunc(value)));
+  if (clamped === 0) return "/stats/morale_0.gif";
+  if (clamped > 0) return `/stats/morale_${clamped}.gif`;
+  return `/stats/morale_neg${Math.abs(clamped)}.gif`;
+}
+
 const attack = attackBase + attackBonus;
 const defense = defenseBase + defenseBonus;
 const knowledge = knowledgeBase + knowledgeBonus;
@@ -150,7 +158,7 @@ export const morale: Numbered = {
   title: `Morale +${moraleValue}`,
   caption: "Morale",
   icon: "morale",
-  image: "/stats/morale.gif",
+  image: moraleIcon(moraleValue),
   value: moraleValue,
   hover: `Morale +${moraleValue}. Good morale may grant an extra action.`,
   rule: `Morale +${moraleValue}. Positive morale can let a creature act again in a round.`,
