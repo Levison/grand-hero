@@ -292,10 +292,10 @@ button:focus-visible {
   position: absolute;
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   width: 136px;
   height: 42px;
-  padding: 0 0 0 4px;
+  padding: 0;
   background: linear-gradient(180deg, rgba(20, 10, 4, 0.35), rgba(90, 58, 32, 0.2));
   border: 0;
   box-shadow:
@@ -305,36 +305,28 @@ button:focus-visible {
   text-align: left;
 }
 
+/* Experience, spell points, specialty, and skills share one icon column. */
 .cell svg,
 .cell img,
 .skill svg,
 .skill img,
-.skill-icon img {
-  width: 32px;
-  height: 32px;
-  flex: none;
-  object-fit: contain;
-  image-rendering: pixelated;
-}
-
-.skill {
-  gap: 2px;
-  padding: 0;
-}
-
+.skill-icon img,
 .skill .skill-icon,
 .skill .skill-icon img,
 .skill .skill-icon svg {
   width: 42px;
   height: 42px;
+  flex: none;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .skill-icon {
   position: relative;
   display: inline-flex;
   flex: none;
-  width: 32px;
-  height: 32px;
+  width: 42px;
+  height: 42px;
 }
 
 .skill-hit {
