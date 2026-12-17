@@ -9,9 +9,8 @@ import type {
 } from "@/lib/types";
 
 /**
- * His name, when you have it. Until then the sheet uses his rate.
- * The class stays Seaman either way: on this sheet that word is the rate,
- * not a rank he was given.
+ * Bupah. The class line is the word knight with the pronunciation he uses.
+ * He was a seaman in the navy. That is the work, not the class on this sheet.
  *
  * Skill ranks, Basic 1 / Advanced 2 / Expert 3:
  * Earth 2, Canasta 3, Wisdom 3, Learning 2, Tactics 2,
@@ -23,8 +22,8 @@ import type {
  * Grown to Attack 6, Defense 6, Power 4, Knowledge 7 before gear.
  */
 export const hero = {
-  name: "Seaman",
-  heroClass: "Seaman",
+  name: "Bupah",
+  heroClass: "knight /kə-nĭg′ĭt/",
   level: 18,
   experience: 64110,
   experienceFloor: 57533,

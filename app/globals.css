@@ -202,13 +202,15 @@ button:focus-visible {
 
 .level-line {
   position: absolute;
-  left: 70px;
-  top: 57px;
-  width: 240px;
+  left: 78px;
+  top: 56px;
+  width: 224px;
   margin: 0;
   text-align: center;
   color: var(--cream);
-  font-size: 13px;
+  font-size: 12px;
+  line-height: 1.15;
+  white-space: nowrap;
 }
 
 .primary {
