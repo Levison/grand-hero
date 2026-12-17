@@ -22,7 +22,6 @@ export type IconName =
   | "shirt"
   | "trowel"
   | "brush"
-  | "belt"
   | "hat"
   | "sash"
   | "band"
@@ -48,7 +47,6 @@ export type SlotKind =
   | "weapon"
   | "shield"
   | "armor"
-  | "belt"
   | "ring"
   | "boots"
   | "misc"
@@ -72,6 +70,8 @@ export type Entry = {
   rule: string;
   story?: string;
   icon?: IconName;
+  /** Bundled raster path under public/, when the drawn icon is replaced. */
+  image?: string;
   mark?: SlotKind;
   caption?: string;
   factors?: MoraleFactor[];
@@ -84,6 +84,8 @@ export type Skill = Entry & {
   tone: Tone;
   caption: string;
   icon: IconName;
+  /** Set when a heroes.thelazy icon matches this skill's name and rank. */
+  image?: string;
 };
 
 export type School = "earth" | "air" | "water" | "fire";

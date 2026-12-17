@@ -300,10 +300,68 @@ button:focus-visible {
 }
 
 .cell svg,
-.skill svg {
+.skill svg,
+.skill img,
+.skill-icon img {
   width: 32px;
   height: 32px;
   flex: none;
+  image-rendering: pixelated;
+}
+
+.skill-icon {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.skill-hit {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.skill-icon-actions {
+  position: absolute;
+  left: calc(100% + 2px);
+  top: 0;
+  z-index: 5;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+.skill:hover .skill-icon-actions,
+.skill:focus-within .skill-icon-actions,
+.dialog-head .skill-icon:hover .skill-icon-actions,
+.dialog-head .skill-icon:focus-within .skill-icon-actions {
+  display: flex;
+}
+
+.skill-icon-btn {
+  margin: 0;
+  padding: 1px 4px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #2a1c0e;
+  background: linear-gradient(180deg, #f8efd4, #d4bc78);
+  border: 1px solid #8a6830;
+  cursor: pointer;
 }
 
 .mood svg {
@@ -417,7 +475,6 @@ button:focus-visible {
 .area-helm { left: 444px; top: 22px; }
 .area-neck { left: 444px; top: 72px; }
 .area-armor { left: 444px; top: 123px; }
-.area-belt { left: 450px; top: 287px; }
 .area-boots { left: 316px; top: 287px; }
 .area-cape { left: 503px; top: 234px; }
 .area-weapon { left: 318px; top: 61px; }
@@ -786,7 +843,10 @@ button:focus-visible {
   margin-bottom: 12px;
 }
 
-.dialog-head svg {
+.dialog-head svg,
+.dialog-head .skill-icon,
+.dialog-head .skill-icon img,
+.dialog-head .skill-icon svg {
   width: 76px;
   height: 76px;
   flex: none;

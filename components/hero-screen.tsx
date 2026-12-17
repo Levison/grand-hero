@@ -11,6 +11,7 @@ import {
   SlotMark,
 } from "@/components/icons";
 import { Portrait } from "@/components/portrait";
+import { SkillIcon } from "@/components/skill-icon";
 import { publicPath } from "@/lib/public-path";
 import {
   army,
@@ -35,7 +36,7 @@ import {
   specialty,
   spells,
 } from "@/lib/hero";
-import type { Entry, PaperSlot, School } from "@/lib/types";
+import type { Entry, PaperSlot, School, Skill } from "@/lib/types";
 
 type Formation = "tight" | "loose";
 type SpellKind = "combat" | "adventure";
@@ -155,15 +156,22 @@ export function HeroScreen() {
                   </span>
                 </Clickable>
                 {skills.map((skill) => (
-                  <Clickable key={skill.id} entry={skill} className="skill" preview={setHover} open={open}>
-                    <GameIcon name={skill.icon} />
-                    <span className="cell-text">
-                      <span className="skill-level" data-level={skill.level}>
-                        {skill.level}
+                  <div
+                    key={skill.id}
+                    className="skill"
+                    onMouseEnter={() => setHover(skill)}
+                    onMouseLeave={() => setHover(null)}
+                  >
+                    <SkillIcon id={skill.id} icon={skill.icon} image={skill.image} />
+                    <Clickable entry={skill} className="skill-hit" preview={setHover} open={open}>
+                      <span className="cell-text">
+                        <span className="skill-level" data-level={skill.level}>
+                          {skill.level}
+                        </span>
+                        <span className="skill-name">{skill.caption}</span>
                       </span>
-                      <span className="skill-name">{skill.caption}</span>
-                    </span>
-                  </Clickable>
+                    </Clickable>
+                  </div>
                 ))}
               </div>
             </section>
@@ -363,6 +371,7 @@ export function HeroScreen() {
       {activeInfo ? (
         <InfoDialog
           entry={activeInfo}
+          skill={skills.find((skill) => skill.id === activeInfo.id)}
           formation={formation}
           onFormation={() => setFormation((current) => (current === "tight" ? "loose" : "tight"))}
           onClose={() => setInfo(null)}
@@ -418,11 +427,13 @@ function SpellRow({
 
 function InfoDialog({
   entry,
+  skill,
   formation,
   onFormation,
   onClose,
 }: {
   entry: Entry;
+  skill?: Skill;
   formation: Formation;
   onFormation: () => void;
   onClose: () => void;
@@ -444,7 +455,13 @@ function InfoDialog({
         onClick={(event) => event.stopPropagation()}
       >
         <header className="dialog-head">
-          {entry.icon ? <GameIcon name={entry.icon} /> : entry.mark ? <SlotMark kind={entry.mark} /> : null}
+          {skill ? (
+            <SkillIcon id={skill.id} icon={skill.icon} image={skill.image} />
+          ) : entry.icon ? (
+            <GameIcon name={entry.icon} />
+          ) : entry.mark ? (
+            <SlotMark kind={entry.mark} />
+          ) : null}
           <h2 id={titleId}>{entry.title}</h2>
         </header>
         <p>{entry.rule}</p>

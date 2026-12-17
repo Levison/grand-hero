@@ -37,9 +37,8 @@ const knowledgeBase = 7;
 const attackBonus = 1;
 const defenseBonus = 1;
 const knowledgeBonus = 1;
-/** Belt, band, and two that are only his. The helm uses the Sea Captain's Hat relic effect. */
+/** Band, and two that are only his. The helm uses the Sea Captain's Hat relic effect. */
 const moraleFactors = [
-  { label: "Leather Belt", amount: 1 },
   { label: "Wedding Band", amount: 1 },
   { label: "looked at Noodle", amount: 1 },
   { label: "not bad for an old guy", amount: 1 },
@@ -149,7 +148,7 @@ export const morale: Numbered = {
   rule: `Morale +${moraleValue}. Positive morale can let a creature act again in a round.`,
   factors: moraleFactors,
   story:
-    "The belt and the band, and two more that are only his. He looked at Noodle. Not bad for an old guy.",
+    "The band, and two more that are only his. He looked at Noodle. Not bad for an old guy.",
 };
 
 export const luck: Numbered = {
@@ -171,6 +170,7 @@ export const skills: Skill[] = [
     level: "Advanced",
     tone: "earth",
     icon: "earth",
+    image: "/skills/earth.png",
     hover: `${gameSkills.earthMagic.level} ${gameSkills.earthMagic.name}. ${gameSkills.earthMagic.short}`,
     rule: gameSkills.earthMagic.effect,
     story:
@@ -196,6 +196,7 @@ export const skills: Skill[] = [
     level: "Expert",
     tone: "magic",
     icon: "wisdom",
+    image: "/skills/wisdom.png",
     hover: `${gameSkills.wisdom.level} ${gameSkills.wisdom.name}. ${gameSkills.wisdom.short}`,
     rule: gameSkills.wisdom.effect,
     story:
@@ -208,6 +209,7 @@ export const skills: Skill[] = [
     level: "Advanced",
     tone: "adventure",
     icon: "learning",
+    image: "/skills/learning.png",
     hover: `${gameSkills.learning.level} ${gameSkills.learning.name}. ${gameSkills.learning.short}`,
     rule: gameSkills.learning.effect,
     story:
@@ -220,6 +222,7 @@ export const skills: Skill[] = [
     level: "Advanced",
     tone: "combat",
     icon: "tactics",
+    image: "/skills/tactics.png",
     hover: `${gameSkills.tactics.level} ${gameSkills.tactics.name}. ${gameSkills.tactics.short}`,
     rule: gameSkills.tactics.effect,
     story:
@@ -232,6 +235,7 @@ export const skills: Skill[] = [
     level: "Expert",
     tone: "adventure",
     icon: "diplomacy",
+    image: "/skills/diplomacy.png",
     hover: `${gameSkills.diplomacy.level} ${gameSkills.diplomacy.name}. ${gameSkills.diplomacy.short}`,
     rule: gameSkills.diplomacy.effect,
     story:
@@ -244,6 +248,7 @@ export const skills: Skill[] = [
     level: "Advanced",
     tone: "magic",
     icon: "scholar",
+    image: "/skills/scholar.png",
     hover: `${gameSkills.scholar.level} ${gameSkills.scholar.name}. ${gameSkills.scholar.short}`,
     rule: gameSkills.scholar.effect,
     story:
@@ -256,6 +261,7 @@ export const skills: Skill[] = [
     level: "Advanced",
     tone: "combat",
     icon: "offense",
+    image: "/skills/offense.png",
     hover: `${gameSkills.offense.level} ${gameSkills.offense.name}. ${gameSkills.offense.short}`,
     rule: gameSkills.offense.effect,
     story:
@@ -326,17 +332,6 @@ const band: Entry = {
   hover: "Wedding Band. Morale +1.",
   rule: "Morale +1.",
   story: "A plain gold band in the left ring. He wears it. The rest is his.",
-};
-
-const belt: Entry = {
-  id: "belt",
-  title: "Leather Belt",
-  caption: "Leather Belt",
-  icon: "belt",
-  hover: "Leather Belt. Morale +1.",
-  rule: "Morale +1.",
-  story:
-    "A leather belt with a brass buckle. It has no legend. It is worn, which is the point, and the army takes a small heart from a day that fits.",
 };
 
 const deck: Entry = {
@@ -584,7 +579,6 @@ export const doll: PaperSlot[] = [
   { id: "armor", kind: "armor", label: "Armor", area: "armor", item: shirt },
   { id: "shield", kind: "shield", label: "Off Hand", area: "shield", item: brush },
   { id: "misc-1", kind: "misc", label: "Miscellaneous", area: "misc1", item: null },
-  { id: "belt", kind: "belt", label: "Belt", area: "belt", item: belt },
   { id: "ring-l", kind: "ring", label: "Left Ring", area: "ringl", item: band },
   { id: "misc-2", kind: "misc", label: "Miscellaneous", area: "misc2", item: null },
   { id: "boots", kind: "boots", label: "Boots", area: "boots", item: null },
@@ -669,7 +663,7 @@ export const biography = {
   paragraphs: [
     "A seaman in the navy, and a father of three. As a younger man he boxed, and he was known for being a little fiery. His grandchildren know him diplomatic and gentle, and as a good player of canasta.",
     "This sheet reads his first skills as Offense and Tactics, the ring and the watch, and the later ones as the man they met: Diplomacy, Canasta, and Wisdom. Earth Magic is the ground after the sea. Learning and Scholar are the habit of picking a useful thing up and passing it on.",
-    "He wears a sea captain's hat, an ambassador's sash, a plaid shirt, a leather belt, and a wedding band, and, in place of a sword and a shield, a garden trowel and a paintbrush. The canasta deck and the Everflow Pot of Long Jokes ride in the backpack. They are his, and they are not equipped, because a game and a long joke belong at a table.",
+    "He wears a sea captain's hat, an ambassador's sash, a plaid shirt, and a wedding band, and, in place of a sword and a shield, a garden trowel and a paintbrush. The canasta deck and the Everflow Pot of Long Jokes ride in the backpack. They are his, and they are not equipped, because a game and a long joke belong at a table.",
   ],
 };
 
