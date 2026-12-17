@@ -47,3 +47,27 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Confirm Pages is serving the static export
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          url="${PAGE_URL%/}/"
+          if [ "${{ github.event.repository.name }}" = "${{ github.repository_owner }}.github.io" ]; then
+            needle="/_next/"
+          else
+            needle="/${{ github.event.repository.name }}/_next/"
+          fi
+          html=""
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12; do
+            html="$(curl -fsSL "${url}?nocache=${GITHUB_SHA}-${attempt}" || true)"
+            if printf '%s' "$html" | grep -q "$needle"; then
+              echo "GitHub Pages is serving the Next.js export at ${url}"
+              exit 0
+            fi
+            echo "Attempt ${attempt}: ${url} is not the static export yet."
+            sleep 5
+          done
+          echo "::error title=Wrong Pages content::${url} is not serving the Next.js export. In repository settings, set Pages to deploy from GitHub Actions."
+          printf '%s\n' "$html" | head -n 20
+          exit 1
