@@ -466,10 +466,13 @@ button:focus-visible {
   box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.55);
 }
 
-.doll-stage .slot svg {
+.doll-stage .slot svg,
+.doll-stage .slot img {
   width: 100%;
   height: 100%;
   display: block;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .area-helm { left: 444px; top: 22px; }
@@ -538,10 +541,13 @@ button:focus-visible {
   box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.55);
 }
 
-.pack-row .slot svg {
+.pack-row .slot svg,
+.pack-row .slot img {
   width: 100%;
   height: 100%;
   display: block;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .doll-commands {
@@ -844,12 +850,15 @@ button:focus-visible {
 }
 
 .dialog-head svg,
+.dialog-head img,
 .dialog-head .skill-icon,
 .dialog-head .skill-icon img,
 .dialog-head .skill-icon svg {
   width: 76px;
   height: 76px;
   flex: none;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .factors {

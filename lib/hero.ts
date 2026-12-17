@@ -1,4 +1,4 @@
-import { gameArtifacts, gameSkills } from "@/lib/game";
+import { gameArtifacts, gameMachines, gameSkills } from "@/lib/game";
 import type {
   Entry,
   Numbered,
@@ -307,6 +307,7 @@ const hat: Entry = {
   title: "Sea Captain's Hat",
   caption: "Captain's Hat",
   icon: "hat",
+  image: "/artifacts/hat.gif",
   hover: `${gameArtifacts.seaCaptainsHat.name}. ${gameArtifacts.seaCaptainsHat.short}`,
   rule: gameArtifacts.seaCaptainsHat.effect,
   story:
@@ -318,6 +319,7 @@ const sash: Entry = {
   title: "Ambassador's Sash",
   caption: "Ambassador's Sash",
   icon: "sash",
+  image: "/artifacts/sash.gif",
   hover: `${gameArtifacts.ambassadorsSash.name}. ${gameArtifacts.ambassadorsSash.short}`,
   rule: gameArtifacts.ambassadorsSash.effect,
   story:
@@ -361,10 +363,23 @@ export const spellbook: Entry = {
   title: "Spell Book",
   caption: "Spell Book",
   icon: "spellbook",
+  image: "/artifacts/spellbook.gif",
   hover: "Spell Book. Earth spells at the increased effect, and cheaper for the skill. Click to open.",
   rule: "A book of the earth school. Advanced Earth Magic casts them at the increased effect, and cheaper by the spell's level. Expert Wisdom is why a fifth-level page exists.",
   story:
     "Click opens the book. The pages he actually turns are mostly Shield, Slow, and Stone Skin. Implosion is in the back and stays there.",
+};
+
+const catapult: Entry = {
+  id: "catapult",
+  title: "Catapult",
+  caption: "Catapult",
+  icon: "catapult",
+  image: "/artifacts/catapult.gif",
+  hover: `${gameMachines.catapult.name}. ${gameMachines.catapult.short}`,
+  rule: gameMachines.catapult.effect,
+  story:
+    "Every hero brings one. His fires at walls and gates when the fight is a siege, and stays quiet otherwise.",
 };
 
 function spell(
@@ -590,7 +605,7 @@ export const machines: PaperSlot[] = [
   { id: "ballista", kind: "ballista", label: "Ballista", area: "mach1", item: null },
   { id: "ammo", kind: "ammo", label: "Ammo Cart", area: "mach2", item: null },
   { id: "tent", kind: "tent", label: "First Aid Tent", area: "mach3", item: null },
-  { id: "catapult", kind: "catapult", label: "Catapult", area: "mach4", item: null },
+  { id: "catapult", kind: "catapult", label: "Catapult", area: "mach4", item: catapult },
   {
     id: "book",
     kind: "spellbook",

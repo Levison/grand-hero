@@ -615,6 +615,18 @@ function SpellbookIcon(props: IconProps) {
   );
 }
 
+function CatapultIcon(props: IconProps) {
+  return (
+    <Plate tone="neutral" shape="square" {...props}>
+      <path d="M14 46 H50" stroke="#6b4423" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M20 46 L38 22" stroke="#8a6830" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M38 22 H52" stroke="#c6a15a" strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="38" cy="22" r="3.2" fill="#e6c56a" stroke="#6b4423" strokeWidth="1.2" />
+      <path d="M24 46 L24 34 M44 46 L44 38" stroke="#6b4423" strokeWidth="2" strokeLinecap="round" />
+    </Plate>
+  );
+}
+
 function SeamenIcon(props: IconProps) {
   return (
     <Plate tone="magic" shape="square" {...props}>
@@ -748,6 +760,7 @@ const icons = {
   deck: DeckIcon,
   pot: PotIcon,
   spellbook: SpellbookIcon,
+  catapult: CatapultIcon,
   seamen: SeamenIcon,
   lookouts: LookoutsIcon,
   deckhands: DeckhandsIcon,

@@ -10,6 +10,7 @@ import {
   ScrollGlyph,
   SlotMark,
 } from "@/components/icons";
+import { ItemIcon } from "@/components/item-icon";
 import { Portrait } from "@/components/portrait";
 import { SkillIcon } from "@/components/skill-icon";
 import { publicPath } from "@/lib/public-path";
@@ -402,7 +403,11 @@ function SlotButton({
       open={open}
       onActivate={slot.opensBook ? onBook : undefined}
     >
-      {slot.item?.icon ? <GameIcon name={slot.item.icon} /> : <SlotMark kind={slot.kind} plain />}
+      {slot.item?.image || slot.item?.icon ? (
+        <ItemIcon icon={slot.item.icon} image={slot.item.image} />
+      ) : (
+        <SlotMark kind={slot.kind} plain />
+      )}
     </Clickable>
   );
 }
@@ -457,8 +462,8 @@ function InfoDialog({
         <header className="dialog-head">
           {skill ? (
             <SkillIcon id={skill.id} icon={skill.icon} image={skill.image} />
-          ) : entry.icon ? (
-            <GameIcon name={entry.icon} />
+          ) : entry.image || entry.icon ? (
+            <ItemIcon icon={entry.icon} image={entry.image} />
           ) : entry.mark ? (
             <SlotMark kind={entry.mark} />
           ) : null}
