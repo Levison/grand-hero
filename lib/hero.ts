@@ -1,0 +1,647 @@
+import type {
+  Entry,
+  Numbered,
+  PaperSlot,
+  Skill,
+  Spell,
+  Stack,
+} from "@/lib/types";
+
+/**
+ * His name, when you have it. Until then the sheet uses his rate.
+ * The class stays Seaman either way: on this sheet that word is the rate,
+ * not a rank he was given.
+ *
+ * Skill ranks, Basic 1 / Advanced 2 / Expert 3:
+ * Earth 2, Canasta 3, Wisdom 3, Learning 2, Tactics 2,
+ * Diplomacy 3, Scholar 2, Offense 2 = 19.
+ * Two ranks at level 1, then one rank each level, so this is level 18.
+ *
+ * Primary points: 17 from levels 2–18, on a start of
+ * Attack 2, Defense 2, Power 1, Knowledge 1.
+ * Grown to Attack 6, Defense 6, Power 4, Knowledge 7 before gear.
+ */
+export const hero = {
+  name: "Seaman",
+  heroClass: "Seaman",
+  level: 18,
+  experience: 64110,
+  experienceFloor: 57533,
+  nextLevel: 68637,
+};
+
+const attackBase = 6;
+const defenseBase = 6;
+const power = 4;
+const knowledgeBase = 7;
+const attackBonus = 1;
+const defenseBonus = 1;
+const knowledgeBonus = 1;
+const moraleValue = 1;
+const luckValue = 0;
+
+const attack = attackBase + attackBonus;
+const defense = defenseBase + defenseBonus;
+const knowledge = knowledgeBase + knowledgeBonus;
+const mana = knowledge * 10;
+const implosionDamage = power * 75 + 200;
+
+function fmt(n: number) {
+  return n.toLocaleString("en-US");
+}
+
+export const defaultStatus =
+  "Hover for the short account. Click for the longer one.";
+
+export const specialty: Entry = {
+  id: "specialty",
+  title: "Father of Three",
+  caption: "Father of Three",
+  icon: "specialty",
+  hover: "Father of Three gives +1 Attack and +1 Defense to the first three stacks.",
+  rule: "The first three stacks in this army gain +1 Attack and +1 Defense.",
+  story:
+    "Three children. He has three stacks on this sheet, so the bonus sits on all of them. The empty slots under the army are empty on purpose.",
+};
+
+export const experience: Entry = {
+  id: "experience",
+  title: "Experience",
+  icon: "xp",
+  hover: `Level ${hero.level}. ${fmt(hero.experience)} experience.`,
+  rule: `Level ${hero.level}. ${fmt(hero.experience)} experience. Level ${hero.level + 1} comes at ${fmt(hero.nextLevel)}, which is ${fmt(hero.nextLevel - hero.experience)} away.`,
+  story:
+    "This sheet starts him on Offense and Tactics, the ring and the watch, and spends the later levels on diplomacy, canasta, wisdom, and the ground.",
+};
+
+export const manaEntry: Numbered = {
+  id: "mana",
+  title: "Spell Points",
+  caption: "Spell points",
+  icon: "mana",
+  value: mana,
+  hover: `Spell points ${mana}/${mana}.`,
+  rule: `${mana} of ${mana} spell points. Knowledge of ${knowledge} grants ten points for each point.`,
+  story: "A full well. He is not a battlemage, and he does not need to be.",
+};
+
+export const primary: Numbered[] = [
+  {
+    id: "attack",
+    title: `Attack ${attack}`,
+    caption: "Attack",
+    icon: "attack",
+    value: attack,
+    hover: `Attack ${attack}. Added to every creature's attack.`,
+    rule: `Attack ${attack}. ${attackBase} from the hero and ${attackBonus} from the Garden Trowel. Attack is added to each creature's own attack, and the blow lands harder for it.`,
+    story:
+      "Six of this is his, from the years he boxed and the years at sea. The seventh is the garden trowel.",
+  },
+  {
+    id: "defense",
+    title: `Defense ${defense}`,
+    caption: "Defense",
+    icon: "defense",
+    value: defense,
+    hover: `Defense ${defense}. Added to every creature's defense.`,
+    rule: `Defense ${defense}. ${defenseBase} from the hero and ${defenseBonus} from the Plaid Shirt. Defense is added to each creature's own defense, and they take the hit more softly for it.`,
+    story:
+      "Six of this is his. The seventh is a plaid shirt, which is a modest sort of armor.",
+  },
+  {
+    id: "power",
+    title: `Spell Power ${power}`,
+    caption: "Power",
+    icon: "power",
+    value: power,
+    hover: `Spell Power ${power}. Sets how long a spell lasts, and how hard it hits.`,
+    rule: `Spell Power ${power}. No possession raises it. Power sets how long many spells last, and how much damage the damaging ones deal.`,
+    story: `Four is enough to cast, and not enough to make Implosion the point of him. At this Power that spell would deal ${implosionDamage} damage. He does not open with it.`,
+  },
+  {
+    id: "knowledge",
+    title: `Knowledge ${knowledge}`,
+    caption: "Knowledge",
+    icon: "knowledge",
+    value: knowledge,
+    hover: `Knowledge ${knowledge}. Ten spell points for each point, ${mana} in all.`,
+    rule: `Knowledge ${knowledge}. ${knowledgeBase} from the hero and ${knowledgeBonus} from the Paintbrush. Each point grants ten spell points.`,
+    story:
+      "Seven of this is his, and one is the paintbrush: attention, the long look before the mark.",
+  },
+];
+
+export const morale: Numbered = {
+  id: "morale",
+  title: `Morale +${moraleValue}`,
+  caption: "Morale",
+  icon: "morale",
+  value: moraleValue,
+  hover: `Morale +${moraleValue}. Good morale may grant an extra action.`,
+  rule: `Morale +${moraleValue}. Positive morale can let a creature act again in a round. Factors: Leather Belt +1.`,
+  story:
+    "The belt is an ordinary one. The lift it gives is the same size as the thing: a day that fits.",
+};
+
+export const luck: Numbered = {
+  id: "luck",
+  title: `Luck ${luckValue}`,
+  caption: "Luck",
+  icon: "luck",
+  value: luckValue,
+  hover: "Luck 0. Neutral. Nothing equipped changes it.",
+  rule: "Luck 0. Neutral luck leaves a creature's chance of maximum damage where the world set it. Factors: none.",
+  story:
+    "The Canasta Deck would add 1 Luck, if a slot held it. It rides in the backpack. The game is for a table.",
+};
+
+export const skills: Skill[] = [
+  {
+    id: "earth",
+    title: "Advanced Earth Magic",
+    caption: "Earth Magic",
+    level: "Advanced",
+    tone: "earth",
+    icon: "earth",
+    hover: "Advanced Earth Magic casts earth spells at advanced effect.",
+    rule: "Earth spells are cast at the advanced level.",
+    story:
+      "A sailor's second school. Stone, soil, and the ground he came home to. The trowel in his weapon hand is the same idea, smaller, and he uses that one more often.",
+  },
+  {
+    id: "canasta",
+    title: "Expert Canasta",
+    caption: "Canasta",
+    level: "Expert",
+    tone: "adventure",
+    icon: "canasta",
+    hover:
+      "Expert Canasta: stacks sharing a flank gain +2 Attack, and the first counterstrike may be taken back once.",
+    rule: "When two allied stacks share a flank, each gains +2 Attack. Once each combat, the first retaliatory strike made by this army may be taken back and played again.",
+    story:
+      "The real game is the one he plays well. Two decks, a partnership, and a canasta of seven before anyone goes out. The deck itself is in the backpack, which is where a table game belongs.",
+  },
+  {
+    id: "wisdom",
+    title: "Expert Wisdom",
+    caption: "Wisdom",
+    level: "Expert",
+    tone: "magic",
+    icon: "wisdom",
+    hover: "Expert Wisdom allows spells of the fifth level.",
+    rule: "The hero can learn spells of every level, including the fifth.",
+    story:
+      "Implosion is in the book because of this. Most days the book opens nearer the front, on Shield, Slow, and Stone Skin.",
+  },
+  {
+    id: "learning",
+    title: "Advanced Learning",
+    caption: "Learning",
+    level: "Advanced",
+    tone: "adventure",
+    icon: "learning",
+    hover: "Advanced Learning increases experience gained by 10%.",
+    rule: "Experience gained is increased by 10%.",
+    story:
+      "He did learn a second way of being in a room. The skill is advanced, which leaves room in it. Expert would claim the lesson was finished.",
+  },
+  {
+    id: "tactics",
+    title: "Advanced Tactics",
+    caption: "Tactics",
+    level: "Advanced",
+    tone: "combat",
+    icon: "tactics",
+    hover: "Advanced Tactics lets him arrange troops before battle, up to five rows out.",
+    rule: "Before combat he may arrange his troops within five rows of his side. This negates two levels of an enemy hero's Tactics.",
+    story:
+      "A watch is an arrangement of people. So is a stance in a ring. He learned both early, and he still sets his own where they can see and be seen.",
+  },
+  {
+    id: "diplomacy",
+    title: "Expert Diplomacy",
+    caption: "Diplomacy",
+    level: "Expert",
+    tone: "adventure",
+    icon: "diplomacy",
+    hover:
+      "Expert Diplomacy: creatures that would flee offer to join, and surrender costs 60% less.",
+    rule: "All wandering creatures that would normally flee offer to join instead. The cost of surrender is reduced by 60%.",
+    story:
+      "This is the skill his grandchildren would have named first. He settles a room. He would rather a stack come over than be broken.",
+  },
+  {
+    id: "scholar",
+    title: "Advanced Scholar",
+    caption: "Scholar",
+    level: "Advanced",
+    tone: "magic",
+    icon: "scholar",
+    hover: "Advanced Scholar trades spells of the third level and below.",
+    rule: "On meeting another hero, each teaches the other any spell of the third level or below that the other does not know.",
+    story:
+      "A father of three has already been in the habit of passing a useful thing on. He does not hoard one.",
+  },
+  {
+    id: "offense",
+    title: "Advanced Offense",
+    caption: "Offense",
+    level: "Advanced",
+    tone: "combat",
+    icon: "offense",
+    hover: "Advanced Offense increases hand-to-hand damage by 20%.",
+    rule: "Hand-to-hand damage dealt by the hero's troops is increased by 20%.",
+    story:
+      "The boxing years. Advanced, on a man his grandchildren met as diplomatic and gentle. The punch is still in the army. It is no longer the whole of him. He was known, once, for being a little fiery.",
+  },
+];
+
+const shirt: Entry = {
+  id: "shirt",
+  title: "Plaid Shirt",
+  caption: "Plaid Shirt",
+  icon: "shirt",
+  hover: "Plaid Shirt. Defense +1.",
+  rule: "Defense +1.",
+  story:
+    "It sits in the armor slot, which was built for plate. This one is a tan plaid: a brown windowpane on a wheat ground, a pocket on the chest, and the collar open over a light undershirt.",
+};
+
+const trowel: Entry = {
+  id: "trowel",
+  title: "Garden Trowel",
+  caption: "Garden Trowel",
+  icon: "trowel",
+  hover: "Garden Trowel. Attack +1.",
+  rule: "Attack +1.",
+  story:
+    "The weapon slot holds a garden trowel, with soil still in the seam of the blade. Earth Magic is the grand version of the same motion. This is the daily one.",
+};
+
+const brush: Entry = {
+  id: "brush",
+  title: "Paintbrush",
+  caption: "Paintbrush",
+  icon: "brush",
+  hover: "Paintbrush. Knowledge +1.",
+  rule: "Knowledge +1.",
+  story:
+    "The off hand holds a paintbrush. Knowledge, here, is the long look before the mark.",
+};
+
+const belt: Entry = {
+  id: "belt",
+  title: "Leather Belt",
+  caption: "Leather Belt",
+  icon: "belt",
+  hover: "Leather Belt. Morale +1.",
+  rule: "Morale +1.",
+  story:
+    "A leather belt with a brass buckle. It has no legend. It is worn, which is the point, and the army takes a small heart from a day that fits.",
+};
+
+const deck: Entry = {
+  id: "deck",
+  title: "Canasta Deck",
+  caption: "Canasta Deck",
+  icon: "deck",
+  hover: "Canasta Deck, in the backpack. Not equipped.",
+  rule: "Carried, not equipped, so it grants nothing. In a miscellaneous slot it would give Luck +1.",
+  story:
+    "Two packs. Red threes count, and a canasta is seven of a kind before anyone goes out. He plays it well. The deck stays in the bag because the game is for a table, not a march.",
+};
+
+const pot: Entry = {
+  id: "pot",
+  title: "Everflow Pot of Long Jokes",
+  caption: "Everflow Pot",
+  icon: "pot",
+  hover: "Everflow Pot of Long Jokes, in the backpack. Not equipped.",
+  rule: "Carried, not equipped, so the bonus sleeps. In a miscellaneous slot it would give Morale +1, and the joke would still be going.",
+  story:
+    "A pot in the manner of the everflowing vials, except what never runs out is a long joke. He tells them long.",
+};
+
+export const spellbook: Entry = {
+  id: "spellbook",
+  title: "Spell Book",
+  caption: "Spell Book",
+  icon: "spellbook",
+  hover: "Spell Book. Earth spells, cast at advanced effect. Click to open.",
+  rule: "A book of the earth school. Advanced Earth Magic casts them at advanced effect. Expert Wisdom is why a fifth-level page exists.",
+  story:
+    "Click opens the book. The pages he actually turns are mostly Shield, Slow, and Stone Skin. Implosion is in the back and stays there.",
+};
+
+function spell(
+  partial: Omit<Spell, "hover" | "school"> & { school?: Spell["school"] },
+): Spell {
+  return {
+    ...partial,
+    school: partial.school ?? "earth",
+    hover: `${partial.caption}. Level ${partial.level} earth spell, cost ${partial.cost}. Cast at advanced effect.`,
+  };
+}
+
+export const spells: Spell[] = [
+  spell({
+    id: "shield",
+    title: "Shield",
+    caption: "Shield",
+    icon: "shieldSpell",
+    level: 1,
+    cost: 5,
+    kind: "combat",
+    rule: "Advanced: one allied stack takes 30% less damage from hand-to-hand attacks.",
+    story: "He puts something of his between the blow and the people beside him.",
+  }),
+  spell({
+    id: "slow",
+    title: "Slow",
+    caption: "Slow",
+    icon: "slow",
+    level: 1,
+    cost: 6,
+    kind: "combat",
+    rule: "Advanced: one enemy stack has its speed halved.",
+    story: "The later man does not hurry a fight. He lets it lose its feet.",
+  }),
+  spell({
+    id: "stone",
+    title: "Stone Skin",
+    caption: "Stone Skin",
+    icon: "stone",
+    level: 1,
+    cost: 5,
+    kind: "combat",
+    rule: "Advanced: one allied stack gains 6 Defense, for one round per point of Spell Power.",
+    story:
+      "A boxer's hide, and a gardener's hands. The body deciding it can take the next round.",
+  }),
+  spell({
+    id: "view-earth",
+    title: "View Earth",
+    caption: "View Earth",
+    icon: "viewEarth",
+    level: 1,
+    cost: 2,
+    kind: "adventure",
+    rule: "Advanced: reveals every mine and every loose resource on the world view.",
+    story: "After the sea, he learned the ground. Where it holds, and where it gives.",
+  }),
+  spell({
+    id: "quicksand",
+    title: "Quicksand",
+    caption: "Quicksand",
+    icon: "quicksand",
+    level: 2,
+    cost: 8,
+    kind: "combat",
+    rule: "Advanced: six hidden pits. A stack that steps in one stops for the round.",
+    story: "Footwork. He knew it in a ring before he knew it as a spell.",
+  }),
+  spell({
+    id: "antimagic",
+    title: "Anti-Magic",
+    caption: "Anti-Magic",
+    icon: "antimagic",
+    level: 3,
+    cost: 15,
+    kind: "combat",
+    rule: "Advanced: for one round per point of Spell Power, one allied stack can be affected only by fifth-level spells.",
+    story: "Some arguments he does not let in.",
+  }),
+  spell({
+    id: "portal",
+    title: "Town Portal",
+    caption: "Town Portal",
+    icon: "portal",
+    level: 4,
+    cost: 16,
+    kind: "adventure",
+    rule: "Advanced: he may return to any allied town with no visiting hero. The casting spends 300 movement.",
+    story: "The way home. A father of three keeps a road back.",
+  }),
+  spell({
+    id: "implosion",
+    title: "Implosion",
+    caption: "Implosion",
+    icon: "implosion",
+    level: 5,
+    cost: 30,
+    kind: "combat",
+    rule: `Advanced: one enemy stack takes (Power × 75) + 200 damage. At Spell Power ${power}, that is ${implosionDamage}.`,
+    story: "The old fire, written at the back of the book. He does not open with it.",
+  }),
+];
+
+export const schools = [
+  { id: "earth", label: "Earth", color: "#6d8a48" },
+  { id: "air", label: "Air", color: "#d7d3c4" },
+  { id: "water", label: "Water", color: "#6aa4c8" },
+  { id: "fire", label: "Fire", color: "#c4552a" },
+] as const;
+
+function creature(stack: {
+  id: string;
+  title: string;
+  icon: Entry["icon"];
+  count: number;
+  attack: number;
+  defense: number;
+  damage: string;
+  health: number;
+  speed: number;
+  shots?: number;
+  story: string;
+}): Stack {
+  const shots = stack.shots ? `, Shots ${stack.shots}` : "";
+  return {
+    count: stack.count,
+    entry: {
+      id: stack.id,
+      title: stack.title,
+      caption: stack.title,
+      icon: stack.icon,
+      hover: `${stack.title}, ${stack.count}.`,
+      rule: `Attack ${stack.attack}, Defense ${stack.defense}, Damage ${stack.damage}, Health ${stack.health}, Speed ${stack.speed}${shots}.`,
+      story: stack.story,
+    },
+  };
+}
+
+const crewNote =
+  "These are the creature's own stats. In battle the hero's Attack and Defense are added as well, and Father of Three adds 1 Attack and 1 Defense because this stack is among the first three.";
+
+export const army: Array<Stack | null> = [
+  creature({
+    id: "seamen",
+    title: "Able Seamen",
+    icon: "seamen",
+    count: 24,
+    attack: 6,
+    defense: 5,
+    damage: "2–4",
+    health: 15,
+    speed: 5,
+    story: `They keep a watch, and they keep a gap closed. ${crewNote}`,
+  }),
+  creature({
+    id: "lookouts",
+    title: "Lookouts",
+    icon: "lookouts",
+    count: 12,
+    attack: 5,
+    defense: 3,
+    damage: "2–3",
+    health: 8,
+    speed: 6,
+    shots: 8,
+    story: `They say what they see, once. No ammo cart is carried, so the shots are counted. ${crewNote}`,
+  }),
+  creature({
+    id: "deckhands",
+    title: "Deckhands",
+    icon: "deckhands",
+    count: 18,
+    attack: 4,
+    defense: 7,
+    damage: "1–3",
+    health: 18,
+    speed: 4,
+    story: `The work that keeps a hull whole. ${crewNote}`,
+  }),
+  null,
+  null,
+  null,
+  null,
+];
+
+export function emptyTroop(index: number): Entry {
+  return {
+    id: `troop-empty-${index}`,
+    title: "Empty troop slot",
+    hover: "Empty troop slot.",
+    rule: "No creatures stand here.",
+    mark: "troop",
+  };
+}
+
+export const doll: PaperSlot[] = [
+  { id: "helm", kind: "helm", label: "Headwear", area: "helm", item: null },
+  { id: "cape", kind: "cape", label: "Cape", area: "cape", item: null },
+  { id: "neck", kind: "neck", label: "Necklace", area: "neck", item: null },
+  { id: "ring-r", kind: "ring", label: "Right Ring", area: "ringr", item: null },
+  { id: "weapon", kind: "weapon", label: "Main Hand", area: "weapon", item: trowel },
+  { id: "armor", kind: "armor", label: "Armor", area: "armor", item: shirt },
+  { id: "shield", kind: "shield", label: "Off Hand", area: "shield", item: brush },
+  { id: "misc-1", kind: "misc", label: "Miscellaneous", area: "misc1", item: null },
+  { id: "belt", kind: "belt", label: "Belt", area: "belt", item: belt },
+  { id: "ring-l", kind: "ring", label: "Left Ring", area: "ringl", item: null },
+  { id: "misc-2", kind: "misc", label: "Miscellaneous", area: "misc2", item: null },
+  { id: "boots", kind: "boots", label: "Boots", area: "boots", item: null },
+  { id: "misc-3", kind: "misc", label: "Miscellaneous", area: "misc3", item: null },
+  { id: "misc-4", kind: "misc", label: "Miscellaneous", area: "misc4", item: null },
+];
+
+export const machines: PaperSlot[] = [
+  { id: "ballista", kind: "ballista", label: "Ballista", area: "", item: null },
+  { id: "ammo", kind: "ammo", label: "Ammo Cart", area: "", item: null },
+  { id: "tent", kind: "tent", label: "First Aid Tent", area: "", item: null },
+  { id: "catapult", kind: "catapult", label: "Catapult", area: "", item: null },
+  {
+    id: "book",
+    kind: "spellbook",
+    label: "Spell Book",
+    area: "",
+    item: spellbook,
+    opensBook: true,
+  },
+];
+
+export const backpack: Array<Entry | null> = [
+  deck,
+  pot,
+  null,
+  null,
+  null,
+  null,
+  null,
+  null,
+];
+
+export function emptySlot(slot: Pick<PaperSlot, "id" | "label" | "kind">): Entry {
+  return {
+    id: `empty-${slot.id}`,
+    title: slot.label,
+    hover: `${slot.label}. Empty.`,
+    rule: "Nothing is placed here.",
+    mark: slot.kind,
+  };
+}
+
+export const formations: Record<"tight" | "loose", Entry> = {
+  tight: {
+    id: "formation",
+    title: "Tight Formation",
+    icon: "tactics",
+    hover: "Tight formation. Creatures stand in close ranks.",
+    rule: "Creatures are placed in close ranks, each beside the next. Loose formation leaves a gap between them.",
+    story: "He keeps them tight, the way a watch stands. The order below will set them loose.",
+  },
+  loose: {
+    id: "formation",
+    title: "Loose Formation",
+    icon: "tactics",
+    hover: "Loose formation. Creatures stand with room between them.",
+    rule: "Creatures are placed with a gap between stacks. Tight formation closes those gaps.",
+    story: "Loose, they have room to swing. He still prefers the tight watch. The order below brings them back.",
+  },
+};
+
+export const dismiss: Entry = {
+  id: "dismiss",
+  title: "Dismiss Hero",
+  hover: "Dismiss hero.",
+  rule: "He stays on the roster.",
+  story: "A father of three is not a temporary hire.",
+};
+
+export const biographyButton: Entry = {
+  id: "biography-button",
+  title: "Biography",
+  icon: "emblem",
+  hover: "Biography. The life, as this sheet tells it.",
+  rule: "A seaman in the navy, a father of three, and the man his grandchildren know.",
+  story: "Click the biography button to open the full account.",
+};
+
+export const biography = {
+  title: "Biography",
+  paragraphs: [
+    "A seaman in the navy, and a father of three. As a younger man he boxed, and he was known for being a little fiery. His grandchildren know him diplomatic and gentle, and as a good player of canasta.",
+    "This sheet reads his first skills as Offense and Tactics, the ring and the watch, and the later ones as the man they met: Diplomacy, Canasta, and Wisdom. Earth Magic is the ground after the sea. Learning and Scholar are the habit of picking a useful thing up and passing it on.",
+    "He wears a plaid shirt, a leather belt, and, in place of a sword and a shield, a garden trowel and a paintbrush. The canasta deck and the Everflow Pot of Long Jokes ride in the backpack. They are his, and they are not equipped, because a game and a long joke belong at a table.",
+  ],
+};
+
+export function portraitEntry(hasImage: boolean): Entry {
+  if (hasImage) {
+    return {
+      id: "portrait",
+      title: "Portrait",
+      icon: "emblem",
+      hover: "Portrait.",
+      rule: "A likeness, placed in the frame.",
+      story: "It stays in this browser until it is cleared.",
+    };
+  }
+  return {
+    id: "portrait",
+    title: "Portrait",
+    icon: "emblem",
+    hover: "Portrait. A likeness can be placed when one is found.",
+    rule: "No portrait is set. The mark is an anchor and three stars: the sea, and three children.",
+    story: "Place a photograph with the button under the frame, or drop one onto it. It stays in this browser.",
+  };
+}

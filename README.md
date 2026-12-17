@@ -1,0 +1,42 @@
+# Seaman
+
+A hero screen in the manner of Heroes of Might and Magic III. Hover any skill, stat, spell, or possession for the short line in the bar at the bottom. Click it for the longer account. Right-click does the same, except on the spell book, where a left click opens the book and a right click describes it.
+
+The name on the sheet is **Seaman** until his name is set. Change `name` in `lib/hero.ts`. The class stays Seaman: on this sheet that word is his rate.
+
+## What he carries
+
+Equipped: a plaid shirt in the armor slot, a leather belt, a garden trowel in the main hand, and a paintbrush in the off hand. The other slots are empty.
+
+Loose, in the backpack, so they grant nothing until a slot takes them: a canasta deck, and the Everflow Pot of Long Jokes.
+
+The eight skills are Earth Magic, Canasta, Wisdom, Learning, Tactics, Diplomacy, Scholar, and Offense.
+
+## Portrait
+
+Use **Place portrait** under the frame, or drop an image onto it. The likeness stays in that browser.
+
+Icons on the sheet are drawn in code. Any photograph committed to the repo has to be under 1MB. `npm run build` checks.
+
+## The plaid
+
+The shirt is a tan windowpane plaid, brown lines on a wheat ground. The threads are in `lib/plaid.ts`.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+The dev server is on port 4723.
+
+```bash
+npm run build
+```
+
+writes a static site to `out/`, which is what GitHub Pages serves.
+
+## GitHub Pages
+
+The workflow in `.github/workflows/pages.yml` builds on every push to `main` and deploys to Pages. In the repository settings, set Pages to deploy from GitHub Actions. A user site (`yourname.github.io`) is served from the root. A project site is served from `/repository-name`, and the workflow sets that base path itself.
