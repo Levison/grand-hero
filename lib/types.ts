@@ -25,6 +25,7 @@ export type IconName =
   | "hat"
   | "sash"
   | "band"
+  | "loafers"
   | "deck"
   | "pot"
   | "spellbook"

@@ -8,7 +8,7 @@ His name is **Bupah**. The class line reads knight /kə-nĭg′ĭt/. He was a se
 
 ## What he carries
 
-Equipped: a sea captain's hat, an ambassador's sash, a plaid shirt in the armor slot, a wedding band in the left ring, a garden trowel in the main hand, a paintbrush in the off hand, a canasta deck and the Everflow Pot of Long Jokes in miscellaneous slots, a First Aid Tent, a catapult, and the spell book. The other slots are empty.
+Equipped: a sea captain's hat, an ambassador's sash, a plaid shirt in the armor slot, a wedding band in the left ring, brown leather loafers in the boots slot, a garden trowel in the main hand, a paintbrush in the off hand, a canasta deck and the Everflow Pot of Long Jokes in miscellaneous slots, a First Aid Tent, a catapult, and the spell book. The other slots are empty.
 
 The hat is the relic of that name: more movement on water, Summon Boat and Scuttle Boat, and whirlpools spare the army. It is headwear, not a rank. The sash is the major cape of that name, and surrender costs 10% less. The catapult is the war machine every hero carries. The First Aid Tent heals one allied stack each round. The shirt, the trowel, the brush, the band, the deck, and the pot stay his own. The deck grants Luck +1; the pot grants Morale +1.
 

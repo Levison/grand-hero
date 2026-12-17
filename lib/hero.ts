@@ -354,6 +354,17 @@ const band: Entry = {
   story: "Grammy Goodwitch",
 };
 
+const loafers: Entry = {
+  id: "loafers",
+  title: "Brown Leather Loafers",
+  caption: "Brown Loafers",
+  icon: "loafers",
+  hover: "Brown Leather Loafers.",
+  rule: "No combat bonus. Soft brown leather, worn in the boots slot.",
+  story:
+    "The boots slot holds brown leather loafers: a low slip-on, a dark vamp, and a lighter welt. Not marching boots. The sort you wear when the day is not a battle.",
+};
+
 const deck: Entry = {
   id: "deck",
   title: "Canasta Deck",
@@ -659,7 +670,7 @@ export const doll: PaperSlot[] = [
   { id: "misc-1", kind: "misc", label: "Miscellaneous", area: "misc1", item: deck },
   { id: "ring-l", kind: "ring", label: "Left Ring", area: "ringl", item: band },
   { id: "misc-2", kind: "misc", label: "Miscellaneous", area: "misc2", item: pot },
-  { id: "boots", kind: "boots", label: "Boots", area: "boots", item: null },
+  { id: "boots", kind: "boots", label: "Boots", area: "boots", item: loafers },
   { id: "misc-3", kind: "misc", label: "Miscellaneous", area: "misc3", item: null },
   { id: "misc-4", kind: "misc", label: "Miscellaneous", area: "misc4", item: null },
   { id: "misc-5", kind: "misc", label: "Miscellaneous", area: "misc5", item: null },
@@ -763,7 +774,7 @@ export const biography = {
   paragraphs: [
     "A seaman in the navy, and a father of three. As a younger man he boxed, and he was known for being a little fiery. His grandchildren know him diplomatic and gentle, and as a good player of canasta.",
     "This sheet reads his first skills as Offense and Tactics, the ring and the watch, and the later ones as the man they met: Diplomacy, Canasta, and Wisdom. Earth Magic is the ground after the sea. Learning and Scholar are the habit of picking a useful thing up and passing it on.",
-    "He wears a sea captain's hat, an ambassador's sash, a plaid shirt, and a wedding band, and, in place of a sword and a shield, a garden trowel and a paintbrush. The canasta deck and the Everflow Pot of Long Jokes sit in the miscellaneous slots, where the luck and the morale can work. He also brings a First Aid Tent for the wounded on the march.",
+    "He wears a sea captain's hat, an ambassador's sash, a plaid shirt, a wedding band, and brown leather loafers, and, in place of a sword and a shield, a garden trowel and a paintbrush. The canasta deck and the Everflow Pot of Long Jokes sit in the miscellaneous slots, where the luck and the morale can work. He also brings a First Aid Tent for the wounded on the march.",
   ],
 };
 
