@@ -11,7 +11,6 @@ import {
   ScrollGlyph,
   SlotMark,
 } from "@/components/icons";
-import { useInspectMode } from "@/components/inspect-mode";
 import { ItemIcon } from "@/components/item-icon";
 import { Portrait } from "@/components/portrait";
 import { SkillIcon } from "@/components/skill-icon";
@@ -53,7 +52,6 @@ function fmt(n: number) {
 }
 
 export function HeroScreen() {
-  const { mode, toggleMode } = useInspectMode();
   const [hover, setHover] = useState<Entry | null>(null);
   const [info, setInfo] = useState<Entry | null>(null);
   const [bookOpen, setBookOpen] = useState(false);
@@ -359,16 +357,6 @@ export function HeroScreen() {
       </div>
       </div>
       </StageViewport>
-
-      <button
-        type="button"
-        className="inspect-toggle"
-        aria-pressed={mode === "tap"}
-        title={mode === "tap" ? "Tap to inspect (on)" : "Hover to inspect (on)"}
-        onClick={toggleMode}
-      >
-        {mode === "tap" ? "Tap inspect" : "Hover inspect"}
-      </button>
 
       {bookOpen ? (
         <div className="overlay" onClick={() => setBookOpen(false)}>
