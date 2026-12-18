@@ -73,37 +73,6 @@ button:focus-visible {
   will-change: transform;
 }
 
-.stage-chrome {
-  position: absolute;
-  right: 10px;
-  bottom: 10px;
-  z-index: 40;
-  pointer-events: none;
-}
-
-.stage-reset,
-.inspect-toggle {
-  pointer-events: auto;
-  margin: 0;
-  padding: 8px 12px;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #2a1c0e;
-  background: linear-gradient(180deg, #f8efd4, #d4bc78 42%, #a6843d);
-  border: 1px solid #8a6830;
-  box-shadow: 0 1px 0 rgba(255, 240, 200, 0.35);
-  cursor: pointer;
-}
-
-.inspect-toggle {
-  position: absolute;
-  left: 10px;
-  bottom: 10px;
-  z-index: 40;
-}
-
 .stage-shell.is-zoomed {
   cursor: grab;
 }

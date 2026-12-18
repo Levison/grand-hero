@@ -305,7 +305,7 @@ export function StageViewport({ children }: { children: ReactNode }) {
     const point = { x: event.clientX, y: event.clientY };
     const target = event.target as HTMLElement;
     const onControl = Boolean(
-      target.closest("button, a, input, textarea, [role='dialog'], .overlay, .stage-chrome"),
+      target.closest("button, a, input, textarea, [role='dialog'], .overlay"),
     );
     endPointer(event);
 
@@ -371,20 +371,6 @@ export function StageViewport({ children }: { children: ReactNode }) {
         }}
       >
         {children}
-      </div>
-      <div className="stage-chrome">
-        <button
-          type="button"
-          className="stage-reset"
-          onClick={(event) => {
-            event.stopPropagation();
-            resetView();
-          }}
-          aria-label="Reset zoom"
-          title="Reset zoom"
-        >
-          Reset
-        </button>
       </div>
     </div>
   );
