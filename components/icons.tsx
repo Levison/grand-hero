@@ -619,10 +619,12 @@ function ShirtIcon(props: IconProps) {
 function TrowelIcon(props: IconProps) {
   return (
     <Plate tone="neutral" shape="square" {...props}>
-      <path d="M16 14 L30 36" stroke="#6b4423" strokeWidth="5" strokeLinecap="round" />
-      <path d="M28 32 L52 48 L36 54 L24 40 Z" fill="#c5ccd4" stroke="#f4efe2" strokeWidth="1" />
-      <circle cx="40" cy="46" r="1.3" fill="#5a4632" />
-      <circle cx="46" cy="50" r="1" fill="#5a4632" />
+      {/* Short wood handle + wide scooped blade (garden trowel, not a spear) */}
+      <path d="M14 12 L26 28" stroke="#6b4423" strokeWidth="5" strokeLinecap="round" />
+      <path d="M14 12 L26 28" stroke="#a87840" strokeWidth="2.2" strokeLinecap="round" />
+      <ellipse cx="38" cy="42" rx="14" ry="10" transform="rotate(38 38 42)" fill="#c5ccd4" stroke="#f4efe2" strokeWidth="1" />
+      <ellipse cx="37" cy="41" rx="8" ry="5.5" transform="rotate(38 37 41)" fill="#6b4423" opacity="0.55" />
+      <circle cx="34" cy="38" r="1.2" fill="#3a2818" />
     </Plate>
   );
 }
