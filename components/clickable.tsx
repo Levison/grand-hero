@@ -2,6 +2,7 @@
 
 import { useRef, type PointerEvent, type ReactNode } from "react";
 import { useInspectMode } from "@/components/inspect-mode";
+import { playButtonSound } from "@/lib/ui-sound";
 import type { Entry } from "@/lib/types";
 
 const LONG_PRESS_MS = 480;
@@ -13,6 +14,7 @@ export function Clickable({
   onActivate,
   preview,
   open,
+  chromeSound,
 }: {
   entry: Entry;
   className?: string;
@@ -20,6 +22,8 @@ export function Clickable({
   onActivate?: () => void;
   preview: (entry: Entry | null) => void;
   open: (entry: Entry) => void;
+  /** Play original BUTTON.wav — only for real chrome buttons, never slots. */
+  chromeSound?: boolean;
 }) {
   const { mode } = useInspectMode();
   const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -38,6 +42,7 @@ export function Clickable({
     longPressed.current = false;
     longPressTimer.current = setTimeout(() => {
       longPressed.current = true;
+      if (chromeSound) playButtonSound();
       open(entry);
     }, LONG_PRESS_MS);
   }
@@ -59,6 +64,8 @@ export function Clickable({
       longPressed.current = false;
       return;
     }
+
+    if (chromeSound) playButtonSound();
 
     // Shared path: activate targets (spell book) always run on short press.
     if (onActivate) {
@@ -93,6 +100,7 @@ export function Clickable({
         event.preventDefault();
         clearLongPress();
         longPressed.current = false;
+        if (chromeSound) playButtonSound();
         open(entry);
       }}
     >

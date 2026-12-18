@@ -42,6 +42,7 @@ import {
   specialty,
   spells,
 } from "@/lib/hero";
+import { playButtonSound, preloadUiSounds } from "@/lib/ui-sound";
 import type { Entry, PaperSlot, School, Skill } from "@/lib/types";
 
 type Formation = "tight" | "loose";
@@ -70,6 +71,7 @@ export function HeroScreen() {
   }
 
   function showBook() {
+    playButtonSound();
     setBioOpen(false);
     setInfo(null);
     setBookOpen(true);
@@ -87,6 +89,10 @@ export function HeroScreen() {
     setBioOpen(false);
     setHover(null);
   }
+
+  useEffect(() => {
+    preloadUiSounds();
+  }, []);
 
   useEffect(() => {
     function onKey(event: KeyboardEvent) {
@@ -247,13 +253,20 @@ export function HeroScreen() {
                   preview={setHover}
                   open={open}
                   onActivate={showBio}
+                  chromeSound
                 >
                   <ScrollGlyph />
                 </Clickable>
-                <Clickable entry={questLogButton} className="foot-btn" preview={setHover} open={open}>
+                <Clickable
+                  entry={questLogButton}
+                  className="foot-btn"
+                  preview={setHover}
+                  open={open}
+                  chromeSound
+                >
                   <ChestGlyph />
                 </Clickable>
-                <Clickable entry={dismiss} className="foot-btn" preview={setHover} open={open}>
+                <Clickable entry={dismiss} className="foot-btn" preview={setHover} open={open} chromeSound>
                   <DismissGlyph />
                 </Clickable>
               </div>
@@ -283,6 +296,7 @@ export function HeroScreen() {
                 className={`form-btn${formation === "tight" ? " is-on" : ""}`}
                 preview={setHover}
                 open={open}
+                chromeSound
               >
                 <FormationGlyph kind="tight" />
               </Clickable>
@@ -294,6 +308,7 @@ export function HeroScreen() {
                 className={`form-btn${formation === "loose" ? " is-on" : ""}`}
                 preview={setHover}
                 open={open}
+                chromeSound
               >
                 <FormationGlyph kind="loose" />
               </Clickable>
@@ -327,6 +342,7 @@ export function HeroScreen() {
           className="quit"
           aria-label="Close"
           onClick={() => {
+            playButtonSound();
             setInfo(null);
             setBookOpen(false);
             setBioOpen(false);
@@ -405,7 +421,14 @@ export function HeroScreen() {
               >
                 Adventure
               </button>
-              <button type="button" className="game-button" onClick={() => setBookOpen(false)}>
+              <button
+                type="button"
+                className="game-button"
+                onClick={() => {
+                  playButtonSound();
+                  setBookOpen(false);
+                }}
+              >
                 Close
               </button>
             </div>
@@ -421,7 +444,14 @@ export function HeroScreen() {
               <p key={paragraph.slice(0, 32)}>{paragraph}</p>
             ))}
             <div className="dialog-actions">
-              <button type="button" className="game-button" onClick={() => setBioOpen(false)}>
+              <button
+                type="button"
+                className="game-button"
+                onClick={() => {
+                  playButtonSound();
+                  setBioOpen(false);
+                }}
+              >
                 Close
               </button>
             </div>
@@ -552,11 +582,26 @@ function InfoDialog({
         {entry.story ? <p className="story">{entry.story}</p> : null}
         <div className="dialog-actions">
           {entry.id === "formation" ? (
-            <button type="button" className="game-button" onClick={onFormation}>
+            <button
+              type="button"
+              className="game-button"
+              onClick={() => {
+                playButtonSound();
+                onFormation();
+              }}
+            >
               {formation === "tight" ? "Stand loose" : "Stand tight"}
             </button>
           ) : null}
-          <button type="button" className="game-button" data-close onClick={onClose}>
+          <button
+            type="button"
+            className="game-button"
+            data-close
+            onClick={() => {
+              playButtonSound();
+              onClose();
+            }}
+          >
             Close
           </button>
         </div>
