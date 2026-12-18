@@ -21,6 +21,8 @@
  * Disguise     https://heroes.thelazy.net/index.php/Disguise
  * Shield, Slow, Stone Skin, View Earth, Quicksand, Anti-Magic,
  * Town Portal, Implosion: same wiki, under those names.
+ * Bless, Curse, Haste, Magic Arrow, Fireball, Dispel, Teleport, Blind:
+ * same wiki, under those names (Dispel and Teleport are Water Magic).
  *
  * There is no belt slot on this sheet. The plaid shirt, garden trowel,
  * paintbrush, wedding band, canasta deck, and Everflow Pot are not
