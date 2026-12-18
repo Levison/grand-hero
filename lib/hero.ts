@@ -46,7 +46,11 @@ const moraleFactors = [
 ];
 const moraleValue = moraleFactors.reduce((sum, factor) => sum + factor.amount, 0);
 /** Canasta Deck in a miscellaneous slot. The cape uses the Ambassador's Sash effect. */
-const luckValue = 1;
+const luckFactors = [
+  { label: "told a bad joke", amount: -2 },
+  { label: "Canasta Deck", amount: 1 },
+];
+const luckValue = luckFactors.reduce((sum, factor) => sum + factor.amount, 0);
 
 /** Heroes III clamps morale to −3…+3; each step has its own eagle count. */
 function moraleIcon(value: number) {
@@ -54,6 +58,20 @@ function moraleIcon(value: number) {
   if (clamped === 0) return "/stats/morale_0.gif";
   if (clamped > 0) return `/stats/morale_${clamped}.gif`;
   return `/stats/morale_neg${Math.abs(clamped)}.gif`;
+}
+
+/** Heroes III clamps luck to −3…+3; negative values use their own clover art. */
+function luckIcon(value: number) {
+  const clamped = Math.max(-3, Math.min(3, Math.trunc(value)));
+  if (clamped === 0) return "/stats/luck.gif";
+  if (clamped > 0) return "/stats/luck.gif";
+  return `/stats/luck_neg${Math.abs(clamped)}.gif`;
+}
+
+function luckTitle(value: number) {
+  if (value > 0) return `Luck +${value}`;
+  if (value < 0) return `Luck ${value}`;
+  return "Luck 0";
 }
 
 const attack = attackBase + attackBonus;
@@ -170,14 +188,16 @@ export const morale: Numbered = {
 
 export const luck: Numbered = {
   id: "luck",
-  title: `Luck +${luckValue}`,
+  title: luckTitle(luckValue),
   caption: "Luck",
   icon: "luck",
-  image: "/stats/luck.gif",
+  image: luckIcon(luckValue),
   value: luckValue,
-  hover: `Luck +${luckValue}. The Canasta Deck raises it. Good luck may deal maximum damage.`,
-  rule: `Luck +${luckValue}. Positive luck can let a creature deal maximum damage. The Canasta Deck in a miscellaneous slot grants Luck +1.`,
-  story: "The deck sits in a miscellaneous slot now, so the luck is awake.",
+  hover: `${luckTitle(luckValue)}. A bad joke cost him two; the Canasta Deck still adds one. Bad luck may deal minimum damage.`,
+  rule: `${luckTitle(luckValue)}. Negative luck can let a creature deal minimum damage. Heroes III clamps the battle effect at −3. The deck in a miscellaneous slot still grants Luck +1; the joke penalty is separate.`,
+  factors: luckFactors,
+  story:
+    "The deck is still in a miscellaneous slot, but the last joke from the pot landed wrong, and the clovers count it.",
 };
 
 export const skills: Skill[] = [
@@ -774,7 +794,7 @@ export const biography = {
   paragraphs: [
     "A seaman in the navy, and a father of three. As a younger man he boxed, and he was known for being a little fiery. His grandchildren know him diplomatic and gentle, and as a good player of canasta.",
     "This sheet reads his first skills as Offense and Tactics, the ring and the watch, and the later ones as the man they met: Diplomacy, Canasta, and Wisdom. Earth Magic is the ground after the sea. Learning and Scholar are the habit of picking a useful thing up and passing it on.",
-    "He wears a sea captain's hat, an ambassador's sash, a plaid shirt, a wedding band, and brown leather loafers, and, in place of a sword and a shield, a garden trowel and a paintbrush. The canasta deck and the Everflow Pot of Long Jokes sit in the miscellaneous slots, where the luck and the morale can work. He also brings a First Aid Tent for the wounded on the march.",
+    "He wears a sea captain's hat, an ambassador's sash, a plaid shirt, a wedding band, and brown leather loafers, and, in place of a sword and a shield, a garden trowel and a paintbrush. The canasta deck and the Everflow Pot of Long Jokes sit in the miscellaneous slots. The deck still wakes the luck, but he told one joke badly, and the clovers remember. Morale is awake in the pot. He also brings a First Aid Tent for the wounded on the march.",
   ],
 };
 
