@@ -178,21 +178,36 @@ button:focus-visible {
   pointer-events: auto;
 }
 
+/* Recessed leather plates in the top-left: portrait, name, and the four primaries. */
+.plate {
+  background-color: #3d2818;
+  background-image:
+    linear-gradient(rgba(18, 8, 4, 0.28), rgba(18, 8, 4, 0.28)),
+    var(--leather-tex);
+  background-size: auto, 256px 256px;
+  background-repeat: no-repeat, repeat;
+  border: 1px solid #c6a15a;
+  box-shadow:
+    inset 0 0 0 1px #2a180c,
+    inset 2px 2px 4px rgba(0, 0, 0, 0.5),
+    inset -1px -1px 0 rgba(240, 210, 140, 0.28);
+  image-rendering: pixelated;
+}
+
 .portrait-wrap {
   position: absolute;
-  left: 19px;
-  top: 19px;
-  width: 58px;
+  left: 18px;
+  top: 16px;
+  width: 68px;
   z-index: 2;
 }
 
 .portrait-frame {
-  width: 58px;
-  height: 64px;
+  width: 68px;
+  height: 74px;
   padding: 0;
-  border: 1px solid #e6c56a;
-  background: #1a120c;
-  box-shadow: inset 0 0 0 1px #6a5018;
+  overflow: hidden;
+  display: block;
 }
 
 .portrait-frame svg,
@@ -207,7 +222,7 @@ button:focus-visible {
   display: none;
   position: absolute;
   left: 0;
-  top: 66px;
+  top: 76px;
   width: 140px;
   z-index: 4;
   gap: 4px;
@@ -239,11 +254,24 @@ button:focus-visible {
   clip: rect(0 0 0 0);
 }
 
+/* Name plate sits to the right of the portrait and spans the other three columns. */
+.who-copy {
+  inset: auto;
+  left: 88px;
+  top: 16px;
+  width: 208px;
+  height: 74px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 4px 8px 6px;
+}
+
 .name {
-  position: absolute;
-  left: 18px;
-  top: 36px;
-  width: 280px;
+  position: static;
+  width: 100%;
   margin: 0;
   font-family: var(--font-body), Georgia, "Palatino Linotype", serif;
   font-size: 22px;
@@ -255,10 +283,8 @@ button:focus-visible {
 }
 
 .level-line {
-  position: absolute;
-  left: 18px;
-  top: 58px;
-  width: 280px;
+  position: static;
+  width: 100%;
   margin: 0;
   text-align: center;
   color: var(--cream);
@@ -270,15 +296,14 @@ button:focus-visible {
 .primary {
   position: absolute;
   top: 92px;
-  width: 70px;
-  height: 86px;
+  width: 68px;
+  height: 84px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: flex-start;
   gap: 0;
-  padding: 0;
-  background: transparent;
-  border: 0;
+  padding: 2px 2px 1px;
   color: var(--gold-1);
 }
 
@@ -302,7 +327,7 @@ button:focus-visible {
 .primary img {
   width: 42px;
   height: 48px;
-  margin-top: 5px;
+  margin-top: 2px;
   object-fit: contain;
   image-rendering: pixelated;
 }

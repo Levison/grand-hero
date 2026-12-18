@@ -142,7 +142,7 @@ export function HeroScreen() {
             <section className="info-panel">
               <header className="who">
                 <Portrait preview={setHover} open={open} />
-                <div className="who-copy">
+                <div className="who-copy plate">
                   <h1 className="name">{hero.name}</h1>
                   <p className="level-line">
                     Level {hero.level} {hero.heroClass}
@@ -152,7 +152,7 @@ export function HeroScreen() {
 
               <div className="primaries">
                 {primary.map((stat) => (
-                  <Clickable key={stat.id} entry={stat} className="primary" preview={setHover} open={open}>
+                  <Clickable key={stat.id} entry={stat} className="primary plate" preview={setHover} open={open}>
                     <span className="prim-label">{stat.caption}</span>
                     <ItemIcon icon={stat.icon} image={stat.image} />
                     <span className="prim-num">{stat.value}</span>

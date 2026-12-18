@@ -115,7 +115,7 @@ export function Portrait({
         void take(event.dataTransfer.files[0]);
       }}
     >
-      <Clickable entry={entry} className="portrait-frame" preview={preview} open={open}>
+      <Clickable entry={entry} className="portrait-frame plate" preview={preview} open={open}>
         {src ? (
           // Data URLs and a dropped-in portrait.png are not next/image sources.
           // eslint-disable-next-line @next/next/no-img-element
