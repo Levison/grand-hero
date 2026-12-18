@@ -868,6 +868,22 @@ export const biographyButton: Entry = {
   story: "Click the biography button to open the full account.",
 };
 
+export const backpackScrollLeft: Entry = {
+  id: "backpack-left",
+  title: "Backpack",
+  hover: "Scroll the backpack left.",
+  rule: "Five pockets are showing. The arrow turns the pack back.",
+  story: "What does not fit in the five pockets waits behind the left arrow.",
+};
+
+export const backpackScrollRight: Entry = {
+  id: "backpack-right",
+  title: "Backpack",
+  hover: "Scroll the backpack right.",
+  rule: "Five pockets are showing. The arrow turns the pack forward.",
+  story: "What does not fit in the five pockets waits behind the right arrow.",
+};
+
 /** Middle command button under the backpack (chest icon on the reference screen). */
 export const questLogButton: Entry = {
   id: "quest-log",
