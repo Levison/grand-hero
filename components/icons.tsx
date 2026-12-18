@@ -127,6 +127,7 @@ export function PortraitEmblem({ className }: IconProps) {
   );
 }
 
+/** Stroke outlines for framed (non-empty placeholder) marks. */
 const marks: Record<SlotKind, ReactNode> = {
   helm: <path d="M20 42 V30 Q32 16 44 30 V42" />,
   cape: <path d="M24 16 L44 22 L36 50 L22 44 Z" />,
@@ -156,6 +157,71 @@ const marks: Record<SlotKind, ReactNode> = {
   ),
 };
 
+/**
+ * Filled silhouettes for empty HeroScr-style slots.
+ * In the original game these glyphs are painted into the leather recess
+ * (dark umber shapes, soft gold rim) — not stroke outlines.
+ */
+const emptyMarks: Record<SlotKind, ReactNode> = {
+  helm: <path d="M18 44 V28 Q32 12 46 28 V44 H40 V32 Q32 22 24 32 V44 Z" />,
+  cape: <path d="M22 14 L46 22 L38 52 L20 44 Z" />,
+  neck: (
+    <>
+      <path d="M22 20 Q32 32 42 20 L40 24 Q32 34 24 24 Z" />
+      <circle cx="32" cy="40" r="7" />
+    </>
+  ),
+  weapon: (
+    <>
+      <path d="M42 12 L26 46 L22 44 L38 10 Z" />
+      <rect x="20" y="44" width="16" height="5" rx="1" />
+    </>
+  ),
+  shield: <path d="M20 14 H44 V34 Q32 54 20 34 Z" />,
+  armor: <path d="M22 18 L14 28 L22 32 V50 H42 V32 L50 28 L42 18 L32 26 Z" />,
+  ring: (
+    <path
+      fillRule="evenodd"
+      d="M32 20 a12 12 0 1 1 0 24 a12 12 0 1 1 0 -24 M32 26.5 a5.5 5.5 0 1 0 0 11 a5.5 5.5 0 1 0 0 -11"
+    />
+  ),
+  boots: <path d="M24 12 H38 V34 H46 V50 H20 V34 H24 Z" />,
+  misc: <path d="M32 12 L48 32 L32 52 L16 32 Z" />,
+  ballista: (
+    <>
+      <path d="M14 42 L32 16 L50 42 Z" />
+      <rect x="29" y="16" width="6" height="34" />
+    </>
+  ),
+  ammo: (
+    <>
+      <rect x="16" y="26" width="32" height="20" rx="2" />
+      <path d="M20 26 V18 H44 V26" />
+    </>
+  ),
+  tent: <path d="M10 48 L32 12 L54 48 Z" />,
+  catapult: (
+    <>
+      <rect x="14" y="42" width="36" height="6" rx="1" />
+      <path d="M18 42 L40 20 H52 L40 42 Z" />
+    </>
+  ),
+  spellbook: (
+    <>
+      <path d="M16 14 H34 V50 H16 Z" />
+      <path d="M34 14 H50 V50 H34 Z" />
+    </>
+  ),
+  /* Backpack empties in HeroScr are bare recessed wells — no glyph. */
+  pack: null,
+  troop: (
+    <>
+      <circle cx="32" cy="22" r="8" />
+      <path d="M16 52 Q16 32 32 32 Q48 32 48 52 Z" />
+    </>
+  ),
+};
+
 export function SlotMark({
   kind,
   className,
@@ -165,22 +231,32 @@ export function SlotMark({
   className?: string;
   plain?: boolean;
 }) {
+  if (plain) {
+    const glyph = emptyMarks[kind];
+    if (!glyph) {
+      return <svg viewBox="0 0 64 64" className={className} aria-hidden="true" />;
+    }
+    return (
+      <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+        <g
+          fill="#0c0806"
+          stroke="#7a5a30"
+          strokeWidth="1.1"
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          opacity="0.72"
+        >
+          {glyph}
+        </g>
+      </svg>
+    );
+  }
+
   return (
     <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
-      {plain ? null : (
-        <>
-          <rect x="1.5" y="1.5" width="61" height="61" rx="2" fill="#24160e" stroke="#e6c56a" strokeWidth="2" />
-          <rect x="6" y="6" width="52" height="52" fill="#1a100c" />
-        </>
-      )}
-      <g
-        fill="none"
-        stroke="#c6a15a"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        opacity={plain ? 0.4 : 1}
-      >
+      <rect x="1.5" y="1.5" width="61" height="61" rx="2" fill="#24160e" stroke="#e6c56a" strokeWidth="2" />
+      <rect x="6" y="6" width="52" height="52" fill="#1a100c" />
+      <g fill="none" stroke="#c6a15a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         {marks[kind]}
       </g>
     </svg>
