@@ -13,7 +13,6 @@ import {
 } from "@/components/icons";
 import { ItemIcon } from "@/components/item-icon";
 import { Portrait } from "@/components/portrait";
-import { SkillIcon } from "@/components/skill-icon";
 import { StageViewport } from "@/components/stage-viewport";
 import { publicPath } from "@/lib/public-path";
 import {
@@ -201,7 +200,7 @@ export function HeroScreen() {
                     onMouseEnter={() => setHover(skill)}
                     onMouseLeave={() => setHover(null)}
                   >
-                    <SkillIcon id={skill.id} icon={skill.icon} image={skill.image} />
+                    <ItemIcon icon={skill.icon} image={skill.image} />
                     <Clickable entry={skill} className="skill-hit" preview={setHover} open={open}>
                       <span className="cell-text">
                         <span className="skill-level" data-level={skill.level}>
@@ -548,7 +547,7 @@ function InfoDialog({
       >
         <header className="dialog-head">
           {skill ? (
-            <SkillIcon id={skill.id} icon={skill.icon} image={skill.image} />
+            <ItemIcon icon={skill.icon} image={skill.image} />
           ) : entry.image || entry.icon ? (
             <ItemIcon icon={entry.icon} image={entry.image} />
           ) : entry.mark ? (

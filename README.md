@@ -18,7 +18,7 @@ The eight skills are Earth Magic, Canasta, Wisdom, Learning, Tactics, Diplomacy,
 
 The frame starts with a painted portrait, a little rough, in the manner of the old hero portraits. **Place portrait**, or drop an image on the frame, to use a different likeness in that browser. **Clear** brings the painted one back.
 
-Secondary skills whose names match [heroes.thelazy](https://heroes.thelazy.net/) pages use that wiki's rank icons from `public/skills/`. Canasta stays drawn in code. Hover a skill icon for **Place** / **Clear**, or drop an image on it, to replace the art in that browser. Refresh the wiki icons with `npm run fetch-skill-icons`.
+Secondary skills whose names match [heroes.thelazy](https://heroes.thelazy.net/) pages use that wiki's rank icons from `public/skills/`. Canasta stays drawn in code. Refresh the wiki icons with `npm run fetch-skill-icons`.
 
 Inventory pieces that match real Heroes III artifacts, the spell book, or war machines use that wiki's inventory icons from `public/artifacts/`. Custom gear stays drawn in code, except the garden rake photo in `public/artifacts/rake.png`. Refresh the wiki icons with `npm run fetch-artifact-icons`.
 
