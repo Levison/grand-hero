@@ -9,7 +9,6 @@ import {
   GameIcon,
   HeroSilhouette,
   ScrollGlyph,
-  SlotMark,
 } from "@/components/icons";
 import { ItemIcon } from "@/components/item-icon";
 import { Portrait } from "@/components/portrait";
@@ -277,11 +276,7 @@ export function HeroScreen() {
                 const entry = stack?.entry ?? emptyTroop(index);
                 return (
                   <Clickable key={entry.id} entry={entry} className="troop" preview={setHover} open={open}>
-                    {stack?.entry.icon ? (
-                      <GameIcon name={stack.entry.icon} />
-                    ) : (
-                      <SlotMark kind="troop" plain />
-                    )}
+                    {stack?.entry.icon ? <GameIcon name={stack.entry.icon} /> : null}
                     {stack ? <span className="count">{stack.count}</span> : null}
                   </Clickable>
                 );
@@ -491,9 +486,7 @@ function SlotButton({
     >
       {slot.item?.image || slot.item?.icon ? (
         <ItemIcon icon={slot.item.icon} image={slot.item.image} />
-      ) : (
-        <SlotMark kind={slot.kind} plain />
-      )}
+      ) : null}
     </Clickable>
   );
 }
@@ -550,8 +543,6 @@ function InfoDialog({
             <ItemIcon icon={skill.icon} image={skill.image} />
           ) : entry.image || entry.icon ? (
             <ItemIcon icon={entry.icon} image={entry.image} />
-          ) : entry.mark ? (
-            <SlotMark kind={entry.mark} />
           ) : null}
           <h2 id={titleId}>{entry.title}</h2>
         </header>
