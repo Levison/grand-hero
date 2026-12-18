@@ -21,7 +21,7 @@ export function ItemIcon({
   const src = image && !broken ? publicPath(image) : null;
 
   if (src) {
-    // Photo PNGs (e.g. the garden rake) need smooth scaling; wiki GIFs stay pixelated via CSS.
+    // Photo PNGs (the garden rake, the boat shoes) need smooth scaling; wiki GIFs stay pixelated via CSS.
     const photo = Boolean(image?.endsWith(".png") && image.includes("/artifacts/"));
     const classes = [className, photo ? "photo-icon" : null].filter(Boolean).join(" ");
     return (

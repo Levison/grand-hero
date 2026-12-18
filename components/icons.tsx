@@ -655,23 +655,31 @@ function BandIcon(props: IconProps) {
   );
 }
 
-function LoafersIcon(props: IconProps) {
+function BoatShoe() {
+  return (
+    <g>
+      <path d="M4 16 Q6 7 18 7 H42 Q50 7 50 14 V18 H6 Q1 18 4 16 Z" fill="#8a542c" />
+      <path d="M8 9 Q14 6 20 8 H30 Q22 5 16 8" fill="#c4884a" />
+      <path d="M16 3 H21 L20 7 H17 Z M27 3 H32 L31 7 H28 Z" fill="#e6c48a" />
+      <path d="M17 6 H31" stroke="#e6c48a" strokeWidth="2.2" strokeLinecap="round" />
+      <path d="M10 9 Q7 13 9 17" fill="none" stroke="#f4ead4" strokeWidth="0.9" />
+      <path d="M5 17 H50" stroke="#f4ead4" strokeWidth="1.15" />
+      <path d="M6 18 H50 V21 H10 Q4 21 6 18 Z" fill="#3d2814" />
+      <path d="M32 20 H48 V23 H34 Q30 23 32 20 Z" fill="#2a1c10" />
+    </g>
+  );
+}
+
+function BoatShoesIcon(props: IconProps) {
   return (
     <Plate tone="neutral" shape="square" {...props}>
-      {/* Brown leather loafer, top-left lit like HoMM3 artifact icons */}
-      <path
-        d="M14 36 Q16 28 28 26 L46 28 Q54 30 52 38 Q50 44 40 46 H22 Q14 44 14 36 Z"
-        fill="#6b4423"
-      />
-      <path
-        d="M16 34 Q18 29 28 28 L44 30 Q50 31 49 36 Q48 40 40 41 H24 Q16 40 16 34 Z"
-        fill="#8d5a32"
-      />
-      <path d="M20 31 Q28 29 38 31" fill="none" stroke="#c4a574" strokeWidth="1.2" />
-      <ellipse cx="30" cy="33" rx="7" ry="3.2" fill="#5a3820" />
-      <path d="M24 33 Q30 31 36 33" fill="none" stroke="#a67c52" strokeWidth="0.9" />
-      <path d="M14 38 H52" stroke="#3d2814" strokeWidth="1.4" />
-      <path d="M18 30 L22 28" stroke="#d4b896" strokeWidth="1" strokeLinecap="round" />
+      {/* Pair of brown boat shoes — SVG fallback when the PNG fails */}
+      <g transform="translate(10 2) scale(0.78)">
+        <BoatShoe />
+      </g>
+      <g transform="translate(4 28)">
+        <BoatShoe />
+      </g>
     </Plate>
   );
 }
@@ -955,7 +963,7 @@ const icons = {
   hat: HatIcon,
   sash: SashIcon,
   band: BandIcon,
-  loafers: LoafersIcon,
+  boatShoes: BoatShoesIcon,
   deck: DeckIcon,
   pot: PotIcon,
   spellbook: SpellbookIcon,
