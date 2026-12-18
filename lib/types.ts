@@ -42,7 +42,15 @@ export type IconName =
   | "quicksand"
   | "antimagic"
   | "portal"
-  | "implosion";
+  | "implosion"
+  | "bless"
+  | "curse"
+  | "haste"
+  | "magicArrow"
+  | "fireball"
+  | "dispel"
+  | "teleport"
+  | "blind";
 
 export type SlotKind =
   | "helm"

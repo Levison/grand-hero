@@ -878,6 +878,85 @@ function ImplosionIcon(props: IconProps) {
   );
 }
 
+function BlessIcon(props: IconProps) {
+  return (
+    <Plate tone="magic" shape="square" {...props}>
+      <path d="M20 42 V28 L32 18 L44 28 V42" fill="none" stroke="#e6f4ff" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M28 36 Q32 30 36 36" fill="none" stroke="#6aa4c8" strokeWidth="1.6" />
+      <circle cx="32" cy="24" r="4" fill="#f4efe2" />
+    </Plate>
+  );
+}
+
+function CurseIcon(props: IconProps) {
+  return (
+    <Plate tone="combat" shape="square" {...props}>
+      <path d="M22 22 L42 42 M42 22 L22 42" stroke="#e6d3a4" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="32" cy="32" r="14" fill="none" stroke="#c4552a" strokeWidth="1.6" />
+    </Plate>
+  );
+}
+
+function HasteIcon(props: IconProps) {
+  return (
+    <Plate tone="adventure" shape="square" {...props}>
+      <path d="M18 40 H46" stroke="#6b4423" strokeWidth="1.4" />
+      <path d="M28 40 L40 20 L46 28 L34 40 Z" fill="#d7d3c4" stroke="#e6d3a4" strokeWidth="1.2" />
+      <path d="M24 32 H36" stroke="#8a6830" strokeWidth="2" strokeLinecap="round" />
+    </Plate>
+  );
+}
+
+function MagicArrowIcon(props: IconProps) {
+  return (
+    <Plate tone="adventure" shape="square" {...props}>
+      <path d="M16 40 L44 24" stroke="#f4efe2" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M36 22 L46 24 L40 32 Z" fill="#c4552a" />
+      <circle cx="22" cy="36" r="3" fill="#6aa4c8" />
+    </Plate>
+  );
+}
+
+function FireballIcon(props: IconProps) {
+  return (
+    <Plate tone="combat" shape="square" {...props}>
+      <circle cx="32" cy="32" r="11" fill="#c4552a" />
+      <circle cx="32" cy="28" r="7" fill="#e6c56a" />
+      <circle cx="32" cy="26" r="3" fill="#f4efe2" />
+    </Plate>
+  );
+}
+
+function DispelIcon(props: IconProps) {
+  return (
+    <Plate tone="magic" shape="square" {...props}>
+      <polygon points={starPoints(32, 32, 10)} fill="none" stroke="#e6f4ff" strokeWidth="1.6" />
+      <circle cx="32" cy="32" r="4" fill="#6aa4c8" opacity="0.7" />
+      <path d="M20 20 Q32 12 44 20" fill="none" stroke="#6aa4c8" strokeWidth="1.4" />
+    </Plate>
+  );
+}
+
+function TeleportIcon(props: IconProps) {
+  return (
+    <Plate tone="magic" shape="square" {...props}>
+      <ellipse cx="32" cy="36" rx="14" ry="6" fill="#245074" />
+      <path d="M32 14 Q44 24 32 34 Q20 24 32 14 Z" fill="#6aa4c8" stroke="#e6f4ff" strokeWidth="1.2" />
+      <circle cx="32" cy="22" r="3" fill="#f4efe2" />
+    </Plate>
+  );
+}
+
+function BlindIcon(props: IconProps) {
+  return (
+    <Plate tone="combat" shape="square" {...props}>
+      <ellipse cx="32" cy="32" rx="14" ry="9" fill="#f4efe2" />
+      <circle cx="32" cy="32" r="5" fill="#1a3a5c" />
+      <path d="M16 18 L48 46" stroke="#7a382c" strokeWidth="2.8" strokeLinecap="round" />
+    </Plate>
+  );
+}
+
 const icons = {
   earth: EarthIcon,
   canasta: CanastaIcon,
@@ -921,6 +1000,14 @@ const icons = {
   antimagic: AntimagicIcon,
   portal: PortalIcon,
   implosion: ImplosionIcon,
+  bless: BlessIcon,
+  curse: CurseIcon,
+  haste: HasteIcon,
+  magicArrow: MagicArrowIcon,
+  fireball: FireballIcon,
+  dispel: DispelIcon,
+  teleport: TeleportIcon,
+  blind: BlindIcon,
 } satisfies Record<IconName, (props: IconProps) => ReactNode>;
 
 export function GameIcon({ name, className }: { name: IconName; className?: string }) {
