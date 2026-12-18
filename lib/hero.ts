@@ -774,7 +774,6 @@ export function emptyTroop(index: number): Entry {
     title: "Empty troop slot",
     hover: "Empty troop slot.",
     rule: "No creatures stand here.",
-    mark: "troop",
   };
 }
 
@@ -821,13 +820,12 @@ export const backpack: Array<Entry | null> = [
   null,
 ];
 
-export function emptySlot(slot: Pick<PaperSlot, "id" | "label" | "kind">): Entry {
+export function emptySlot(slot: Pick<PaperSlot, "id" | "label">): Entry {
   return {
     id: `empty-${slot.id}`,
     title: slot.label,
     hover: `${slot.label}. Empty.`,
     rule: "Nothing is placed here.",
-    mark: slot.kind,
   };
 }
 

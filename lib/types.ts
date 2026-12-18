@@ -84,7 +84,6 @@ export type Entry = {
   icon?: IconName;
   /** Bundled raster path under public/, when the drawn icon is replaced. */
   image?: string;
-  mark?: SlotKind;
   caption?: string;
   factors?: MoraleFactor[];
 };
