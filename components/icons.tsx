@@ -616,15 +616,20 @@ function ShirtIcon(props: IconProps) {
   );
 }
 
-function TrowelIcon(props: IconProps) {
+function RakeIcon(props: IconProps) {
   return (
     <Plate tone="neutral" shape="square" {...props}>
-      {/* Short wood handle + wide scooped blade (garden trowel, not a spear) */}
-      <path d="M14 12 L26 28" stroke="#6b4423" strokeWidth="5" strokeLinecap="round" />
-      <path d="M14 12 L26 28" stroke="#a87840" strokeWidth="2.2" strokeLinecap="round" />
-      <ellipse cx="38" cy="42" rx="14" ry="10" transform="rotate(38 38 42)" fill="#c5ccd4" stroke="#f4efe2" strokeWidth="1" />
-      <ellipse cx="37" cy="41" rx="8" ry="5.5" transform="rotate(38 37 41)" fill="#6b4423" opacity="0.55" />
-      <circle cx="34" cy="38" r="1.2" fill="#3a2818" />
+      {/* Triple-claw garden rake / cultivator — SVG fallback when the PNG fails */}
+      <path d="M18 12 L36 40" stroke="#c4a574" strokeWidth="4.5" strokeLinecap="round" />
+      <path d="M24 20 L32 18" stroke="#2f6d4f" strokeWidth="6" strokeLinecap="round" />
+      <path
+        d="M34 38 L48 28 M34 38 L50 38 M34 38 L48 48"
+        fill="none"
+        stroke="#3a5a3a"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+      <circle cx="36" cy="40" r="2.2" fill="#c5ccd4" stroke="#f4efe2" strokeWidth="0.8" />
     </Plate>
   );
 }
@@ -979,7 +984,7 @@ const icons = {
   mana: ManaIcon,
   emblem: EmblemIcon,
   shirt: ShirtIcon,
-  trowel: TrowelIcon,
+  rake: RakeIcon,
   brush: BrushIcon,
   hat: HatIcon,
   sash: SashIcon,

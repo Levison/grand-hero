@@ -21,11 +21,14 @@ export function ItemIcon({
   const src = image && !broken ? publicPath(image) : null;
 
   if (src) {
+    // Photo PNGs (e.g. the garden rake) need smooth scaling; wiki GIFs stay pixelated via CSS.
+    const photo = Boolean(image?.endsWith(".png") && image.includes("/artifacts/"));
+    const classes = [className, photo ? "photo-icon" : null].filter(Boolean).join(" ");
     return (
       // Data URLs and wiki GIFs are not next/image sources.
       // eslint-disable-next-line @next/next/no-img-element
       <img
-        className={className}
+        className={classes || undefined}
         src={src}
         alt=""
         draggable={false}
