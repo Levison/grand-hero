@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useState, type CSSProperties } from "react";
 import { Clickable } from "@/components/clickable";
 import {
   ChestGlyph,
@@ -101,7 +101,14 @@ export function HeroScreen() {
     <div className="desk">
       <div className="screen">
       <div className="window">
-        <div className="bezel">
+        <div
+          className="bezel"
+          style={
+            {
+              ["--leather-tex"]: `url("${publicPath("/textures/diboxbck.png")}")`,
+            } as CSSProperties
+          }
+        >
           <div className="character-frame" aria-hidden="true">
             <FrameCorner />
             <FrameCorner className="tr" />
