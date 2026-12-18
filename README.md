@@ -26,6 +26,8 @@ His specialty is Disguise; the icon is the wiki's Disguise spell art in `public/
 
 Primary skills, morale, luck, experience, and spell points use the wiki's hero-screen icons from `public/stats/` (`npm run fetch-stat-icons`). Morale picks the value-specific art (−3…+3 eagles). Any photograph committed to the repo has to be under 1MB. `npm run build` checks.
 
+The buttons under the backpack, and the arrows at either end of it, use the hero-screen button sheets from that wiki (`public/ui/`). The chest is copied from the reference screenshot, which is the only place that middle button appears. Refresh them with `npm run fetch-ui-icons`.
+
 ## The plaid
 
 The shirt is a tan windowpane plaid, brown lines on a wheat ground. The threads are in `lib/plaid.ts`.

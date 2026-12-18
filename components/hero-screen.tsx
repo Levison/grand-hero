@@ -2,15 +2,7 @@
 
 import { useEffect, useId, useState, type CSSProperties } from "react";
 import { Clickable } from "@/components/clickable";
-import {
-  ChestGlyph,
-  DismissGlyph,
-  FormationGlyph,
-  GameIcon,
-  HeroSilhouette,
-  ScrollGlyph,
-  SlotMark,
-} from "@/components/icons";
+import { FormationGlyph, GameIcon, HeroSilhouette, SlotMark } from "@/components/icons";
 import { ItemIcon } from "@/components/item-icon";
 import { Portrait } from "@/components/portrait";
 import { SkillIcon } from "@/components/skill-icon";
@@ -19,6 +11,8 @@ import { publicPath } from "@/lib/public-path";
 import {
   army,
   backpack,
+  backpackScrollLeft,
+  backpackScrollRight,
   biography,
   biographyButton,
   defaultStatus,
@@ -57,6 +51,7 @@ export function HeroScreen() {
   const [bookOpen, setBookOpen] = useState(false);
   const [bioOpen, setBioOpen] = useState(false);
   const [formation, setFormation] = useState<Formation>("tight");
+  const [packAt, setPackAt] = useState(0);
   const [school, setSchool] = useState<School>("earth");
   const [spellKind, setSpellKind] = useState<SpellKind>("combat");
 
@@ -79,6 +74,11 @@ export function HeroScreen() {
     setBookOpen(false);
     setInfo(null);
     setBioOpen(true);
+  }
+
+  function turnPack(direction: -1 | 1) {
+    if (backpack.length === 0) return;
+    setPackAt((current) => (current + direction + backpack.length) % backpack.length);
   }
 
   function dismissOverlays() {
@@ -226,23 +226,49 @@ export function HeroScreen() {
                 ))}
               </div>
               <div className="backpack">
+                <Clickable
+                  entry={backpackScrollLeft}
+                  className="pack-scroll pack-scroll-left"
+                  preview={setHover}
+                  open={open}
+                  onActivate={() => turnPack(-1)}
+                  chromeSound
+                >
+                  <ChromeIcon file="scroll-left" />
+                </Clickable>
                 <div className="pack-row">
-                  {backpack.slice(0, 5).map((item, index) => (
-                    <SlotButton
-                      key={item?.id ?? `pack-${index}`}
-                      slot={{
-                        id: item?.id ?? `pack-${index}`,
-                        kind: "pack",
-                        label: "Backpack",
-                        area: "",
-                        item,
-                      }}
-                      preview={setHover}
-                      open={open}
-                      onBook={showBook}
-                    />
-                  ))}
+                  {Array.from({ length: 5 }, (_, index) => {
+                    const item =
+                      backpack.length === 0
+                        ? null
+                        : (backpack[(packAt + index) % backpack.length] ?? null);
+                    return (
+                      <SlotButton
+                        key={`pack-${index}`}
+                        slot={{
+                          id: item?.id ?? `pack-${index}`,
+                          kind: "pack",
+                          label: "Backpack",
+                          area: "",
+                          item,
+                        }}
+                        preview={setHover}
+                        open={open}
+                        onBook={showBook}
+                      />
+                    );
+                  })}
                 </div>
+                <Clickable
+                  entry={backpackScrollRight}
+                  className="pack-scroll pack-scroll-right"
+                  preview={setHover}
+                  open={open}
+                  onActivate={() => turnPack(1)}
+                  chromeSound
+                >
+                  <ChromeIcon file="scroll-right" />
+                </Clickable>
               </div>
               <div className="doll-commands">
                 <Clickable
@@ -253,7 +279,7 @@ export function HeroScreen() {
                   onActivate={showBio}
                   chromeSound
                 >
-                  <ScrollGlyph />
+                  <ChromeIcon file="scroll" />
                 </Clickable>
                 <Clickable
                   entry={questLogButton}
@@ -262,10 +288,10 @@ export function HeroScreen() {
                   open={open}
                   chromeSound
                 >
-                  <ChestGlyph />
+                  <ChromeIcon file="chest" />
                 </Clickable>
                 <Clickable entry={dismiss} className="foot-btn" preview={setHover} open={open} chromeSound>
-                  <DismissGlyph />
+                  <ChromeIcon file="dismiss" />
                 </Clickable>
               </div>
             </section>
@@ -467,6 +493,14 @@ function FrameCorner({ className }: { className?: string }) {
       <path d="M8 24 Q8 8 24 8" fill="none" stroke="#e6c56a" strokeWidth="1.2" />
       <path d="M12 18 Q14 12 20 12" fill="none" stroke="#c6a15a" strokeWidth="1" />
     </svg>
+  );
+}
+
+function ChromeIcon({ file }: { file: string }) {
+  return (
+    // Button sheets are palette PNGs, not next/image sources.
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={publicPath(`/ui/${file}.png`)} alt="" draggable={false} />
   );
 }
 

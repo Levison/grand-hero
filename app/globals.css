@@ -648,32 +648,46 @@ button:focus-visible {
   pointer-events: none;
 }
 
+.pack-scroll,
+.foot-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  line-height: 0;
+  pointer-events: auto;
+  image-rendering: pixelated;
+}
+
+.pack-scroll img,
+.foot-btn img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+}
+
+.pack-scroll {
+  position: absolute;
+  top: 356px;
+  width: 22px;
+  height: 46px;
+}
+
+.pack-scroll-left { left: 314px; }
+.pack-scroll-right { left: 568px; }
+
 .foot-btn {
   position: absolute;
   top: 430px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 54px;
+  width: 52px;
   height: 36px;
-  padding: 0;
-  pointer-events: auto;
-  background: #24140e;
-  border: 1px solid #8a6830;
-  box-shadow: inset 0 1px 0 rgba(255, 220, 170, 0.16);
-  color: var(--cream);
 }
 
 /* Centers sit on the backpack's left edge, midpoint, and right edge. */
-.foot-btn:nth-child(1) { left: 311px; }
-.foot-btn:nth-child(2) { left: 425px; }
-.foot-btn:nth-child(3) { left: 539px; }
-
-.foot-btn svg {
-  width: 26px;
-  height: 26px;
-  flex: none;
-}
+.foot-btn:nth-child(1) { left: 312px; }
+.foot-btn:nth-child(2) { left: 426px; }
+.foot-btn:nth-child(3) { left: 540px; }
 
 .character-frame {
   position: absolute;
@@ -820,6 +834,7 @@ button:focus-visible {
 .slot:hover,
 .troop:hover,
 .foot-btn:hover,
+.pack-scroll:hover,
 .form-btn:hover {
   filter: brightness(1.08);
 }
