@@ -133,9 +133,9 @@ export const primary: Numbered[] = [
     image: "/stats/attack.png",
     value: attack,
     hover: `Attack ${attack}. Added to every creature's attack.`,
-    rule: `Attack ${attack}. ${attackBase} from the hero and ${attackBonus} from the Garden Trowel. Attack is added to each creature's own attack, and the blow lands harder for it.`,
+    rule: `Attack ${attack}. ${attackBase} from the hero and ${attackBonus} from the Garden Rake. Attack is added to each creature's own attack, and the blow lands harder for it.`,
     story:
-      "Six of this is his, from the years he boxed and the years at sea. The seventh is the garden trowel.",
+      "Six of this is his, from the years he boxed and the years at sea. The seventh is the garden rake.",
   },
   {
     id: "defense",
@@ -313,16 +313,16 @@ const shirt: Entry = {
     "It sits in the armor slot, which was built for plate. This one is a tan plaid: a brown windowpane on a wheat ground, a pocket on the chest, and the collar open over a light undershirt.",
 };
 
-const trowel: Entry = {
-  id: "trowel",
-  title: "Garden Trowel",
-  caption: "Garden Trowel",
-  icon: "trowel",
-  image: "/artifacts/trowel.gif",
-  hover: "Garden Trowel. Attack +1.",
+const rake: Entry = {
+  id: "rake",
+  title: "Garden Rake",
+  caption: "Garden Rake",
+  icon: "rake",
+  image: "/artifacts/rake.png",
+  hover: "Garden Rake. Attack +1.",
   rule: "Attack +1.",
   story:
-    "The weapon slot holds a garden trowel, with soil still in the seam of the blade. Earth Magic is the grand version of the same motion. This is the daily one.",
+    "The weapon slot holds a three-prong garden rake, the claws still dark from the soil. Earth Magic is the grand version of the same motion. This is the daily one.",
 };
 
 const brush: Entry = {
@@ -784,7 +784,7 @@ export const doll: PaperSlot[] = [
   { id: "cape", kind: "cape", label: "Cape", area: "cape", item: sash },
   { id: "neck", kind: "neck", label: "Necklace", area: "neck", item: null },
   { id: "ring-r", kind: "ring", label: "Right Ring", area: "ringr", item: null },
-  { id: "weapon", kind: "weapon", label: "Main Hand", area: "weapon", item: trowel },
+  { id: "weapon", kind: "weapon", label: "Main Hand", area: "weapon", item: rake },
   { id: "armor", kind: "armor", label: "Armor", area: "armor", item: shirt },
   { id: "shield", kind: "shield", label: "Off Hand", area: "shield", item: brush },
   { id: "misc-1", kind: "misc", label: "Miscellaneous", area: "misc1", item: deck },
@@ -894,7 +894,7 @@ export const biography = {
   paragraphs: [
     "A seaman in the navy, and a father of three. As a younger man he boxed, and he was known for being a little fiery. His grandchildren know him diplomatic and gentle, and as a good player of canasta.",
     "This sheet reads his first skills as Offense and Tactics, the ring and the watch, and the later ones as the man they met: Diplomacy, Canasta, and Wisdom. Earth Magic is the ground after the sea. Learning and Scholar are the habit of picking a useful thing up and passing it on.",
-    "He wears a sea captain's hat, an ambassador's sash, a plaid shirt, a wedding band, and brown leather loafers, and, in place of a sword and a shield, a garden trowel and a paintbrush. The canasta deck and the Everflow Pot of Long Jokes sit in the miscellaneous slots. The deck still wakes the luck, but he told one joke badly, and the clovers remember. Morale is awake in the pot. He also brings a First Aid Tent for the wounded on the march.",
+    "He wears a sea captain's hat, an ambassador's sash, a plaid shirt, a wedding band, and brown leather loafers, and, in place of a sword and a shield, a garden rake and a paintbrush. The canasta deck and the Everflow Pot of Long Jokes sit in the miscellaneous slots. The deck still wakes the luck, but he told one joke badly, and the clovers remember. Morale is awake in the pot. He also brings a First Aid Tent for the wounded on the march.",
   ],
 };
 

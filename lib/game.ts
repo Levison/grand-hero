@@ -24,7 +24,7 @@
  * Bless, Curse, Haste, Magic Arrow, Fireball, Dispel, Teleport, Blind:
  * same wiki, under those names (Dispel and Teleport are Water Magic).
  *
- * There is no belt slot on this sheet. The plaid shirt, garden trowel,
+ * There is no belt slot on this sheet. The plaid shirt, garden rake,
  * paintbrush, wedding band, canasta deck, and Everflow Pot are not
  * those artifacts either.
  * Sea Captain's Hat is the relic of that name, so the helm uses its effect.

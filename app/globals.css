@@ -542,6 +542,13 @@ button:focus-visible {
   image-rendering: pixelated;
 }
 
+.doll-stage .slot img.photo-icon {
+  image-rendering: auto;
+  /* Keep the diagonal rake clear of the recessed border */
+  padding: 1px;
+  box-sizing: border-box;
+}
+
 .area-helm { left: 444px; top: 22px; }
 .area-neck { left: 444px; top: 72px; }
 .area-armor { left: 444px; top: 123px; }
@@ -627,6 +634,12 @@ button:focus-visible {
   display: block;
   object-fit: contain;
   image-rendering: pixelated;
+}
+
+.pack-row .slot img.photo-icon {
+  image-rendering: auto;
+  padding: 1px;
+  box-sizing: border-box;
 }
 
 .doll-commands {
@@ -995,6 +1008,10 @@ button:focus-visible {
   flex: none;
   object-fit: contain;
   image-rendering: pixelated;
+}
+
+.dialog-head img.photo-icon {
+  image-rendering: auto;
 }
 
 .factors {

@@ -20,7 +20,7 @@ export type IconName =
   | "mana"
   | "emblem"
   | "shirt"
-  | "trowel"
+  | "rake"
   | "brush"
   | "hat"
   | "sash"
