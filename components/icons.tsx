@@ -172,40 +172,6 @@ export function FormationGlyph({
   );
 }
 
-export function ScrollGlyph({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-      <path d="M16 12 H34 V36 H16 Z" fill="#f4efe2" stroke="#e6c56a" strokeWidth="1.4" />
-      <path d="M16 14 Q10 16 12 22 Q10 28 16 30" fill="none" stroke="#e6c56a" strokeWidth="1.6" />
-      <path d="M34 16 Q40 18 38 24 Q40 30 34 32" fill="none" stroke="#e6c56a" strokeWidth="1.6" />
-      <path d="M20 18 H30 M20 23 H30 M20 28 H26" stroke="#6b4423" strokeWidth="1.2" />
-    </svg>
-  );
-}
-
-export function DismissGlyph({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-      <circle cx="24" cy="20" r="7" fill="#e6d3a4" />
-      <path d="M12 40 Q12 28 24 28 Q36 28 36 40 Z" fill="#e6d3a4" />
-      <circle cx="24" cy="24" r="14" fill="none" stroke="#e6c56a" strokeWidth="2.2" />
-      <path d="M14 34 L34 14" stroke="#c4552a" strokeWidth="2.4" />
-    </svg>
-  );
-}
-
-export function ChestGlyph({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-      <rect x="10" y="20" width="28" height="18" rx="2" fill="#8a6830" stroke="#e6c56a" strokeWidth="1.4" />
-      <path d="M10 26 H38" stroke="#e6c56a" strokeWidth="1.4" />
-      <rect x="14" y="14" width="20" height="8" rx="1" fill="#c6a15a" stroke="#e6c56a" strokeWidth="1.2" />
-      <circle cx="24" cy="30" r="2.2" fill="#f0d48a" />
-      <rect x="22.5" y="30" width="3" height="6" fill="#f0d48a" />
-    </svg>
-  );
-}
-
 function EarthIcon(props: IconProps) {
   return (
     <Plate tone="earth" shape="square" {...props}>

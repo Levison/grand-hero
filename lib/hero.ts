@@ -79,8 +79,6 @@ const defense = defenseBase + defenseBonus;
 const knowledge = knowledgeBase + knowledgeBonus;
 const mana = knowledge * 10;
 const implosionDamage = power * 75 + 200;
-const magicArrowDamage = 10 + power * 10;
-const fireballDamage = 15 + power * 10;
 
 function fmt(n: number) {
   return n.toLocaleString("en-US");
@@ -96,7 +94,7 @@ export const specialty: Entry = {
   icon: "specialty",
   image: "/specialty/disguise.png",
   hover: "Disguise. He starts with the spell. The army looks other than it is.",
-  rule: "He starts with Disguise. Casts of that spell mask the army on the adventure map: troops are shown as if they were the strongest creatures he fields, and their counts read as zero.",
+  rule: "Makes all units in your army look like your most powerful unit to enemies trying to view your hero. Numbers in each group appear as zero.",
   story:
     "A seaman learns not to show the whole hold. Three children still, and three stacks on the sheet, but the specialty is the one that keeps the odds unread.",
 };
@@ -107,7 +105,7 @@ export const experience: Entry = {
   icon: "xp",
   image: "/stats/xp.png",
   hover: `Level ${hero.level}. ${fmt(hero.experience)} experience.`,
-  rule: `Level ${hero.level}. ${fmt(hero.experience)} experience. Level ${hero.level + 1} comes at ${fmt(hero.nextLevel)}, which is ${fmt(hero.nextLevel - hero.experience)} away.`,
+  rule: `Level ${hero.level}. Next level: ${fmt(hero.nextLevel)}. Current experience: ${fmt(hero.experience)}.`,
   story:
     "This sheet starts him on Offense and Tactics, the ring and the watch, and spends the later levels on diplomacy, canasta, wisdom, and the ground.",
 };
@@ -120,7 +118,7 @@ export const manaEntry: Numbered = {
   image: "/stats/mana.gif",
   value: mana,
   hover: `Spell points ${mana}/${mana}.`,
-  rule: `${mana} of ${mana} spell points. Knowledge of ${knowledge} grants ten points for each point.`,
+  rule: "Spell points are required to cast spells. The maximum number of spell points is 10 times your Knowledge. It is occasionally possible to have more than your maximum spell points from special events or locations.",
   story: "A full well. He is not a battlemage, and he does not need to be.",
 };
 
@@ -133,7 +131,7 @@ export const primary: Numbered[] = [
     image: "/stats/attack.png",
     value: attack,
     hover: `Attack ${attack}. Added to every creature's attack.`,
-    rule: `Attack ${attack}. ${attackBase} from the hero and ${attackBonus} from the Garden Rake. Attack is added to each creature's own attack, and the blow lands harder for it.`,
+    rule: "Attack skill is a bonus added to the attack skill of any troops your hero commands, allowing them to inflict more damage in combat.",
     story:
       "Six of this is his, from the years he boxed and the years at sea. The seventh is the garden rake.",
   },
@@ -145,7 +143,7 @@ export const primary: Numbered[] = [
     image: "/stats/defense.png",
     value: defense,
     hover: `Defense ${defense}. Added to every creature's defense.`,
-    rule: `Defense ${defense}. ${defenseBase} from the hero, ${shirtDefenseBonus} from the Plaid Shirt, and ${bandDefenseBonus} from the Wedding Band. Defense is added to each creature's own defense, and they take the hit more softly for it.`,
+    rule: "Defense skill is a bonus added to the defense skill of any troops your hero commands, allowing them to resist more damage in combat.",
     story:
       "Six of this is his. One more is a plaid shirt, and one is the wedding band.",
   },
@@ -157,7 +155,7 @@ export const primary: Numbered[] = [
     image: "/stats/power.png",
     value: power,
     hover: `Spell Power ${power}. Sets how long a spell lasts, and how hard it hits.`,
-    rule: `Spell Power ${power}. No possession raises it. Power sets how long many spells last, and how much damage the damaging ones deal.`,
+    rule: "Spell power determines the duration or strength of a spell.",
     story: `Four is enough to cast, and not enough to make Implosion the point of him. At this Power that spell would deal ${implosionDamage} damage. He does not open with it.`,
   },
   {
@@ -168,7 +166,7 @@ export const primary: Numbered[] = [
     image: "/stats/knowledge.png",
     value: knowledge,
     hover: `Knowledge ${knowledge}. Ten spell points for each point, ${mana} in all.`,
-    rule: `Knowledge ${knowledge}. ${knowledgeBase} from the hero and ${knowledgeBonus} from the Paintbrush. Each point grants ten spell points.`,
+    rule: "Knowledge determines how many spell points your hero may have. Under normal circumstances, a hero is limited to 10 spell points per level of Knowledge.",
     story:
       "Seven of this is his, and one is the paintbrush: attention, the long look before the mark.",
   },
@@ -182,7 +180,7 @@ export const morale: Numbered = {
   image: moraleIcon(moraleValue),
   value: moraleValue,
   hover: `Morale +${moraleValue}. Good morale may grant an extra action.`,
-  rule: `Morale +${moraleValue}. Positive morale can let a creature act again in a round. Heroes III clamps the battle effect at +3.`,
+  rule: "Good morale may give your armies extra attacks in combat.",
   factors: moraleFactors,
   story:
     "The pot of long jokes, and two more that are only his. He looked at Noodle. Not bad for an old guy.",
@@ -196,7 +194,7 @@ export const luck: Numbered = {
   image: luckIcon(luckValue),
   value: luckValue,
   hover: `${luckTitle(luckValue)}. A bad joke cost him two; the Canasta Deck still adds one. Bad luck may deal minimum damage.`,
-  rule: `${luckTitle(luckValue)}. Negative luck can let a creature deal minimum damage. Heroes III clamps the battle effect at −3. The deck in a miscellaneous slot still grants Luck +1; the joke penalty is separate.`,
+  rule: "Bad luck sometimes falls on your armies in combat, causing their attacks to only do half damage.",
   factors: luckFactors,
   story:
     "The deck is still in a miscellaneous slot, but the last joke from the pot landed wrong, and the clovers count it.",
@@ -212,8 +210,7 @@ export const skills: Skill[] = [
     icon: "earth",
     image: "/skills/earth.png",
     hover: `${gameSkills.earthMagic.level} ${gameSkills.earthMagic.name}. ${gameSkills.earthMagic.short}`,
-    rule: gameSkills.earthMagic.effect,
-    story: gameSkills.earthMagic.description,
+    rule: gameSkills.earthMagic.description,
   },
   {
     id: "canasta",
@@ -237,8 +234,7 @@ export const skills: Skill[] = [
     icon: "wisdom",
     image: "/skills/wisdom.png",
     hover: `${gameSkills.wisdom.level} ${gameSkills.wisdom.name}. ${gameSkills.wisdom.short}`,
-    rule: gameSkills.wisdom.effect,
-    story: gameSkills.wisdom.description,
+    rule: gameSkills.wisdom.description,
   },
   {
     id: "learning",
@@ -249,8 +245,7 @@ export const skills: Skill[] = [
     icon: "learning",
     image: "/skills/learning.png",
     hover: `${gameSkills.learning.level} ${gameSkills.learning.name}. ${gameSkills.learning.short}`,
-    rule: gameSkills.learning.effect,
-    story: gameSkills.learning.description,
+    rule: gameSkills.learning.description,
   },
   {
     id: "tactics",
@@ -261,8 +256,7 @@ export const skills: Skill[] = [
     icon: "tactics",
     image: "/skills/tactics.png",
     hover: `${gameSkills.tactics.level} ${gameSkills.tactics.name}. ${gameSkills.tactics.short}`,
-    rule: gameSkills.tactics.effect,
-    story: gameSkills.tactics.description,
+    rule: gameSkills.tactics.description,
   },
   {
     id: "diplomacy",
@@ -273,8 +267,7 @@ export const skills: Skill[] = [
     icon: "diplomacy",
     image: "/skills/diplomacy.png",
     hover: `${gameSkills.diplomacy.level} ${gameSkills.diplomacy.name}. ${gameSkills.diplomacy.short}`,
-    rule: gameSkills.diplomacy.effect,
-    story: gameSkills.diplomacy.description,
+    rule: gameSkills.diplomacy.description,
   },
   {
     id: "scholar",
@@ -285,8 +278,7 @@ export const skills: Skill[] = [
     icon: "scholar",
     image: "/skills/scholar.png",
     hover: `${gameSkills.scholar.level} ${gameSkills.scholar.name}. ${gameSkills.scholar.short}`,
-    rule: gameSkills.scholar.effect,
-    story: gameSkills.scholar.description,
+    rule: gameSkills.scholar.description,
   },
   {
     id: "offense",
@@ -297,8 +289,7 @@ export const skills: Skill[] = [
     icon: "offense",
     image: "/skills/offense.png",
     hover: `${gameSkills.offense.level} ${gameSkills.offense.name}. ${gameSkills.offense.short}`,
-    rule: gameSkills.offense.effect,
-    story: gameSkills.offense.description,
+    rule: gameSkills.offense.description,
   },
 ];
 
@@ -410,7 +401,7 @@ export const spellbook: Entry = {
   icon: "spellbook",
   image: "/artifacts/spellbook.gif",
   hover: "Spell Book. Earth spells at the increased effect, and cheaper for the skill. Disguise is there too. Click to open.",
-  rule: "Mostly a book of the earth school. Advanced Earth Magic casts those at the increased effect, and cheaper by the spell's level. Expert Wisdom is why a fifth-level page exists. Disguise is the air page his specialty puts in his hand.",
+  rule: "Left-click on the spell book to view your spells.",
   story:
     "Click opens the book. The pages he actually turns are mostly Shield, Slow, and Stone Skin. Disguise keeps the march unread. Implosion is in the back and stays there.",
 };
@@ -466,7 +457,7 @@ export const spells: Spell[] = [
     cost: 4,
     baseCost: 5,
     kind: "combat",
-    rule: "Advanced: one allied stack takes 30% less damage from hand-to-hand attacks, for one round per point of Spell Power.",
+    rule: "Shields a selected unit, reducing the amount of damage received from hand-to-hand attacks. Protection is twice that of Basic Shield.",
     story: "He puts something of his between the blow and the people beside him.",
   }),
   spell({
@@ -478,7 +469,7 @@ export const spells: Spell[] = [
     cost: 5,
     baseCost: 6,
     kind: "combat",
-    rule: "Advanced: one enemy stack has its speed halved, for one round per point of Spell Power. The new speed is rounded down.",
+    rule: "Reduces the speed of the selected enemy unit. Effect is twice that of Basic Slow.",
     story: "The later man does not hurry a fight. He lets it lose its feet.",
   }),
   spell({
@@ -490,7 +481,7 @@ export const spells: Spell[] = [
     cost: 4,
     baseCost: 5,
     kind: "combat",
-    rule: "Advanced: one allied stack gains 6 Defense, for one round per point of Spell Power.",
+    rule: "Increases the selected unit's defense strength. Effect is twice that of Basic Stone Skin.",
     story:
       "A boxer's hide, and a gardener's hands. The body deciding it can take the next round.",
   }),
@@ -504,7 +495,7 @@ export const spells: Spell[] = [
     cost: 5,
     baseCost: 5,
     kind: "combat",
-    rule: "One allied stack deals maximum damage with each attack, for one round per point of Spell Power.",
+    rule: "Causes the selected unit to inflict maximum damage in combat.",
     story: "The canasta player's quiet wish: let the next card be the high one.",
   }),
   spell({
@@ -517,7 +508,7 @@ export const spells: Spell[] = [
     cost: 6,
     baseCost: 6,
     kind: "combat",
-    rule: "One enemy stack deals minimum damage with each attack, for one round per point of Spell Power.",
+    rule: "Causes the selected enemy unit to inflict minimum damage in combat.",
     story: "The old fiery temper, turned outward and held for a round.",
   }),
   spell({
@@ -530,9 +521,10 @@ export const spells: Spell[] = [
     cost: 6,
     baseCost: 6,
     kind: "combat",
-    rule: "One allied stack gains +3 Speed, for one round per point of Spell Power.",
+    rule: "Increases the speed of the selected unit.",
     story: "Wind at the back. The watch closes a gap before the other side knows it.",
   }),
+  // Magic Arrow belongs to every school. Advanced Earth Magic is his highest, so the line is the Advanced one.
   spell({
     id: "magic-arrow",
     title: "Magic Arrow",
@@ -543,7 +535,7 @@ export const spells: Spell[] = [
     cost: 5,
     baseCost: 5,
     kind: "combat",
-    rule: `One enemy stack takes (10 + Power × 10) damage. At Spell Power ${power}, that is ${magicArrowDamage}. Listed under Air in the book; in Heroes III it appears in every school.`,
+    rule: "Causes a bolt of magical energy to strike the selected unit. Damage inflicted is 10 points more than Basic Magic Arrow.",
     story: "A single straight answer. Not his specialty, but he keeps the page.",
   }),
   spell({
@@ -556,7 +548,7 @@ export const spells: Spell[] = [
     cost: 5,
     baseCost: 5,
     kind: "combat",
-    rule: "Removes every spell effect from one allied stack.",
+    rule: "Removes all spell effects from a friendly creature.",
     story: "Wash it off. Sailors know how salt clears a stain.",
   }),
   spell({
@@ -568,7 +560,7 @@ export const spells: Spell[] = [
     cost: 1,
     baseCost: 2,
     kind: "adventure",
-    rule: "Advanced: reveals every mine and every loose resource on the world view.",
+    rule: "Reveals the location of all resources and mines to the caster.",
     story: "After the sea, he learned the ground. Where it holds, and where it gives.",
   }),
   spell({
@@ -582,7 +574,7 @@ export const spells: Spell[] = [
     baseCost: 4,
     school: "air",
     kind: "adventure",
-    rule: "Specialty: the army is shown as if composed of its most powerful creatures, and troop counts read as zero, for one day.",
+    rule: "Makes all units in your army look like your most powerful unit to enemies trying to view your hero. Numbers in each group appear as zero.",
     story: "What the other side thinks it sees is not what marches with him.",
   }),
   spell({
@@ -595,7 +587,7 @@ export const spells: Spell[] = [
     cost: 10,
     baseCost: 10,
     kind: "combat",
-    rule: "One enemy stack cannot act until it is attacked, dispelled, or the duration ends, for one round per point of Spell Power. The hit that breaks Blind is retaliated at half of the defender’s base Attack.",
+    rule: "Blinds a creature so that it cannot move and causes it to counterattack at half its normal attack strength. Blindness persists until the unit is attacked or dispelled.",
     story: "Not every fight is seen clearly. Sometimes the other man waits in the dark.",
   }),
   spell({
@@ -607,7 +599,7 @@ export const spells: Spell[] = [
     cost: 6,
     baseCost: 8,
     kind: "combat",
-    rule: "Advanced: six hidden pits, for the whole combat. A stack that steps in one stops for the round.",
+    rule: "Randomly places six small patches of quicksand on the battlefield which are only visible to the caster and creatures native to the terrain. Walking into quicksand ends a unit's movement for the turn and makes it visible to all.",
     story: "Footwork. He knew it in a ring before he knew it as a spell.",
   }),
   spell({
@@ -620,7 +612,7 @@ export const spells: Spell[] = [
     cost: 15,
     baseCost: 15,
     kind: "combat",
-    rule: `The target hex and every adjacent hex take (15 + Power × 10) damage. At Spell Power ${power}, that is ${fireballDamage}.`,
+    rule: "Causes the selected target to burst into flames, inflicting fire damage to the target and any adjacent units.",
     story: "The navy taught him respect for fire. This page is not the one he lives by.",
   }),
   spell({
@@ -633,7 +625,7 @@ export const spells: Spell[] = [
     cost: 15,
     baseCost: 15,
     kind: "combat",
-    rule: "One allied stack moves instantly to an unoccupied hex. It cannot cross walls or moats.",
+    rule: "Teleports any friendly unit to an unoccupied spot on the battlefield. Troop cannot teleport over walls or moats.",
     story: "One step that is not a step. He leaves Implosion for last and uses this to place the line.",
   }),
   spell({
@@ -645,7 +637,8 @@ export const spells: Spell[] = [
     cost: 12,
     baseCost: 15,
     kind: "combat",
-    rule: "Advanced: for one round per point of Spell Power, one allied stack is immune to spells of levels 1 through 4. A fifth-level spell can still land. Harmful spells already on it are lifted. Helpful ones stay.",
+    // The in-game sentence is missing "from".
+    rule: "Protects the selected unit all but the most powerful spells.",
     story: "Some arguments he does not let in.",
   }),
   spell({
@@ -657,7 +650,7 @@ export const spells: Spell[] = [
     cost: 12,
     baseCost: 16,
     kind: "adventure",
-    rule: "Advanced: he may return to any allied town with no visiting hero. The casting spends 300 movement.",
+    rule: "Teleports your hero to any friendly town. The town must be unoccupied.",
     story: "The way home. A father of three keeps a road back.",
   }),
   spell({
@@ -669,7 +662,7 @@ export const spells: Spell[] = [
     cost: 25,
     baseCost: 30,
     kind: "combat",
-    rule: `Advanced: one enemy stack takes (Power × 75) + 200 damage. At Spell Power ${power}, that is ${implosionDamage}.`,
+    rule: "Inflicts massive damage to a single creature stack. Damage inflicted is 100 points more than Basic Implosion.",
     story: "The old fire, written at the back of the book. He does not open with it.",
   }),
 ];
@@ -692,9 +685,12 @@ function creature(stack: {
   health: number;
   speed: number;
   shots?: number;
+  /** In-game ability line, when the creature has one. */
+  ability?: string;
   story: string;
 }): Stack {
   const shots = stack.shots ? `, Shots ${stack.shots}` : "";
+  const stats = `Attack ${stack.attack}, Defense ${stack.defense}, Damage ${stack.damage}, Health ${stack.health}, Speed ${stack.speed}${shots}.`;
   return {
     count: stack.count,
     entry: {
@@ -703,7 +699,7 @@ function creature(stack: {
       caption: stack.title,
       icon: stack.icon,
       hover: `${stack.title}, ${stack.count}.`,
-      rule: `Attack ${stack.attack}, Defense ${stack.defense}, Damage ${stack.damage}, Health ${stack.health}, Speed ${stack.speed}${shots}.`,
+      rule: stack.ability ? `${stack.ability} ${stats}` : stats,
       story: stack.story,
     },
   };
@@ -724,6 +720,7 @@ export const army: Array<Stack | null> = [
     health: 15,
     speed: 7,
     shots: 24,
+    ability: "Shoots twice.",
     story: `Rampart shooters on the left flank. ${crewNote}`,
   }),
   creature({
@@ -765,6 +762,7 @@ export const army: Array<Stack | null> = [
     health: 15,
     speed: 7,
     shots: 24,
+    ability: "Shoots twice.",
     story: `Rampart shooters on the right flank. ${crewNote}`,
   }),
 ];
@@ -864,6 +862,22 @@ export const biographyButton: Entry = {
   hover: "Biography. The life, as this sheet tells it.",
   rule: "A seaman in the navy, a father of three, and the man his grandchildren know.",
   story: "Click the biography button to open the full account.",
+};
+
+export const backpackScrollLeft: Entry = {
+  id: "backpack-left",
+  title: "Backpack",
+  hover: "Scroll the backpack left.",
+  rule: "Five pockets are showing. The arrow turns the pack back.",
+  story: "What does not fit in the five pockets waits behind the left arrow.",
+};
+
+export const backpackScrollRight: Entry = {
+  id: "backpack-right",
+  title: "Backpack",
+  hover: "Scroll the backpack right.",
+  rule: "Five pockets are showing. The arrow turns the pack forward.",
+  story: "What does not fit in the five pockets waits behind the right arrow.",
 };
 
 /** Middle command button under the backpack (chest icon on the reference screen). */
