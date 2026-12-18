@@ -11,9 +11,11 @@ import {
   ScrollGlyph,
   SlotMark,
 } from "@/components/icons";
+import { useInspectMode } from "@/components/inspect-mode";
 import { ItemIcon } from "@/components/item-icon";
 import { Portrait } from "@/components/portrait";
 import { SkillIcon } from "@/components/skill-icon";
+import { StageViewport } from "@/components/stage-viewport";
 import { publicPath } from "@/lib/public-path";
 import {
   army,
@@ -50,6 +52,7 @@ function fmt(n: number) {
 }
 
 export function HeroScreen() {
+  const { mode, toggleMode } = useInspectMode();
   const [hover, setHover] = useState<Entry | null>(null);
   const [info, setInfo] = useState<Entry | null>(null);
   const [bookOpen, setBookOpen] = useState(false);
@@ -60,6 +63,7 @@ export function HeroScreen() {
 
   const formationEntry = formations[formation];
   const activeInfo = info?.id === "formation" ? formationEntry : info;
+  const overlayOpen = Boolean(info || bookOpen || bioOpen);
 
   function open(entry: Entry) {
     setInfo((current) => (current?.id === entry.id ? null : entry));
@@ -75,6 +79,13 @@ export function HeroScreen() {
     setBookOpen(false);
     setInfo(null);
     setBioOpen(true);
+  }
+
+  function dismissOverlays() {
+    setInfo(null);
+    setBookOpen(false);
+    setBioOpen(false);
+    setHover(null);
   }
 
   useEffect(() => {
@@ -98,7 +109,16 @@ export function HeroScreen() {
   const rightPage = shown.slice(midpoint);
 
   return (
-    <div className="desk">
+    <div
+      className="desk"
+      onPointerDown={(event) => {
+        if (!overlayOpen) return;
+        const target = event.target as HTMLElement;
+        if (target.closest(".overlay, .dialog, .book-wrap, button, a, input")) return;
+        dismissOverlays();
+      }}
+    >
+      <StageViewport>
       <div className="screen">
       <div className="window">
         <div
@@ -321,6 +341,18 @@ export function HeroScreen() {
         </div>
         <div className="frame" />
       </div>
+      </div>
+      </StageViewport>
+
+      <button
+        type="button"
+        className="inspect-toggle"
+        aria-pressed={mode === "tap"}
+        title={mode === "tap" ? "Tap to inspect (on)" : "Hover to inspect (on)"}
+        onClick={toggleMode}
+      >
+        {mode === "tap" ? "Tap inspect" : "Hover inspect"}
+      </button>
 
       {bookOpen ? (
         <div className="overlay" onClick={() => setBookOpen(false)}>
@@ -406,7 +438,6 @@ export function HeroScreen() {
           onClose={() => setInfo(null)}
         />
       ) : null}
-      </div>
     </div>
   );
 }
