@@ -191,8 +191,7 @@ export const skills: Skill[] = [
     image: "/skills/earth.png",
     hover: `${gameSkills.earthMagic.level} ${gameSkills.earthMagic.name}. ${gameSkills.earthMagic.short}`,
     rule: gameSkills.earthMagic.effect,
-    story:
-      "A sailor's second school. Stone, soil, and the ground he came home to. The trowel in his weapon hand is the same idea, smaller, and he uses that one more often.",
+    story: gameSkills.earthMagic.description,
   },
   {
     id: "canasta",
@@ -217,8 +216,7 @@ export const skills: Skill[] = [
     image: "/skills/wisdom.png",
     hover: `${gameSkills.wisdom.level} ${gameSkills.wisdom.name}. ${gameSkills.wisdom.short}`,
     rule: gameSkills.wisdom.effect,
-    story:
-      "Implosion is in the book because of this. Most days the book opens nearer the front, on Shield, Slow, and Stone Skin.",
+    story: gameSkills.wisdom.description,
   },
   {
     id: "learning",
@@ -230,8 +228,7 @@ export const skills: Skill[] = [
     image: "/skills/learning.png",
     hover: `${gameSkills.learning.level} ${gameSkills.learning.name}. ${gameSkills.learning.short}`,
     rule: gameSkills.learning.effect,
-    story:
-      "He did learn a second way of being in a room. The skill is advanced, which leaves room in it. Expert would claim the lesson was finished.",
+    story: gameSkills.learning.description,
   },
   {
     id: "tactics",
@@ -243,8 +240,7 @@ export const skills: Skill[] = [
     image: "/skills/tactics.png",
     hover: `${gameSkills.tactics.level} ${gameSkills.tactics.name}. ${gameSkills.tactics.short}`,
     rule: gameSkills.tactics.effect,
-    story:
-      "A watch is an arrangement of people. So is a stance in a ring. He learned both early, and he still sets his own where they can see and be seen.",
+    story: gameSkills.tactics.description,
   },
   {
     id: "diplomacy",
@@ -256,8 +252,7 @@ export const skills: Skill[] = [
     image: "/skills/diplomacy.png",
     hover: `${gameSkills.diplomacy.level} ${gameSkills.diplomacy.name}. ${gameSkills.diplomacy.short}`,
     rule: gameSkills.diplomacy.effect,
-    story:
-      "This is the skill his grandchildren would have named first. He settles a room. He would rather a stack come over than be broken.",
+    story: gameSkills.diplomacy.description,
   },
   {
     id: "scholar",
@@ -269,8 +264,7 @@ export const skills: Skill[] = [
     image: "/skills/scholar.png",
     hover: `${gameSkills.scholar.level} ${gameSkills.scholar.name}. ${gameSkills.scholar.short}`,
     rule: gameSkills.scholar.effect,
-    story:
-      "A father of three has already been in the habit of passing a useful thing on. He does not hoard one.",
+    story: gameSkills.scholar.description,
   },
   {
     id: "offense",
@@ -282,8 +276,7 @@ export const skills: Skill[] = [
     image: "/skills/offense.png",
     hover: `${gameSkills.offense.level} ${gameSkills.offense.name}. ${gameSkills.offense.short}`,
     rule: gameSkills.offense.effect,
-    story:
-      "The boxing years. Advanced, on a man his grandchildren met as diplomatic and gentle. The punch is still in the army. It is no longer the whole of him. He was known, once, for being a little fiery.",
+    story: gameSkills.offense.description,
   },
 ];
 

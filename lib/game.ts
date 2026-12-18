@@ -37,6 +37,8 @@ export type GameSkill = {
   level: SkillRank;
   /** One line for the status bar. */
   short: string;
+  /** Official in-game description at this hero's rank (thelazy.net). */
+  description: string;
   /** The parchment account. */
   effect: string;
 };
@@ -54,6 +56,8 @@ export const gameSkills = {
     name: "Earth Magic",
     level: "Advanced",
     short: "Earth spells cost less, and they are cast at the greater effect.",
+    description:
+      "Allows your hero to cast earth spells at reduced cost and increased effectiveness.",
     effect:
       "Earth spells cost less by their level: 1, 2, 3, 4, and 5 spell points off levels one through five. That discount is the same at Basic, Advanced, and Expert. Advanced casts each spell at its increased effect, the middle strength. The book shows what he pays.",
   },
@@ -61,6 +65,7 @@ export const gameSkills = {
     name: "Wisdom",
     level: "Expert",
     short: "He can learn spells of the fifth level.",
+    description: "Allows your hero to learn fifth level spells.",
     effect:
       "Expert Wisdom lets him learn fifth-level spells. Basic opens the third level, Advanced the fourth, Expert the fifth. The first and second levels can be learned without the skill. A spell already in the book can be cast without it.",
   },
@@ -68,6 +73,7 @@ export const gameSkills = {
     name: "Learning",
     level: "Advanced",
     short: "Experience gained is increased by 10%.",
+    description: "Increases the hero's earned experience points by 10%.",
     effect:
       "Experience gained is increased by 10%. Basic Learning is 5%, Advanced 10%, Expert 15%.",
   },
@@ -75,6 +81,8 @@ export const gameSkills = {
     name: "Tactics",
     level: "Advanced",
     short: "He may arrange troops before battle, up to five rows out.",
+    description:
+      "Allows the hero to rearrange their troops within 5 rows of the commanding hero before combat. It negates two levels of an enemy hero's Tactics skill.",
     effect:
       "Before combat he may arrange his troops within five rows of his side. Advanced Tactics negates two levels of an enemy hero's Tactics. Basic reaches three rows and negates one level. Expert reaches seven rows and negates three.",
   },
@@ -82,6 +90,8 @@ export const gameSkills = {
     name: "Diplomacy",
     level: "Expert",
     short: "Wandering monsters are more apt to flee, talk, or join, and surrender costs 60% less.",
+    description:
+      "Even further improves the chances that wandering monsters flee, negotiate, or join, and reduces the cost of surrendering by 60%.",
     effect:
       "Expert Diplomacy improves, once more, the chance that wandering monsters flee, negotiate, or join, and reduces the cost of surrender by 60%. Basic is 20%, Advanced 40%. A Library of Enlightenment will receive him from level 4.",
   },
@@ -89,6 +99,8 @@ export const gameSkills = {
     name: "Scholar",
     level: "Advanced",
     short: "On meeting, heroes teach each other spells of the third level and below.",
+    description:
+      "Allows heroes to teach each other any spell up to 3rd level, effectively trading spells between spell books.",
     effect:
       "When he meets another hero, each may teach the other any spell of the third level or below. Basic Scholar reaches the second level, Advanced the third, Expert the fourth.",
   },
@@ -96,6 +108,8 @@ export const gameSkills = {
     name: "Offense",
     level: "Advanced",
     short: "Hand-to-hand damage is increased by 20%.",
+    description:
+      "Increases all hand-to-hand damage inflicted by the hero's troops by 20%.",
     effect:
       "Hand-to-hand damage dealt by his troops is increased by 20%. Basic Offense is 10%, Advanced 20%, Expert 30%. The bonus raises the base of the blow.",
   },
