@@ -303,6 +303,7 @@ const trowel: Entry = {
   title: "Garden Trowel",
   caption: "Garden Trowel",
   icon: "trowel",
+  image: "/artifacts/trowel.gif",
   hover: "Garden Trowel. Attack +1.",
   rule: "Attack +1.",
   story:
