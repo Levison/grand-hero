@@ -26,8 +26,8 @@
  * same wiki, under those names (Dispel and Teleport are Water Magic).
  *
  * There is no belt slot on this sheet. The plaid shirt, garden rake,
- * paintbrush, wedding band, boat shoes, canasta deck, Everflow Pot,
- * and geode are not those artifacts either.
+ * paintbrush, wedding band, marshmallow pendant, boat shoes, canasta deck,
+ * Everflow Pot, geode, and Futuristic Relic Finder are not those artifacts either.
  * Sea Captain's Hat is the relic of that name, so the helm uses its effect.
  * Every hero carries a Catapult; it is a war machine, not an artifact.
  * The First Aid Tent is a purchased war machine in the C slot.

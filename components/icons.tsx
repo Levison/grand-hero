@@ -519,6 +519,39 @@ function BandIcon(props: IconProps) {
   );
 }
 
+function MarshmallowPendantIcon(props: IconProps) {
+  return (
+    <Plate tone="neutral" shape="square" {...props}>
+      {/* Cord of the necklace, then one marshmallow threaded on it */}
+      <path
+        d="M16 11 C18 22 24 28 32 31 C40 28 46 22 48 11"
+        fill="none"
+        stroke="#c4a574"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <path
+        d="M16 11 C18 22 24 28 32 31 C40 28 46 22 48 11"
+        fill="none"
+        stroke="#e6d3a4"
+        strokeWidth="0.7"
+        strokeLinecap="round"
+      />
+      <path d="M32 29 V54" stroke="#c4a574" strokeWidth="1.5" strokeLinecap="round" />
+      <rect x="19" y="30" width="26" height="18" rx="3.5" fill="#f3ead8" />
+      <ellipse cx="32" cy="30" rx="13" ry="5.4" fill="#fbf7ee" />
+      <ellipse cx="32" cy="48" rx="13" ry="5.4" fill="#e0d2ba" />
+      <ellipse cx="32" cy="30" rx="13" ry="5.4" fill="none" stroke="#d8cbb4" strokeWidth="0.6" />
+      <circle cx="26.5" cy="36" r="0.7" fill="#fff" />
+      <circle cx="31" cy="39.5" r="0.55" fill="#fff" />
+      <circle cx="37.5" cy="35" r="0.65" fill="#fff" />
+      <circle cx="34.5" cy="42" r="0.5" fill="#f7f1e4" />
+      <circle cx="28" cy="43.5" r="0.45" fill="#fff" />
+      <path d="M32 24.6 V30.2" stroke="#c4a574" strokeWidth="1.5" strokeLinecap="round" />
+    </Plate>
+  );
+}
+
 function BoatShoe() {
   return (
     <g>
@@ -827,6 +860,7 @@ const icons = {
   hat: HatIcon,
   sash: SashIcon,
   band: BandIcon,
+  marshmallow: MarshmallowPendantIcon,
   boatShoes: BoatShoesIcon,
   deck: DeckIcon,
   pot: PotIcon,

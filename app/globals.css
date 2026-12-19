@@ -424,23 +424,28 @@ button:focus-visible {
 
 .cell-text {
   min-width: 0;
+  padding-left: 3px;
   padding-right: 4px;
 }
 
 .cell-kicker,
-.skill-level {
+.skill-level,
+.skill-name {
   display: block;
   font-family: var(--font-small);
   font-size: 16px;
   font-weight: 400;
   letter-spacing: 0;
   line-height: 1;
-  color: #f0d060;
   -webkit-font-smoothing: none;
 }
 
-.cell-value,
-.skill-name {
+.cell-kicker,
+.skill-level {
+  color: #f0d060;
+}
+
+.cell-value {
   display: block;
   font-family: var(--font-med);
   font-size: 20px;
@@ -449,6 +454,11 @@ button:focus-visible {
   color: var(--cream);
   white-space: nowrap;
   -webkit-font-smoothing: none;
+}
+
+.skill-name {
+  color: var(--cream);
+  white-space: nowrap;
 }
 
 .meter {
@@ -1182,6 +1192,12 @@ button:focus-visible {
   display: block;
   object-fit: contain;
   image-rendering: pixelated;
+}
+
+.pack-grid .slot img.photo-icon {
+  image-rendering: auto;
+  padding: 1px;
+  box-sizing: border-box;
 }
 
 .dialog p {
