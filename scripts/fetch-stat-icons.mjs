@@ -1,8 +1,14 @@
 /**
  * Pull primary-skill, morale, luck, experience, and spell-point icons from
- * heroes.thelazy.net — the same art used on the Heroes III hero screen.
+ * heroes.thelazy.net.
  *
- * Morale icons are value-specific: +3 shows three eagles, 0 is neutral, etc.
+ * Experience, morale, and luck use the 44×44 hero-screen icons. The large
+ * framed files (Exp.png, Morale+3.gif, Luck-1_HotA.gif, and the rest) are
+ * 82×93 popup art; their bottom-left is the frame, so they cannot sit in
+ * the painted squares. Spell points has no 44×44 file; the 32×32 small
+ * icon is the hero-screen art and scales into the square.
+ *
+ * Morale and luck stay value-specific, from −3 through +3.
  *
  * Usage: node scripts/fetch-stat-icons.mjs
  */
@@ -18,16 +24,22 @@ const STATS = [
   { id: "defense", file: "Defense skill.png" },
   { id: "power", file: "Power skill.png" },
   { id: "knowledge", file: "Knowledge skill.png" },
-  { id: "morale_0", file: "MoraleN.gif" },
-  { id: "morale_1", file: "Morale.gif" },
-  { id: "morale_2", file: "Morale+2.gif" },
-  { id: "morale_3", file: "Morale+3.gif" },
-  { id: "morale_neg1", file: "Morale-1.gif" },
-  { id: "morale_neg2", file: "Morale-2.gif" },
-  { id: "morale_neg3", file: "Morale-3.gif" },
-  { id: "luck", file: "LuckN.gif" },
-  { id: "xp", file: "Exp.png" },
-  { id: "mana", file: "Spell points.gif" },
+  { id: "morale_0", file: "Morale 0.png" },
+  { id: "morale_1", file: "Morale +1.png" },
+  { id: "morale_2", file: "Morale +2.png" },
+  { id: "morale_3", file: "Morale +3.png" },
+  { id: "morale_neg1", file: "Morale -1.png" },
+  { id: "morale_neg2", file: "Morale -2.png" },
+  { id: "morale_neg3", file: "Morale -3.png" },
+  { id: "luck_0", file: "Luck 0.png" },
+  { id: "luck_1", file: "Luck +1.png" },
+  { id: "luck_2", file: "Luck +2.png" },
+  { id: "luck_3", file: "Luck +3.png" },
+  { id: "luck_neg1", file: "Luck -1.png" },
+  { id: "luck_neg2", file: "Luck -2.png" },
+  { id: "luck_neg3", file: "Luck -3.png" },
+  { id: "xp", file: "Exp44.png" },
+  { id: "mana", file: "Spell points small.png" },
 ];
 
 const titles = STATS.map((item) => `File:${item.file}`);

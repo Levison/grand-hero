@@ -1,0 +1,36 @@
+/* Heroes III bitmap faces extracted from this machine's H3bitmap.lod.
+   Regenerate the .ttf files with:
+   uv run --with fonttools python scripts/extract-homm-fonts.py
+   The extracts stay on this machine; they are gitignored. */
+
+@font-face {
+  font-family: "HoMM Big";
+  src: url("./bigfont.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "HoMM Med";
+  src: url("./medfont.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "HoMM Small";
+  src: url("./smalfont.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "HoMM Verd";
+  src: url("./verd10b.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}

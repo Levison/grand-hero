@@ -1,0 +1,14 @@
+---
+description: Source components and fixtures from game files, then the internet, and make art only as a last resort
+alwaysApply: true
+---
+
+# Asset sources
+
+When creating a component or fixture of any sort — an icon, portrait, button, frame, creature, texture, sound, animation, or any other visual or audio piece — get the real asset before making one.
+
+1. **Game files first.** Look in the installed Heroes III data (`C:\GOG Games\HoMM 3 Complete\Data\`, including `Heroes3.snd` and `VIDEO.VID`), extracts under `local-assets/`, and assets already in `public/`.
+2. **The internet second.** If the game files do not have it, look up the existing art. [heroes.thelazy.net](https://heroes.thelazy.net/) is the usual source; the `npm run fetch-*-icons` scripts pull from there.
+3. **Make art last.** Draw it in code, generate an image, or use an original photo only when neither source has a usable piece. Custom gear the game never had (the rake, the boat shoes, Canasta) is that case.
+
+Say which step supplied the asset. If you skip ahead to making art, say what you looked for in the game files and online and why neither worked.

@@ -1,6 +1,7 @@
 /**
  * Hero-screen chrome from heroes.thelazy.net, the same button sheets as the
  * game: biography scroll, dismiss, and the backpack's left and right arrows.
+ * Each arrow sheet's third frame is the greyed-out arrow, saved as *-off.png.
  *
  * The chest under the backpack is not in those sheets. It is copied from the
  * reference screenshot (public/reference/homm3-hero-screen.jpg), which is the
@@ -20,8 +21,8 @@ const OUT = path.join(ROOT, "public", "ui");
 const BUTTONS = [
   { id: "scroll", file: "Hsbtns4.png", frame: 0, frameW: 52, frameH: 36 },
   { id: "dismiss", file: "Hsbtns2.png", frame: 0, frameW: 52, frameH: 36 },
-  { id: "scroll-left", file: "Hsbtns3.png", frame: 0, frameW: 22, frameH: 46 },
-  { id: "scroll-right", file: "Hsbtns5.png", frame: 0, frameW: 22, frameH: 46 },
+  { id: "scroll-left", file: "Hsbtns3.png", frame: 0, frameW: 22, frameH: 46, also: [{ id: "scroll-left-off", frame: 2 }] },
+  { id: "scroll-right", file: "Hsbtns5.png", frame: 0, frameW: 22, frameH: 46, also: [{ id: "scroll-right-off", frame: 2 }] },
 ];
 
 const titles = BUTTONS.map((item) => `File:${item.file}`);
@@ -62,14 +63,18 @@ for (const page of Object.values(data.query.pages)) {
     process.exit(1);
   }
   const sheet = decodePng(Buffer.from(await image.arrayBuffer()));
-  if (sheet.width < (spec.frame + 1) * spec.frameW || sheet.height < spec.frameH) {
-    console.error(`${fileName} is ${sheet.width}x${sheet.height}, expected a ${spec.frameW}px frame`);
+  const lastFrame = Math.max(spec.frame, ...(spec.also ?? []).map((crop) => crop.frame));
+  if (sheet.width < (lastFrame + 1) * spec.frameW || sheet.height < spec.frameH) {
+    console.error(`${fileName} is ${sheet.width}x${sheet.height}, expected frame ${lastFrame} at ${spec.frameW}px`);
     process.exit(1);
   }
-  const frame = cropFrame(sheet, spec.frame, spec.frameW, spec.frameH);
-  const dest = path.join(OUT, `${spec.id}.png`);
-  await writeFile(dest, encodePng(frame));
-  console.log(`${spec.id}.png ← ${fileName} frame ${spec.frame} (${spec.frameW}x${spec.frameH})`);
+  const crops = [{ id: spec.id, frame: spec.frame }, ...(spec.also ?? [])];
+  for (const crop of crops) {
+    const frame = cropFrame(sheet, crop.frame, spec.frameW, spec.frameH);
+    const dest = path.join(OUT, `${crop.id}.png`);
+    await writeFile(dest, encodePng(frame));
+    console.log(`${crop.id}.png ← ${fileName} frame ${crop.frame} (${spec.frameW}x${spec.frameH})`);
+  }
 }
 
 copyChest();

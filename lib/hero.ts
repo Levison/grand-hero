@@ -22,7 +22,7 @@ import type {
  */
 export const hero = {
   name: "Bupah",
-  heroClass: "knight /kə-nĭg′ĭt/",
+  heroClass: "Knight /kə-nĭg′ĭt/",
   level: 14,
   experience: 29200,
   experienceFloor: 28784,
@@ -38,6 +38,8 @@ const shirtDefenseBonus = 1;
 const bandDefenseBonus = 1;
 const defenseBonus = shirtDefenseBonus + bandDefenseBonus;
 const knowledgeBonus = 1;
+/** Geode in a miscellaneous slot. Applied to earth damage spells. */
+const earthDamageBonus = 0.1;
 /** Pot in a misc slot, and two that are only his. The helm uses the Sea Captain's Hat relic effect. */
 const moraleFactors = [
   { label: "Everflow Pot of Long Jokes", amount: 1 },
@@ -55,17 +57,17 @@ const luckValue = luckFactors.reduce((sum, factor) => sum + factor.amount, 0);
 /** Heroes III clamps morale to −3…+3; each step has its own eagle count. */
 function moraleIcon(value: number) {
   const clamped = Math.max(-3, Math.min(3, Math.trunc(value)));
-  if (clamped === 0) return "/stats/morale_0.gif";
-  if (clamped > 0) return `/stats/morale_${clamped}.gif`;
-  return `/stats/morale_neg${Math.abs(clamped)}.gif`;
+  if (clamped === 0) return "/stats/morale_0.png";
+  if (clamped > 0) return `/stats/morale_${clamped}.png`;
+  return `/stats/morale_neg${Math.abs(clamped)}.png`;
 }
 
-/** Heroes III clamps luck to −3…+3; negative values use their own clover art. */
+/** Heroes III clamps luck to −3…+3. Each step has its own full icon. */
 function luckIcon(value: number) {
   const clamped = Math.max(-3, Math.min(3, Math.trunc(value)));
-  if (clamped === 0) return "/stats/luck.gif";
-  if (clamped > 0) return "/stats/luck.gif";
-  return `/stats/luck_neg${Math.abs(clamped)}.gif`;
+  if (clamped === 0) return "/stats/luck_0.png";
+  if (clamped > 0) return `/stats/luck_${clamped}.png`;
+  return `/stats/luck_neg${Math.abs(clamped)}.png`;
 }
 
 function luckTitle(value: number) {
@@ -78,14 +80,27 @@ const attack = attackBase + attackBonus;
 const defense = defenseBase + defenseBonus;
 const knowledge = knowledgeBase + knowledgeBonus;
 const mana = knowledge * 10;
-const implosionDamage = power * 75 + 200;
+const implosionBase = power * 75 + 200;
+const implosionDamage = Math.round(implosionBase * (1 + earthDamageBonus));
 
 function fmt(n: number) {
   return n.toLocaleString("en-US");
 }
 
-export const defaultStatus =
-  "Hover for the short account. Click for the longer one.";
+// Status-bar wording follows the game's HEROSCRN.TXT (HotA build).
+function view(name: string) {
+  return `View ${name} Info`;
+}
+
+/** The class as the game prints it in "%s the %s"; heroClass carries the pronunciation. */
+const gameClass = "Knight";
+const heroTitle = `${hero.name} the ${gameClass}`;
+
+function rankWord(value: number) {
+  if (value > 0) return "Good";
+  if (value < 0) return "Bad";
+  return "Neutral";
+}
 
 export const specialty: Entry = {
   id: "specialty",
@@ -93,10 +108,8 @@ export const specialty: Entry = {
   caption: "Disguise",
   icon: "specialty",
   image: "/specialty/disguise.png",
-  hover: "Disguise. He starts with the spell. The army looks other than it is.",
+  hover: "View Special Ability Info",
   rule: "Makes all units in your army look like your most powerful unit to enemies trying to view your hero. Numbers in each group appear as zero.",
-  story:
-    "A seaman learns not to show the whole hold. Three children still, and three stacks on the sheet, but the specialty is the one that keeps the odds unread.",
 };
 
 export const experience: Entry = {
@@ -104,7 +117,7 @@ export const experience: Entry = {
   title: "Experience",
   icon: "xp",
   image: "/stats/xp.png",
-  hover: `Level ${hero.level}. ${fmt(hero.experience)} experience.`,
+  hover: view("Experience"),
   rule: `Level ${hero.level}. Next level: ${fmt(hero.nextLevel)}. Current experience: ${fmt(hero.experience)}.`,
   story:
     "This sheet starts him on Offense and Tactics, the ring and the watch, and spends the later levels on diplomacy, canasta, wisdom, and the ground.",
@@ -115,9 +128,9 @@ export const manaEntry: Numbered = {
   title: "Spell Points",
   caption: "Spell points",
   icon: "mana",
-  image: "/stats/mana.gif",
+  image: "/stats/mana.png",
   value: mana,
-  hover: `Spell points ${mana}/${mana}.`,
+  hover: view("Spell Points"),
   rule: "Spell points are required to cast spells. The maximum number of spell points is 10 times your Knowledge. It is occasionally possible to have more than your maximum spell points from special events or locations.",
   story: "A full well. He is not a battlemage, and he does not need to be.",
 };
@@ -130,10 +143,8 @@ export const primary: Numbered[] = [
     icon: "attack",
     image: "/stats/attack.png",
     value: attack,
-    hover: `Attack ${attack}. Added to every creature's attack.`,
+    hover: view("Attack Skill"),
     rule: "Attack skill is a bonus added to the attack skill of any troops your hero commands, allowing them to inflict more damage in combat.",
-    story:
-      "Six of this is his, from the years he boxed and the years at sea. The seventh is the garden rake.",
   },
   {
     id: "defense",
@@ -142,10 +153,8 @@ export const primary: Numbered[] = [
     icon: "defense",
     image: "/stats/defense.png",
     value: defense,
-    hover: `Defense ${defense}. Added to every creature's defense.`,
+    hover: view("Defense Skill"),
     rule: "Defense skill is a bonus added to the defense skill of any troops your hero commands, allowing them to resist more damage in combat.",
-    story:
-      "Six of this is his. One more is a plaid shirt, and one is the wedding band.",
   },
   {
     id: "power",
@@ -154,9 +163,9 @@ export const primary: Numbered[] = [
     icon: "power",
     image: "/stats/power.png",
     value: power,
-    hover: `Spell Power ${power}. Sets how long a spell lasts, and how hard it hits.`,
+    hover: view("Spell Power"),
     rule: "Spell power determines the duration or strength of a spell.",
-    story: `Four is enough to cast, and not enough to make Implosion the point of him. At this Power that spell would deal ${implosionDamage} damage. He does not open with it.`,
+    story: `Four is enough to cast, and not enough to make Implosion the point of him. At this Power that spell would deal ${implosionBase} damage, ${implosionDamage} with the geode. He does not open with it.`,
   },
   {
     id: "knowledge",
@@ -165,7 +174,7 @@ export const primary: Numbered[] = [
     icon: "knowledge",
     image: "/stats/knowledge.png",
     value: knowledge,
-    hover: `Knowledge ${knowledge}. Ten spell points for each point, ${mana} in all.`,
+    hover: view("Knowledge"),
     rule: "Knowledge determines how many spell points your hero may have. Under normal circumstances, a hero is limited to 10 spell points per level of Knowledge.",
     story:
       "Seven of this is his, and one is the paintbrush: attention, the long look before the mark.",
@@ -179,7 +188,7 @@ export const morale: Numbered = {
   icon: "morale",
   image: moraleIcon(moraleValue),
   value: moraleValue,
-  hover: `Morale +${moraleValue}. Good morale may grant an extra action.`,
+  hover: view(`${rankWord(moraleValue)} Morale`),
   rule: "Good morale may give your armies extra attacks in combat.",
   factors: moraleFactors,
   story:
@@ -193,7 +202,7 @@ export const luck: Numbered = {
   icon: "luck",
   image: luckIcon(luckValue),
   value: luckValue,
-  hover: `${luckTitle(luckValue)}. A bad joke cost him two; the Canasta Deck still adds one. Bad luck may deal minimum damage.`,
+  hover: view(`${rankWord(luckValue)} Luck`),
   rule: "Bad luck sometimes falls on your armies in combat, causing their attacks to only do half damage.",
   factors: luckFactors,
   story:
@@ -209,7 +218,7 @@ export const skills: Skill[] = [
     tone: "earth",
     icon: "earth",
     image: "/skills/earth.png",
-    hover: `${gameSkills.earthMagic.level} ${gameSkills.earthMagic.name}. ${gameSkills.earthMagic.short}`,
+    hover: view("Advanced Earth Magic"),
     rule: gameSkills.earthMagic.description,
   },
   {
@@ -219,8 +228,7 @@ export const skills: Skill[] = [
     level: "Expert",
     tone: "adventure",
     icon: "canasta",
-    hover:
-      "Expert Canasta: stacks sharing a flank gain +2 Attack, and the first counterstrike may be taken back once.",
+    hover: view("Expert Canasta"),
     rule: "When two allied stacks share a flank, each gains +2 Attack. Once each combat, the first retaliatory strike made by this army may be taken back and played again.",
     story:
       "The real game is the one he plays well. Two decks, a partnership, and a canasta of seven before anyone goes out. The deck itself sits in a miscellaneous slot, where the luck can work.",
@@ -233,7 +241,7 @@ export const skills: Skill[] = [
     tone: "magic",
     icon: "wisdom",
     image: "/skills/wisdom.png",
-    hover: `${gameSkills.wisdom.level} ${gameSkills.wisdom.name}. ${gameSkills.wisdom.short}`,
+    hover: view("Expert Wisdom"),
     rule: gameSkills.wisdom.description,
   },
   {
@@ -244,7 +252,7 @@ export const skills: Skill[] = [
     tone: "adventure",
     icon: "learning",
     image: "/skills/learning.png",
-    hover: `${gameSkills.learning.level} ${gameSkills.learning.name}. ${gameSkills.learning.short}`,
+    hover: view("Advanced Learning"),
     rule: gameSkills.learning.description,
   },
   {
@@ -255,7 +263,7 @@ export const skills: Skill[] = [
     tone: "combat",
     icon: "tactics",
     image: "/skills/tactics.png",
-    hover: `${gameSkills.tactics.level} ${gameSkills.tactics.name}. ${gameSkills.tactics.short}`,
+    hover: view("Advanced Tactics"),
     rule: gameSkills.tactics.description,
   },
   {
@@ -266,7 +274,7 @@ export const skills: Skill[] = [
     tone: "adventure",
     icon: "diplomacy",
     image: "/skills/diplomacy.png",
-    hover: `${gameSkills.diplomacy.level} ${gameSkills.diplomacy.name}. ${gameSkills.diplomacy.short}`,
+    hover: view("Expert Diplomacy"),
     rule: gameSkills.diplomacy.description,
   },
   {
@@ -277,7 +285,7 @@ export const skills: Skill[] = [
     tone: "magic",
     icon: "scholar",
     image: "/skills/scholar.png",
-    hover: `${gameSkills.scholar.level} ${gameSkills.scholar.name}. ${gameSkills.scholar.short}`,
+    hover: view("Advanced Scholar"),
     rule: gameSkills.scholar.description,
   },
   {
@@ -288,163 +296,182 @@ export const skills: Skill[] = [
     tone: "combat",
     icon: "offense",
     image: "/skills/offense.png",
-    hover: `${gameSkills.offense.level} ${gameSkills.offense.name}. ${gameSkills.offense.short}`,
+    hover: view("Advanced Offense"),
     rule: gameSkills.offense.description,
   },
 ];
 
 const shirt: Entry = {
   id: "shirt",
+  reading: "artifact",
   title: "Plaid Shirt",
   caption: "Plaid Shirt",
   icon: "shirt",
-  hover: "Plaid Shirt. Defense +1.",
+  hover: view("Plaid Shirt"),
   rule: "Defense +1.",
-  story:
-    "It sits in the armor slot, which was built for plate. This one is a tan plaid: a brown windowpane on a wheat ground, a pocket on the chest, and the collar open over a light undershirt.",
 };
 
 const rake: Entry = {
   id: "rake",
+  reading: "artifact",
   title: "Garden Rake",
   caption: "Garden Rake",
   icon: "rake",
   image: "/artifacts/rake.png",
-  hover: "Garden Rake. Attack +1.",
+  hover: view("Garden Rake"),
   rule: "Attack +1.",
-  story:
-    "The weapon slot holds a three-prong garden rake, the claws still dark from the soil. Earth Magic is the grand version of the same motion. This is the daily one.",
 };
 
 const brush: Entry = {
   id: "brush",
+  reading: "artifact",
   title: "Paintbrush",
   caption: "Paintbrush",
   icon: "brush",
-  hover: "Paintbrush. Knowledge +1.",
+  hover: view("Paintbrush"),
   rule: "Knowledge +1.",
-  story:
-    "The off hand holds a paintbrush. Knowledge, here, is the long look before the mark.",
 };
 
 const hat: Entry = {
   id: "hat",
+  reading: "artifact",
   title: "Sea Captain's Hat",
   caption: "Captain's Hat",
   icon: "hat",
   image: "/artifacts/hat.gif",
-  hover: `${gameArtifacts.seaCaptainsHat.name}. ${gameArtifacts.seaCaptainsHat.short}`,
+  hover: view("Sea Captain's Hat"),
   rule: gameArtifacts.seaCaptainsHat.effect,
-  story:
-    "The helm holds a sea captain's hat: a white crown, a black visor, and a gold band. He was a seaman. The hat is the shape of that work, not a rank.",
 };
 
 const sash: Entry = {
   id: "sash",
+  reading: "artifact",
   title: "Ambassador's Sash",
   caption: "Ambassador's Sash",
   icon: "sash",
   image: "/artifacts/sash.gif",
-  hover: `${gameArtifacts.ambassadorsSash.name}. ${gameArtifacts.ambassadorsSash.short}`,
+  hover: view("Ambassador's Sash"),
   rule: gameArtifacts.ambassadorsSash.effect,
-  story:
-    "It sits in the cape slot, which was built for a cloak. This one is an ambassador's sash, red with a gold edge. Diplomacy is already the skill. The sash is the part you can see, and what it changes is the price of giving up.",
 };
 
 const band: Entry = {
   id: "band",
+  reading: "artifact",
   title: "Wedding Band",
   caption: "Wedding Band",
   icon: "band",
-  hover: "Grammy Goodwitch",
+  hover: view("Wedding Band"),
   rule: "Defense +1.",
-  story: "Grammy Goodwitch",
 };
 
 const boatShoes: Entry = {
   id: "boat-shoes",
+  reading: "artifact",
   title: "Brown Leather Boat Shoes",
   caption: "Boat Shoes",
   icon: "boatShoes",
   image: "/artifacts/boat-shoes.png",
-  hover: "Brown Leather Boat Shoes.",
+  hover: view("Brown Leather Boat Shoes"),
   rule: "No combat bonus. Soft brown leather, worn in the boots slot.",
-  story:
-    "The boots slot holds a pair of brown leather boat shoes: tan laces, a stitched moccasin toe, and a pale welt. Not marching boots. The sort you wear when the day is not a battle.",
 };
 
 const deck: Entry = {
   id: "deck",
+  reading: "artifact",
   title: "Canasta Deck",
   caption: "Canasta Deck",
   icon: "deck",
-  hover: "Canasta Deck. Luck +1.",
+  hover: view("Canasta Deck"),
   rule: "Luck +1. Equipped in a miscellaneous slot.",
-  story:
-    "Two packs. Red threes count, and a canasta is seven of a kind before anyone goes out. He plays it well. The deck sits among the miscellaneous gear, where the luck can work.",
 };
 
 const pot: Entry = {
   id: "pot",
+  reading: "artifact",
   title: "Everflow Pot of Long Jokes",
   caption: "Everflow Pot",
   icon: "pot",
-  hover: "Everflow Pot of Long Jokes. Morale +1.",
+  hover: view("Everflow Pot of Long Jokes"),
   rule: "Morale +1, and the joke is still going. Equipped in a miscellaneous slot.",
-  story:
-    "A pot in the manner of the everflowing vials, except what never runs out is a long joke. He tells them long. It rides in a miscellaneous slot now, so the morale is awake.",
+};
+
+/**
+ * Supplied photograph, black field removed and scaled to the slot:
+ * https://chatgpt.com/s/m_6b25fa63540c81918aa0f9318e876dbc
+ */
+const geode: Entry = {
+  id: "geode",
+  reading: "artifact",
+  title: "Diamond Hill Geode",
+  caption: "Geode",
+  image: "/artifacts/geode.png",
+  hover: view("Geode"),
+  rule: "Earth Magic damage +10%. Equipped in a miscellaneous slot.",
 };
 
 export const spellbook: Entry = {
   id: "spellbook",
+  reading: "artifact",
   title: "Spell Book",
   caption: "Spell Book",
   icon: "spellbook",
   image: "/artifacts/spellbook.gif",
-  hover: "Spell Book. Earth spells at the increased effect, and cheaper for the skill. Disguise is there too. Click to open.",
+  hover: "View Spells",
   rule: "Left-click on the spell book to view your spells.",
-  story:
-    "Click opens the book. The pages he actually turns are mostly Shield, Slow, and Stone Skin. Disguise keeps the march unread. Implosion is in the back and stays there.",
 };
 
 const catapult: Entry = {
   id: "catapult",
+  reading: "artifact",
   title: "Catapult",
   caption: "Catapult",
   icon: "catapult",
   image: "/artifacts/catapult.gif",
-  hover: `${gameMachines.catapult.name}. ${gameMachines.catapult.short}`,
+  hover: view("Catapult"),
   rule: gameMachines.catapult.effect,
-  story:
-    "Every hero brings one. His fires at walls and gates when the fight is a siege, and stays quiet otherwise.",
 };
 
 const tent: Entry = {
   id: "tent",
+  reading: "artifact",
   title: "First Aid Tent",
   caption: "First Aid Tent",
   icon: "tent",
   image: "/artifacts/tent.gif",
-  hover: `${gameMachines.firstAidTent.name}. ${gameMachines.firstAidTent.short}`,
+  hover: view("First Aid Tent"),
   rule: gameMachines.firstAidTent.effect,
-  story:
-    "A canvas shelter for the wounded. He bought it for the march, and it tends the top creature in a stack each round.",
+};
+
+/** spells.def frames from H3sprite.lod, in Heroes III spell order. Disguise keeps its specialty icon. */
+const SPELL_ART: Record<string, string> = {
+  shield: "/spells/shield.png",
+  slow: "/spells/slow.png",
+  stone: "/spells/stone-skin.png",
+  bless: "/spells/bless.png",
+  curse: "/spells/curse.png",
+  haste: "/spells/haste.png",
+  "magic-arrow": "/spells/magic-arrow.png",
+  dispel: "/spells/dispel.png",
+  "view-earth": "/spells/view-earth.png",
+  blind: "/spells/blind.png",
+  quicksand: "/spells/quicksand.png",
+  fireball: "/spells/fireball.png",
+  teleport: "/spells/teleport.png",
+  antimagic: "/spells/antimagic.png",
+  portal: "/spells/town-portal.png",
+  implosion: "/spells/implosion.png",
 };
 
 function spell(
   partial: Omit<Spell, "hover" | "school"> & { school?: Spell["school"]; baseCost: number },
 ): Spell {
-  const { baseCost, school: schoolOpt, ...rest } = partial;
-  const school = schoolOpt ?? "earth";
-  const schoolLabel = school.charAt(0).toUpperCase() + school.slice(1);
-  const discount =
-    school === "earth"
-      ? ` (${baseCost} without Earth Magic). Cast at increased effect.`
-      : ".";
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { baseCost, school, ...rest } = partial;
   return {
     ...rest,
-    school,
-    hover: `${rest.caption}. Level ${rest.level} ${schoolLabel} spell, cost ${rest.cost}${discount}`,
+    image: rest.image ?? SPELL_ART[rest.id],
+    school: school ?? "earth",
+    hover: `Cast ${rest.title}`,
   };
 }
 
@@ -678,7 +705,10 @@ export const schools = [
 function creature(stack: {
   id: string;
   title: string;
-  icon: Entry["icon"];
+  /** The game names a stack in the singular on the status bar ("Select %s"). */
+  singular: string;
+  /** Drawn fallback. Omitted when a wiki portrait is the art. */
+  icon?: Entry["icon"];
   count: number;
   attack: number;
   defense: number;
@@ -688,6 +718,7 @@ function creature(stack: {
   shots?: number;
   /** In-game ability line, when the creature has one. */
   ability?: string;
+  image?: string;
   story: string;
 }): Stack {
   const shots = stack.shots ? `, Shots ${stack.shots}` : "";
@@ -699,7 +730,8 @@ function creature(stack: {
       title: stack.title,
       caption: stack.title,
       icon: stack.icon,
-      hover: `${stack.title}, ${stack.count}.`,
+      image: stack.image,
+      hover: `Select ${stack.singular}`,
       rule: stack.ability ? `${stack.ability} ${stats}` : stats,
       story: stack.story,
     },
@@ -713,7 +745,9 @@ export const army: Array<Stack | null> = [
   creature({
     id: "grand-elves-left",
     title: "Grand Elves",
+    singular: "Grand Elf",
     icon: "grandElves",
+    image: "/creatures/grand-elf.png",
     count: 20,
     attack: 9,
     defense: 5,
@@ -727,6 +761,7 @@ export const army: Array<Stack | null> = [
   creature({
     id: "lookouts",
     title: "Lookouts",
+    singular: "Lookout",
     icon: "lookouts",
     count: 12,
     attack: 5,
@@ -740,6 +775,7 @@ export const army: Array<Stack | null> = [
   creature({
     id: "deckhands",
     title: "Deckhands",
+    singular: "Deckhand",
     icon: "deckhands",
     count: 18,
     attack: 4,
@@ -749,13 +785,28 @@ export const army: Array<Stack | null> = [
     speed: 4,
     story: `The work that keeps a hull whole. ${crewNote}`,
   }),
-  null,
+  creature({
+    id: "gold-dragons",
+    title: "Gold Dragons",
+    singular: "Gold Dragon",
+    image: "/creatures/gold-dragon.png",
+    count: 7,
+    attack: 27,
+    defense: 27,
+    damage: "40–50",
+    health: 250,
+    speed: 16,
+    ability: "Dragon. Flies. Breath attack. Immune to spells level 1–4.",
+    story: `Rampart dragons in the center of the line. ${crewNote}`,
+  }),
   null,
   null,
   creature({
     id: "grand-elves-right",
     title: "Grand Elves",
+    singular: "Grand Elf",
     icon: "grandElves",
+    image: "/creatures/grand-elf.png",
     count: 20,
     attack: 9,
     defense: 5,
@@ -772,7 +823,7 @@ export function emptyTroop(index: number): Entry {
   return {
     id: `troop-empty-${index}`,
     title: "Empty troop slot",
-    hover: "Empty troop slot.",
+    hover: "Empty",
     rule: "No creatures stand here.",
   };
 }
@@ -789,7 +840,7 @@ export const doll: PaperSlot[] = [
   { id: "ring-l", kind: "ring", label: "Left Ring", area: "ringl", item: band },
   { id: "misc-2", kind: "misc", label: "Miscellaneous", area: "misc2", item: pot },
   { id: "boots", kind: "boots", label: "Boots", area: "boots", item: boatShoes },
-  { id: "misc-3", kind: "misc", label: "Miscellaneous", area: "misc3", item: null },
+  { id: "misc-3", kind: "misc", label: "Miscellaneous", area: "misc3", item: geode },
   { id: "misc-4", kind: "misc", label: "Miscellaneous", area: "misc4", item: null },
   { id: "misc-5", kind: "misc", label: "Miscellaneous", area: "misc5", item: null },
 ];
@@ -824,7 +875,7 @@ export function emptySlot(slot: Pick<PaperSlot, "id" | "label">): Entry {
   return {
     id: `empty-${slot.id}`,
     title: slot.label,
-    hover: `${slot.label}. Empty.`,
+    hover: "Empty",
     rule: "Nothing is placed here.",
   };
 }
@@ -834,7 +885,7 @@ export const formations: Record<"tight" | "loose", Entry> = {
     id: "formation",
     title: "Tight Formation",
     icon: "tactics",
-    hover: "Tight formation. Creatures stand in close ranks.",
+    hover: "Set army combat formation to 'Tight'",
     rule: "Creatures are placed in close ranks, each beside the next. Loose formation leaves a gap between them.",
     story: "He keeps them tight, the way a watch stands. The order below will set them loose.",
   },
@@ -842,7 +893,7 @@ export const formations: Record<"tight" | "loose", Entry> = {
     id: "formation",
     title: "Loose Formation",
     icon: "tactics",
-    hover: "Loose formation. Creatures stand with room between them.",
+    hover: "Set army combat formation to 'Loose'",
     rule: "Creatures are placed with a gap between stacks. Tight formation closes those gaps.",
     story: "Loose, they have room to swing. He still prefers the tight watch. The order below brings them back.",
   },
@@ -851,24 +902,33 @@ export const formations: Record<"tight" | "loose", Entry> = {
 export const dismiss: Entry = {
   id: "dismiss",
   title: "Dismiss Hero",
-  hover: "Dismiss hero.",
+  hover: `Dismiss ${heroTitle}`,
   rule: "He stays on the roster.",
   story: "A father of three is not a temporary hire.",
 };
 
-export const biographyButton: Entry = {
-  id: "biography-button",
-  title: "Biography",
-  icon: "emblem",
-  hover: "Biography. The life, as this sheet tells it.",
-  rule: "A seaman in the navy, a father of three, and the man his grandchildren know.",
-  story: "Click the biography button to open the full account.",
+/** Scroll command button under the backpack. */
+export const questLogButton: Entry = {
+  id: "quest-log",
+  title: "Quest Log",
+  hover: "View Quest Log",
+  rule: "No quests are written here.",
+  story: "The portrait opens the life. The scroll keeps the quests, and there are none yet.",
+};
+
+/** Chest command button under the backpack. */
+export const backpackButton: Entry = {
+  id: "backpack-button",
+  title: "Backpack",
+  hover: "Open Backpack",
+  rule: "Everything carried but not worn. The pack is empty.",
+  story: "The chest opens the whole pack. The five pockets above are a window onto it.",
 };
 
 export const backpackScrollLeft: Entry = {
   id: "backpack-left",
   title: "Backpack",
-  hover: "Scroll the backpack left.",
+  hover: "",
   rule: "Five pockets are showing. The arrow turns the pack back.",
   story: "What does not fit in the five pockets waits behind the left arrow.",
 };
@@ -876,18 +936,9 @@ export const backpackScrollLeft: Entry = {
 export const backpackScrollRight: Entry = {
   id: "backpack-right",
   title: "Backpack",
-  hover: "Scroll the backpack right.",
+  hover: "",
   rule: "Five pockets are showing. The arrow turns the pack forward.",
   story: "What does not fit in the five pockets waits behind the right arrow.",
-};
-
-/** Middle command button under the backpack (chest icon on the reference screen). */
-export const questLogButton: Entry = {
-  id: "quest-log",
-  title: "Quest Log",
-  hover: "Quest log. No quests on this sheet.",
-  rule: "No quests are written here. The chest matches the third command box on the Heroes III hero screen.",
-  story: "The scroll opens the life. The slash keeps him on the roster. The chest is the middle box.",
 };
 
 /** Eight hero-selector slots on the right strip, matching the reference. */
@@ -907,7 +958,7 @@ export const biography = {
   paragraphs: [
     "A seaman in the navy, and a father of three. As a younger man he boxed, and he was known for being a little fiery. His grandchildren know him diplomatic and gentle, and as a good player of canasta.",
     "This sheet reads his first skills as Offense and Tactics, the ring and the watch, and the later ones as the man they met: Diplomacy, Canasta, and Wisdom. Earth Magic is the ground after the sea. Learning and Scholar are the habit of picking a useful thing up and passing it on.",
-    "He wears a sea captain's hat, an ambassador's sash, a plaid shirt, a wedding band, and brown leather boat shoes, and, in place of a sword and a shield, a garden rake and a paintbrush. The canasta deck and the Everflow Pot of Long Jokes sit in the miscellaneous slots. The deck still wakes the luck, but he told one joke badly, and the clovers remember. Morale is awake in the pot. He also brings a First Aid Tent for the wounded on the march.",
+    "He wears a sea captain's hat, an ambassador's sash, a plaid shirt, a wedding band, and brown leather boat shoes, and, in place of a sword and a shield, a garden rake and a paintbrush. The canasta deck, the Everflow Pot of Long Jokes, and a geode sit in the miscellaneous slots. The deck still wakes the luck, but he told one joke badly, and the clovers remember. Morale is awake in the pot. The geode adds a tenth to Earth Magic damage. He also brings a First Aid Tent for the wounded on the march.",
   ],
 };
 
@@ -917,7 +968,7 @@ export function portraitEntry(kind: "bundled" | "local" | "empty"): Entry {
       id: "portrait",
       title: "Portrait",
       icon: "emblem",
-      hover: "Portrait.",
+      hover: heroTitle,
       rule: "A likeness, placed in the frame.",
       story: "It stays in this browser until it is cleared. Clearing brings back the painted portrait.",
     };
@@ -927,7 +978,7 @@ export function portraitEntry(kind: "bundled" | "local" | "empty"): Entry {
       id: "portrait",
       title: "Portrait",
       icon: "emblem",
-      hover: "Portrait.",
+      hover: heroTitle,
       rule: "A likeness, painted a little rough, the way the old hero portraits are.",
       story: "The cap, the beard, and the striped shirt. Painted from a photograph, and left a little crude.",
     };
@@ -936,7 +987,7 @@ export function portraitEntry(kind: "bundled" | "local" | "empty"): Entry {
     id: "portrait",
     title: "Portrait",
     icon: "emblem",
-    hover: "Portrait. A likeness can be placed when one is found.",
+    hover: heroTitle,
     rule: "No portrait is set. The mark is an anchor and three stars: the sea, and three children.",
     story: "Place a photograph with the button under the frame, or drop one onto it. It stays in this browser.",
   };

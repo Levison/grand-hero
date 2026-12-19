@@ -84,7 +84,7 @@ function Cards() {
         <rect x="34" y="16" width="16" height="24" rx="1.5" fill="#1b3f66" stroke="#e6d3a4" strokeWidth="1" />
       </g>
       <rect x="24" y="14" width="16" height="24" rx="1.5" fill="#f7f1e4" stroke="#2a1c10" strokeWidth="1" />
-      <text x="32" y="31" textAnchor="middle" fontSize="13" fontFamily="Georgia, serif" fill="#a32020">
+      <text x="32" y="31" textAnchor="middle" fontSize="13" fontFamily="HoMM Med, 'Times New Roman', serif" fill="#a32020">
         3
       </text>
     </>

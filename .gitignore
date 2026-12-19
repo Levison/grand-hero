@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Heroes III audio extracted on this machine. Private; do not commit.
+/public/sounds/*.wav
+/local-assets/
+
+# Heroes III bitmap fonts extracted from H3bitmap.lod. Private; do not commit.
+/public/fonts/homm/*.ttf

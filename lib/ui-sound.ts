@@ -6,11 +6,14 @@ import { publicPath } from "@/lib/public-path";
  * Original map (VCMI CHeroWindow / CButton / CSpellWindow):
  * - Real chrome buttons → BUTTON.wav
  * - Slots, stacks, skills, stats, in-book tabs → silent
- * - Spell-book page turns → PGTRNLFT/PGTRNRGH.SMK carry embedded audio,
- *   but VCMI plays them with playAudio=false. We keep page turns silent
- *   to match that (no invented substitute WAV).
+ * - Spell-book page turns → PGTRNLFT.SMK / PGTRNRGH.SMK in Data/VIDEO.VID.
+ *   On this install both are silent SMK2 clips (every Smacker audio-size
+ *   field is 0; ffmpeg reports no audio stream). VCMI also passes
+ *   playAudio=false. Nothing to play, and no substitute WAV.
  *
- * Drop the extracted original at public/sounds/BUTTON.wav (see README there).
+ * public/sounds/BUTTON.wav is that click, decoded from the archive's
+ * IMA ADPCM (format 17) to 16-bit PCM so the browser can play it.
+ * The untouched archive bytes are local-assets/BUTTON.adpcm.wav.
  * Missing assets fail soft.
  */
 

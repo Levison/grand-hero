@@ -70,14 +70,29 @@ async function compress(file: File) {
   return canvas.toDataURL("image/jpeg", 0.82);
 }
 
+/** Undefined when there is no file, null once placed, otherwise the problem to show. */
+async function placePortrait(file: File | undefined) {
+  if (!file) return undefined;
+  if (!file.type.startsWith("image/")) return "Choose an image file.";
+  try {
+    rememberPortrait(await compress(file));
+    return null;
+  } catch {
+    return "That image could not be read. Try another file.";
+  }
+}
+
 export function Portrait({
   preview,
   open,
+  peek,
+  onBio,
 }: {
   preview: (entry: Entry | null) => void;
   open: (entry: Entry) => void;
+  peek: (entry: Entry) => void;
+  onBio: () => void;
 }) {
-  const inputRef = useRef<HTMLInputElement>(null);
   const local = useSyncExternalStore(subscribe, storedPortrait, () => null);
   const [broken, setBroken] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -85,25 +100,10 @@ export function Portrait({
   const entry = portraitEntry(local ? "local" : src ? "bundled" : "empty");
 
   async function take(file: File | undefined) {
-    if (!file) return;
-    if (!file.type.startsWith("image/")) {
-      setError("Choose an image file.");
-      return;
-    }
-    try {
-      const url = await compress(file);
-      rememberPortrait(url);
-      setBroken(false);
-      setError(null);
-    } catch {
-      setError("That image could not be read. Try another file.");
-    }
-  }
-
-  function clear() {
-    rememberPortrait(null);
-    setBroken(false);
-    setError(null);
+    const problem = await placePortrait(file);
+    if (problem === undefined) return;
+    setError(problem);
+    if (!problem) setBroken(false);
   }
 
   return (
@@ -115,7 +115,7 @@ export function Portrait({
         void take(event.dataTransfer.files[0]);
       }}
     >
-      <Clickable entry={entry} className="portrait-frame plate" preview={preview} open={open}>
+      <Clickable entry={entry} className="portrait-frame plate" preview={preview} open={open} peek={peek} onActivate={onBio}>
         {src ? (
           // Data URLs and a dropped-in portrait.png are not next/image sources.
           // eslint-disable-next-line @next/next/no-img-element
@@ -135,16 +135,39 @@ export function Portrait({
           <PortraitEmblem />
         )}
       </Clickable>
-      <div className="portrait-actions">
-        <button type="button" className="game-button" onClick={() => inputRef.current?.click()}>
-          Place portrait
+      {error ? <p className="portrait-error">{error}</p> : null}
+    </div>
+  );
+}
+
+/** Place / Clear controls, shown in the biography the portrait opens. */
+export function PortraitControls() {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const local = useSyncExternalStore(subscribe, storedPortrait, () => null);
+  const [error, setError] = useState<string | null>(null);
+
+  async function take(file: File | undefined) {
+    const problem = await placePortrait(file);
+    if (problem !== undefined) setError(problem);
+  }
+
+  return (
+    <div className="portrait-actions">
+      <button type="button" className="game-button" onClick={() => inputRef.current?.click()}>
+        Place portrait
+      </button>
+      {local ? (
+        <button
+          type="button"
+          className="game-button"
+          onClick={() => {
+            rememberPortrait(null);
+            setError(null);
+          }}
+        >
+          Clear
         </button>
-        {local ? (
-          <button type="button" className="game-button quiet" onClick={clear}>
-            Clear
-          </button>
-        ) : null}
-      </div>
+      ) : null}
       {error ? <p className="portrait-error">{error}</p> : null}
       <input
         ref={inputRef}

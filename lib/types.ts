@@ -81,6 +81,8 @@ export type Entry = {
   hover: string;
   rule: string;
   story?: string;
+  /** Leather item window, the artifact right-click plate. */
+  reading?: "artifact";
   icon?: IconName;
   /** Bundled raster path under public/, when the drawn icon is replaced. */
   image?: string;
