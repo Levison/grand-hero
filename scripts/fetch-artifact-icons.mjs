@@ -1,8 +1,8 @@
 /**
  * Pull inventory icons from heroes.thelazy.net for the sheet items that
  * match real Heroes III artifacts / war machines / the spell book.
- * Custom gear (shirt, rake, brush, band, deck, pot, boat shoes, geode) stays drawn
- * in code or uses committed PNGs (rake, boat shoes, geode).
+ * Custom gear (shirt, rake, brush, band, marshmallow pendant, deck, pot, boat shoes, geode, relic finder) stays drawn
+ * in code or uses committed PNGs (rake, boat shoes, geode, relic finder).
  * War machines fetched here: Catapult, First Aid Tent.
  *
  * Usage: node scripts/fetch-artifact-icons.mjs

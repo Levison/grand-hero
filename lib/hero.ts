@@ -364,6 +364,17 @@ const band: Entry = {
   rule: "Defense +1.",
 };
 
+const marshmallow: Entry = {
+  id: "marshmallow",
+  reading: "artifact",
+  title: "Pendant of the Keeper of the Marshmallow Tree",
+  caption: "Marshmallow",
+  icon: "marshmallow",
+  hover: view("Pendant of the Keeper of the Marshmallow Tree"),
+  rule: "No combat bonus. A marshmallow on a string, worn about the neck.",
+  story: "One marshmallow, threaded. He keeps the tree.",
+};
+
 const boatShoes: Entry = {
   id: "boat-shoes",
   reading: "artifact",
@@ -407,6 +418,21 @@ const geode: Entry = {
   image: "/artifacts/geode.png",
   hover: view("Geode"),
   rule: "Earth Magic damage +10%. Equipped in a miscellaneous slot.",
+};
+
+/**
+ * Supplied photograph, already on a transparent field, cropped square and
+ * scaled to the slot.
+ */
+const relicFinder: Entry = {
+  id: "relic-finder",
+  reading: "artifact",
+  title: "Futuristic Relic Finder",
+  caption: "Relic Finder",
+  image: "/artifacts/relic-finder.png",
+  hover: view("Futuristic Relic Finder"),
+  rule: "No combat bonus. Carried in the backpack.",
+  story: "A coil, a shaft, and a box with numbers. It listens for what the ground still holds.",
 };
 
 export const spellbook: Entry = {
@@ -831,7 +857,7 @@ export function emptyTroop(index: number): Entry {
 export const doll: PaperSlot[] = [
   { id: "helm", kind: "helm", label: "Headwear", area: "helm", item: hat },
   { id: "cape", kind: "cape", label: "Cape", area: "cape", item: sash },
-  { id: "neck", kind: "neck", label: "Necklace", area: "neck", item: null },
+  { id: "neck", kind: "neck", label: "Necklace", area: "neck", item: marshmallow },
   { id: "ring-r", kind: "ring", label: "Right Ring", area: "ringr", item: null },
   { id: "weapon", kind: "weapon", label: "Main Hand", area: "weapon", item: rake },
   { id: "armor", kind: "armor", label: "Armor", area: "armor", item: shirt },
@@ -861,7 +887,7 @@ export const machines: PaperSlot[] = [
 ];
 
 export const backpack: Array<Entry | null> = [
-  null,
+  relicFinder,
   null,
   null,
   null,
@@ -921,7 +947,7 @@ export const backpackButton: Entry = {
   id: "backpack-button",
   title: "Backpack",
   hover: "Open Backpack",
-  rule: "Everything carried but not worn. The pack is empty.",
+  rule: "Everything carried but not worn. The Futuristic Relic Finder is in the pack.",
   story: "The chest opens the whole pack. The five pockets above are a window onto it.",
 };
 
@@ -958,7 +984,7 @@ export const biography = {
   paragraphs: [
     "A seaman in the navy, and a father of three. As a younger man he boxed, and he was known for being a little fiery. His grandchildren know him diplomatic and gentle, and as a good player of canasta.",
     "This sheet reads his first skills as Offense and Tactics, the ring and the watch, and the later ones as the man they met: Diplomacy, Canasta, and Wisdom. Earth Magic is the ground after the sea. Learning and Scholar are the habit of picking a useful thing up and passing it on.",
-    "He wears a sea captain's hat, an ambassador's sash, a plaid shirt, a wedding band, and brown leather boat shoes, and, in place of a sword and a shield, a garden rake and a paintbrush. The canasta deck, the Everflow Pot of Long Jokes, and a geode sit in the miscellaneous slots. The deck still wakes the luck, but he told one joke badly, and the clovers remember. Morale is awake in the pot. The geode adds a tenth to Earth Magic damage. He also brings a First Aid Tent for the wounded on the march.",
+    "He wears a sea captain's hat, an ambassador's sash, a plaid shirt, a wedding band, brown leather boat shoes, and the Pendant of the Keeper of the Marshmallow Tree, a marshmallow on a string, and, in place of a sword and a shield, a garden rake and a paintbrush. The canasta deck, the Everflow Pot of Long Jokes, and a geode sit in the miscellaneous slots. The deck still wakes the luck, but he told one joke badly, and the clovers remember. Morale is awake in the pot. The geode adds a tenth to Earth Magic damage. He also brings a First Aid Tent for the wounded on the march, and a Futuristic Relic Finder in the pack.",
   ],
 };
 

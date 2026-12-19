@@ -8,9 +8,9 @@ His name is **Bupah**. The class line reads knight /kə-nĭg′ĭt/. He was a se
 
 ## What he carries
 
-Equipped: a sea captain's hat, an ambassador's sash, a plaid shirt in the armor slot, a wedding band in the left ring, brown leather boat shoes in the boots slot, a garden rake in the main hand, a paintbrush in the off hand, a canasta deck, the Everflow Pot of Long Jokes, and a geode in miscellaneous slots, a First Aid Tent, a catapult, and the spell book. The other slots are empty.
+Equipped: a sea captain's hat, an ambassador's sash, the Pendant of the Keeper of the Marshmallow Tree in the necklace slot, a plaid shirt in the armor slot, a wedding band in the left ring, brown leather boat shoes in the boots slot, a garden rake in the main hand, a paintbrush in the off hand, a canasta deck, the Everflow Pot of Long Jokes, and a geode in miscellaneous slots, a First Aid Tent, a catapult, and the spell book. The other slots are empty. The backpack holds a Futuristic Relic Finder.
 
-The hat is the relic of that name: more movement on water, Summon Boat and Scuttle Boat, and whirlpools spare the army. It is headwear, not a rank. The sash is the major cape of that name, and surrender costs 10% less. The catapult is the war machine every hero carries. The First Aid Tent heals one allied stack each round. The shirt, the rake, the brush, the band, the boat shoes, the deck, the pot, and the geode stay his own. The deck grants Luck +1; the pot grants Morale +1; the geode grants Earth Magic damage +10%.
+The hat is the relic of that name: more movement on water, Summon Boat and Scuttle Boat, and whirlpools spare the army. It is headwear, not a rank. The sash is the major cape of that name, and surrender costs 10% less. The catapult is the war machine every hero carries. The First Aid Tent heals one allied stack each round. The shirt, the rake, the brush, the band, the marshmallow pendant, the boat shoes, the deck, the pot, and the geode stay his own. The deck grants Luck +1; the pot grants Morale +1; the geode grants Earth Magic damage +10%.
 
 The eight skills are Earth Magic, Canasta, Wisdom, Learning, Tactics, Diplomacy, Scholar, and Offense.
 
@@ -20,7 +20,7 @@ The frame starts with a painted portrait, a little rough, in the manner of the o
 
 Secondary skills whose names match [heroes.thelazy](https://heroes.thelazy.net/) pages use that wiki's rank icons from `public/skills/`. Canasta stays drawn in code. Refresh the wiki icons with `npm run fetch-skill-icons`.
 
-Inventory pieces that match real Heroes III artifacts, the spell book, or war machines use that wiki's inventory icons from `public/artifacts/`. Custom gear stays drawn in code, except the garden rake photo in `public/artifacts/rake.png`, the boat shoes photo in `public/artifacts/boat-shoes.png`, and the geode photo in `public/artifacts/geode.png` (supplied photograph, background removed and scaled to the slot). Refresh the wiki icons with `npm run fetch-artifact-icons`.
+Inventory pieces that match real Heroes III artifacts, the spell book, or war machines use that wiki's inventory icons from `public/artifacts/`. Custom gear stays drawn in code, except the garden rake photo in `public/artifacts/rake.png`, the boat shoes photo in `public/artifacts/boat-shoes.png`, the geode photo in `public/artifacts/geode.png` (supplied photograph, background removed and scaled to the slot), and the Futuristic Relic Finder photo in `public/artifacts/relic-finder.png` (supplied photograph, already transparent, cropped square and scaled to the slot). The marshmallow pendant is drawn in code: the game files and the wiki have no such necklace. Refresh the wiki icons with `npm run fetch-artifact-icons`.
 
 His specialty is Disguise; the icon is the wiki's Disguise spell art in `public/specialty/` (`npm run fetch-specialty-icons`).
 
