@@ -1,7 +1,7 @@
-/* Heroes III bitmap faces extracted from this machine's H3bitmap.lod.
+/* Heroes III bitmap faces extracted from H3bitmap.lod.
    Regenerate the .ttf files with:
    uv run --with fonttools python scripts/extract-homm-fonts.py
-   The extracts stay on this machine; they are gitignored. */
+   Commit the .ttf files so GitHub Pages can serve them. */
 
 @font-face {
   font-family: "HoMM Big";

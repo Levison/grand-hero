@@ -2,7 +2,7 @@
 
 Reads bigfont.fnt, MedFont.fnt, smalfont.fnt, and verd10b.fnt out of
 H3bitmap.lod and writes COLR TrueType fonts to public/fonts/homm/.
-Those .ttf files are local extracts; .gitignore keeps them out of git.
+Commit those .ttf files so GitHub Pages can serve them.
 
     uv run --with fonttools python scripts/extract-homm-fonts.py
 

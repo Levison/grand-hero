@@ -63,6 +63,15 @@ function Plate({
   );
 }
 
+/** Inventory drawings sit on the leather slot: no fill, no gold frame. */
+function BareIcon({ className, children }: IconProps & { children: ReactNode }) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true">
+      {children}
+    </svg>
+  );
+}
+
 function Sword() {
   return (
     <>
@@ -413,7 +422,7 @@ function ShirtIcon(props: IconProps) {
   const shirt =
     "M18 20 L10 28 L16 32 L20 26 V50 H44 V26 L48 32 L54 28 L46 20 L38 18 L32 26 L26 18 Z";
   return (
-    <Plate tone="neutral" shape="square" {...props}>
+    <BareIcon {...props}>
       <clipPath id={`${id}-shirt`}>
         <path d={shirt} />
       </clipPath>
@@ -442,13 +451,13 @@ function ShirtIcon(props: IconProps) {
       <circle cx="32" cy="34" r="0.9" fill="#f7f1e6" />
       <circle cx="32" cy="40" r="0.9" fill="#f7f1e6" />
       <circle cx="32" cy="46" r="0.9" fill="#f7f1e6" />
-    </Plate>
+    </BareIcon>
   );
 }
 
 function RakeIcon(props: IconProps) {
   return (
-    <Plate tone="neutral" shape="square" {...props}>
+    <BareIcon {...props}>
       {/* Triple-claw garden rake / cultivator — SVG fallback when the PNG fails */}
       <path d="M18 12 L36 40" stroke="#c4a574" strokeWidth="4.5" strokeLinecap="round" />
       <path d="M24 20 L32 18" stroke="#2f6d4f" strokeWidth="6" strokeLinecap="round" />
@@ -460,18 +469,18 @@ function RakeIcon(props: IconProps) {
         strokeLinecap="round"
       />
       <circle cx="36" cy="40" r="2.2" fill="#c5ccd4" stroke="#f4efe2" strokeWidth="0.8" />
-    </Plate>
+    </BareIcon>
   );
 }
 
 function BrushIcon(props: IconProps) {
   return (
-    <Plate tone="neutral" shape="square" {...props}>
+    <BareIcon {...props}>
       <path d="M18 12 L30 40" stroke="#6b4423" strokeWidth="4" strokeLinecap="round" />
       <rect x="26" y="36" width="10" height="6" rx="1" fill="#d5dde4" transform="rotate(28 31 39)" />
       <path d="M30 42 L40 52 L34 54 Z" fill="#e4d2a8" />
       <circle cx="42" cy="50" r="3" fill="#2f6d4f" />
-    </Plate>
+    </BareIcon>
   );
 }
 
@@ -512,16 +521,16 @@ function SashIcon(props: IconProps) {
 
 function BandIcon(props: IconProps) {
   return (
-    <Plate tone="neutral" shape="square" {...props}>
+    <BareIcon {...props}>
       <ellipse cx="32" cy="34" rx="15" ry="11" fill="none" stroke="#c6a15a" strokeWidth="5" />
       <ellipse cx="32" cy="34" rx="15" ry="11" fill="none" stroke="#f7e7a8" strokeWidth="1.5" />
-    </Plate>
+    </BareIcon>
   );
 }
 
 function MarshmallowPendantIcon(props: IconProps) {
   return (
-    <Plate tone="neutral" shape="square" {...props}>
+    <BareIcon {...props}>
       {/* Cord of the necklace, then one marshmallow threaded on it */}
       <path
         d="M16 11 C18 22 24 28 32 31 C40 28 46 22 48 11"
@@ -548,7 +557,7 @@ function MarshmallowPendantIcon(props: IconProps) {
       <circle cx="34.5" cy="42" r="0.5" fill="#f7f1e4" />
       <circle cx="28" cy="43.5" r="0.45" fill="#fff" />
       <path d="M32 24.6 V30.2" stroke="#c4a574" strokeWidth="1.5" strokeLinecap="round" />
-    </Plate>
+    </BareIcon>
   );
 }
 
@@ -569,7 +578,7 @@ function BoatShoe() {
 
 function BoatShoesIcon(props: IconProps) {
   return (
-    <Plate tone="neutral" shape="square" {...props}>
+    <BareIcon {...props}>
       {/* Pair of brown boat shoes — SVG fallback when the PNG fails */}
       <g transform="translate(10 2) scale(0.78)">
         <BoatShoe />
@@ -577,27 +586,27 @@ function BoatShoesIcon(props: IconProps) {
       <g transform="translate(4 28)">
         <BoatShoe />
       </g>
-    </Plate>
+    </BareIcon>
   );
 }
 
 function DeckIcon(props: IconProps) {
   return (
-    <Plate tone="adventure" shape="square" {...props}>
+    <BareIcon {...props}>
       <Cards />
-    </Plate>
+    </BareIcon>
   );
 }
 
 function PotIcon(props: IconProps) {
   return (
-    <Plate tone="adventure" shape="square" {...props}>
+    <BareIcon {...props}>
       <path d="M20 30 H44 L40 50 H24 Z" fill="#8a4b32" />
       <ellipse cx="32" cy="30" rx="14" ry="4" fill="#e4d2a8" />
       <path d="M16 32 H22 M42 32 H48" stroke="#e6d3a4" strokeWidth="2" />
       <path d="M36 28 C44 20 40 14 48 12" fill="none" stroke="#f7f1e4" strokeWidth="2" />
       <path d="M40 18 H48 M38 22 H46" stroke="#2a1c10" strokeWidth="1" />
-    </Plate>
+    </BareIcon>
   );
 }
 

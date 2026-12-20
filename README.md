@@ -8,25 +8,35 @@ His name is **Bupah**. The class line reads knight /kə-nĭg′ĭt/. He was a se
 
 ## What he carries
 
-Equipped: a sea captain's hat, an ambassador's sash, the Pendant of the Keeper of the Marshmallow Tree in the necklace slot, a plaid shirt in the armor slot, a wedding band in the left ring, brown leather boat shoes in the boots slot, a garden rake in the main hand, a paintbrush in the off hand, a canasta deck, the Everflow Pot of Long Jokes, and a geode in miscellaneous slots, a First Aid Tent, a catapult, and the spell book. The other slots are empty. The backpack holds a Futuristic Relic Finder.
+Equipped: a sea captain's hat, an ambassador's sash, the Pendant of the Keeper of the Marshmallow Tree in the necklace slot, a plaid shirt in the armor slot, a wedding band in the left ring, the Ring of the Green Thumb in the right ring, brown leather boat shoes in the boots slot, a garden rake in the main hand, a paintbrush in the off hand, a canasta deck, the Everflow Pot of Long Jokes, and a geode in miscellaneous slots, a First Aid Tent, a catapult, and the spell book. The other slots are empty. The backpack holds a Futuristic Relic Finder.
 
-The hat is the relic of that name: more movement on water, Summon Boat and Scuttle Boat, and whirlpools spare the army. It is headwear, not a rank. The sash is the major cape of that name, and surrender costs 10% less. The catapult is the war machine every hero carries. The First Aid Tent heals one allied stack each round. The shirt, the rake, the brush, the band, the marshmallow pendant, the boat shoes, the deck, the pot, and the geode stay his own. The deck grants Luck +1; the pot grants Morale +1; the geode grants Earth Magic damage +10%.
+The hat is the relic of that name: more movement on water, Summon Boat and Scuttle Boat, and whirlpools spare the army. It is headwear, not a rank. The sash is the major cape of that name, and surrender costs 10% less. The catapult is the war machine every hero carries. The First Aid Tent heals one allied stack each round. The shirt, the rake, the brush, the band, the Ring of the Green Thumb, the marshmallow pendant, the boat shoes, the deck, the pot, and the geode stay his own. The deck grants Luck +1; the pot grants Morale +1; the geode grants Earth Magic damage +10%.
 
 The eight skills are Earth Magic, Canasta, Wisdom, Learning, Tactics, Diplomacy, Scholar, and Offense.
 
 ## Portrait
 
-The frame starts with a painted portrait, a little rough, in the manner of the old hero portraits. **Place portrait** (shown under the frame once the portrait has focus, after a click or Tab), or drop an image on the frame, to use a different likeness in that browser. **Clear** brings the painted one back.
+The frame starts with a painted portrait, a little rough, in the manner of the old hero portraits. Click the portrait to open the biography.
 
 Secondary skills whose names match [heroes.thelazy](https://heroes.thelazy.net/) pages use that wiki's rank icons from `public/skills/`. Canasta stays drawn in code. Refresh the wiki icons with `npm run fetch-skill-icons`.
 
-Inventory pieces that match real Heroes III artifacts, the spell book, or war machines use that wiki's inventory icons from `public/artifacts/`. Custom gear stays drawn in code, except the garden rake photo in `public/artifacts/rake.png`, the boat shoes photo in `public/artifacts/boat-shoes.png`, the geode photo in `public/artifacts/geode.png` (supplied photograph, background removed and scaled to the slot), and the Futuristic Relic Finder photo in `public/artifacts/relic-finder.png` (supplied photograph, already transparent, cropped square and scaled to the slot). The marshmallow pendant is drawn in code: the game files and the wiki have no such necklace. Refresh the wiki icons with `npm run fetch-artifact-icons`.
+Inventory pieces that match real Heroes III artifacts, the spell book, or war machines use that wiki's inventory icons from `public/artifacts/`. Custom gear stays drawn in code, except the garden rake photo in `public/artifacts/rake.png`, the boat shoes photo in `public/artifacts/boat-shoes.png`, the geode photo in `public/artifacts/geode.png` (supplied photograph, background removed and scaled to the slot), the Futuristic Relic Finder photo in `public/artifacts/relic-finder.png` (supplied photograph, already transparent, cropped square and scaled to the slot), and the Ring of the Green Thumb photo in `public/artifacts/green-thumb.png` (supplied photograph, black field and yellow/red fringe removed, cropped square and scaled to the slot). The marshmallow pendant is drawn in code: the game files and the wiki have no such necklace. Refresh the wiki icons with `npm run fetch-artifact-icons`.
 
 His specialty is Disguise; the icon is the wiki's Disguise spell art in `public/specialty/` (`npm run fetch-specialty-icons`).
 
 Primary skills, morale, luck, experience, and spell points use the wiki's hero-screen icons from `public/stats/` (`npm run fetch-stat-icons`). Morale picks the value-specific art (−3…+3 eagles). Any photograph committed to the repo has to be under 1MB. `npm run build` checks.
 
 The buttons under the backpack, and the arrows at either end of it, use the hero-screen button sheets from that wiki (`public/ui/`). The chest is copied from the reference screenshot, which is the only place that middle button appears. Refresh them with `npm run fetch-ui-icons`.
+
+## Fonts
+
+The sheet uses four Heroes III bitmap faces: `bigfont`, `MedFont`, `smalfont`, and `verd10b`. Convert them from a local `H3bitmap.lod` into webfonts in `public/fonts/homm/`:
+
+```bash
+uv run --with fonttools python scripts/extract-homm-fonts.py
+```
+
+Commit `bigfont.ttf`, `medfont.ttf`, `smalfont.ttf`, and `verd10b.ttf` with the rest of the site. GitHub Pages has to serve those files; visitors do not install them. Until the `.ttf` files are in the repo, the published sheet falls back to Times New Roman. No public webfont copy of these faces turned up to serve instead.
 
 ## The plaid
 

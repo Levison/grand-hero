@@ -364,6 +364,21 @@ const band: Entry = {
   rule: "Defense +1.",
 };
 
+/**
+ * Supplied photograph, black field and yellow/red fringe removed, cropped
+ * square and scaled to the slot.
+ */
+const greenThumb: Entry = {
+  id: "green-thumb",
+  reading: "artifact",
+  title: "Ring of the Green Thumb",
+  caption: "Green Thumb",
+  image: "/artifacts/green-thumb.png",
+  hover: view("Ring of the Green Thumb"),
+  rule: "No combat bonus. A gold vine set with green stones, worn on the right hand.",
+  story: "The rake does the beds. This sits opposite the wedding band, for the garden.",
+};
+
 const marshmallow: Entry = {
   id: "marshmallow",
   reading: "artifact",
@@ -858,7 +873,7 @@ export const doll: PaperSlot[] = [
   { id: "helm", kind: "helm", label: "Headwear", area: "helm", item: hat },
   { id: "cape", kind: "cape", label: "Cape", area: "cape", item: sash },
   { id: "neck", kind: "neck", label: "Necklace", area: "neck", item: marshmallow },
-  { id: "ring-r", kind: "ring", label: "Right Ring", area: "ringr", item: null },
+  { id: "ring-r", kind: "ring", label: "Right Ring", area: "ringr", item: greenThumb },
   { id: "weapon", kind: "weapon", label: "Main Hand", area: "weapon", item: rake },
   { id: "armor", kind: "armor", label: "Armor", area: "armor", item: shirt },
   { id: "shield", kind: "shield", label: "Off Hand", area: "shield", item: brush },
@@ -984,21 +999,11 @@ export const biography = {
   paragraphs: [
     "A seaman in the navy, and a father of three. As a younger man he boxed, and he was known for being a little fiery. His grandchildren know him diplomatic and gentle, and as a good player of canasta.",
     "This sheet reads his first skills as Offense and Tactics, the ring and the watch, and the later ones as the man they met: Diplomacy, Canasta, and Wisdom. Earth Magic is the ground after the sea. Learning and Scholar are the habit of picking a useful thing up and passing it on.",
-    "He wears a sea captain's hat, an ambassador's sash, a plaid shirt, a wedding band, brown leather boat shoes, and the Pendant of the Keeper of the Marshmallow Tree, a marshmallow on a string, and, in place of a sword and a shield, a garden rake and a paintbrush. The canasta deck, the Everflow Pot of Long Jokes, and a geode sit in the miscellaneous slots. The deck still wakes the luck, but he told one joke badly, and the clovers remember. Morale is awake in the pot. The geode adds a tenth to Earth Magic damage. He also brings a First Aid Tent for the wounded on the march, and a Futuristic Relic Finder in the pack.",
+    "He wears a sea captain's hat, an ambassador's sash, a plaid shirt, a wedding band, the Ring of the Green Thumb, brown leather boat shoes, and the Pendant of the Keeper of the Marshmallow Tree, a marshmallow on a string, and, in place of a sword and a shield, a garden rake and a paintbrush. The canasta deck, the Everflow Pot of Long Jokes, and a geode sit in the miscellaneous slots. The deck still wakes the luck, but he told one joke badly, and the clovers remember. Morale is awake in the pot. The geode adds a tenth to Earth Magic damage. He also brings a First Aid Tent for the wounded on the march, and a Futuristic Relic Finder in the pack.",
   ],
 };
 
-export function portraitEntry(kind: "bundled" | "local" | "empty"): Entry {
-  if (kind === "local") {
-    return {
-      id: "portrait",
-      title: "Portrait",
-      icon: "emblem",
-      hover: heroTitle,
-      rule: "A likeness, placed in the frame.",
-      story: "It stays in this browser until it is cleared. Clearing brings back the painted portrait.",
-    };
-  }
+export function portraitEntry(kind: "bundled" | "empty"): Entry {
   if (kind === "bundled") {
     return {
       id: "portrait",
@@ -1015,6 +1020,6 @@ export function portraitEntry(kind: "bundled" | "local" | "empty"): Entry {
     icon: "emblem",
     hover: heroTitle,
     rule: "No portrait is set. The mark is an anchor and three stars: the sea, and three children.",
-    story: "Place a photograph with the button under the frame, or drop one onto it. It stays in this browser.",
+    story: "The painted likeness is missing, so the frame keeps the anchor and stars.",
   };
 }

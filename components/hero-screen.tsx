@@ -6,7 +6,7 @@ import { Clickable } from "@/components/clickable";
 import { DiboxPlate } from "@/components/dibox-frame";
 import { GameIcon } from "@/components/icons";
 import { ItemIcon } from "@/components/item-icon";
-import { Portrait, PortraitControls } from "@/components/portrait";
+import { Portrait } from "@/components/portrait";
 import { StageViewport } from "@/components/stage-viewport";
 import { publicPath } from "@/lib/public-path";
 import {
@@ -644,7 +644,6 @@ export function HeroScreen() {
             {biography.paragraphs.map((paragraph) => (
               <p key={paragraph.slice(0, 32)}>{paragraph}</p>
             ))}
-            <PortraitControls />
             <div className="dialog-actions">
               <button
                 type="button"

@@ -2,11 +2,12 @@
  * Pull primary-skill, morale, luck, experience, and spell-point icons from
  * heroes.thelazy.net.
  *
- * Experience, morale, and luck use the 44×44 hero-screen icons. The large
- * framed files (Exp.png, Morale+3.gif, Luck-1_HotA.gif, and the rest) are
- * 82×93 popup art; their bottom-left is the frame, so they cannot sit in
- * the painted squares. Spell points has no 44×44 file; the 32×32 small
- * icon is the hero-screen art and scales into the square.
+ * Primary skills, experience, morale, and luck use the 44×44 hero-screen
+ * icons. The large framed files (Attack skill.png, Exp.png, Morale+3.gif,
+ * Luck-1_HotA.gif, and the rest) are 82×93 popup art; their bottom-left is
+ * the frame, so they cannot sit in the painted squares. Spell points has no
+ * 44×44 file; the 32×32 small icon is the hero-screen art and scales into
+ * the square.
  *
  * Morale and luck stay value-specific, from −3 through +3.
  *
@@ -20,10 +21,10 @@ const OUT = path.join(ROOT, "public", "stats");
 
 /** id on the sheet → wiki File: title */
 const STATS = [
-  { id: "attack", file: "Attack skill.png" },
-  { id: "defense", file: "Defense skill.png" },
-  { id: "power", file: "Power skill.png" },
-  { id: "knowledge", file: "Knowledge skill.png" },
+  { id: "attack", file: "Attack.png" },
+  { id: "defense", file: "Defense.png" },
+  { id: "power", file: "Power.png" },
+  { id: "knowledge", file: "Knowledge.png" },
   { id: "morale_0", file: "Morale 0.png" },
   { id: "morale_1", file: "Morale +1.png" },
   { id: "morale_2", file: "Morale +2.png" },
