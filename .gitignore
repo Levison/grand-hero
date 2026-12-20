@@ -40,6 +40,8 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Heroes III audio extracted on this machine. Private; do not commit.
+# Untouched Heroes III extracts stay on this machine.
+# The browser-ready BUTTON.wav click is committed so Pages can play it.
 /public/sounds/*.wav
+!/public/sounds/BUTTON.wav
 /local-assets/

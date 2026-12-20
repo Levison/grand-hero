@@ -4,9 +4,9 @@
 
 `C:\GOG Games\HoMM 3 Complete\Data\Heroes3.snd`
 
-That file is the GOG sound catalog (a count, then 48-byte entries: 40-byte name, offset, size), entry name `BUTTON`, offset 10918216, 1740 bytes. The payload is IMA ADPCM, 22050 Hz, mono, about 0.15 s. Browsers do not decode that WAV tag, so `public/sounds/BUTTON.wav` is the same clip decoded to 16-bit PCM. The untouched archive bytes are `local-assets/BUTTON.adpcm.wav`. Both are gitignored.
+That file is the GOG sound catalog (a count, then 48-byte entries: 40-byte name, offset, size), entry name `BUTTON`, offset 10918216, 1740 bytes. The payload is IMA ADPCM, 22050 Hz, mono, about 0.15 s. Browsers do not decode that WAV tag, so `public/sounds/BUTTON.wav` is the same clip decoded to 16-bit PCM. The untouched archive bytes are `local-assets/BUTTON.adpcm.wav`.
 
-Private / local use only. Do not invent a substitute click, and do not commit these files.
+Commit `BUTTON.wav` so GitHub Pages can play the click. Keep the archive dump and other extracts in `local-assets/`. Do not invent a substitute click.
 
 ## Spell-book page turns
 

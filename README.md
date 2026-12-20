@@ -36,7 +36,11 @@ The sheet uses four Heroes III bitmap faces: `bigfont`, `MedFont`, `smalfont`, a
 uv run --with fonttools python scripts/extract-homm-fonts.py
 ```
 
-Commit `bigfont.ttf`, `medfont.ttf`, `smalfont.ttf`, and `verd10b.ttf` with the rest of the site. GitHub Pages has to serve those files; visitors do not install them. Until the `.ttf` files are in the repo, the published sheet falls back to Times New Roman. No public webfont copy of these faces turned up to serve instead.
+`bigfont.ttf`, `medfont.ttf`, `smalfont.ttf`, and `verd10b.ttf` ship with the site. GitHub Pages serves those files; visitors do not install them. No public webfont copy of these faces turned up to serve instead.
+
+## Sounds
+
+Chrome clicks play the original `BUTTON.wav` from `public/sounds/`. The clip is decoded from this machine's `Heroes3.snd` so the browser can play it. Spell-book page turns stay silent: the SMK clips have no audio track. See [`public/sounds/README.md`](public/sounds/README.md).
 
 ## The plaid
 
