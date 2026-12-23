@@ -119,8 +119,6 @@ export const experience: Entry = {
   image: "/stats/xp.png",
   hover: view("Experience"),
   rule: `Level ${hero.level}. Next level: ${fmt(hero.nextLevel)}. Current experience: ${fmt(hero.experience)}.`,
-  story:
-    "This sheet starts him on Offense and Tactics, the ring and the watch, and spends the later levels on diplomacy, canasta, wisdom, and the ground.",
 };
 
 export const manaEntry: Numbered = {
@@ -132,7 +130,7 @@ export const manaEntry: Numbered = {
   value: mana,
   hover: view("Spell Points"),
   rule: "Spell points are required to cast spells. The maximum number of spell points is 10 times your Knowledge. It is occasionally possible to have more than your maximum spell points from special events or locations.",
-  story: "A full well. He is not a battlemage, and he does not need to be.",
+  story: "",
 };
 
 export const primary: Numbered[] = [
@@ -191,8 +189,6 @@ export const morale: Numbered = {
   hover: view(`${rankWord(moraleValue)} Morale`),
   rule: "Good morale may give your armies extra attacks in combat.",
   factors: moraleFactors,
-  story:
-    "The pot of long jokes, and two more that are only his. He looked at Noodle. Not bad for an old guy.",
 };
 
 export const luck: Numbered = {
@@ -205,8 +201,6 @@ export const luck: Numbered = {
   hover: view(`${rankWord(luckValue)} Luck`),
   rule: "Bad luck sometimes falls on your armies in combat, causing their attacks to only do half damage.",
   factors: luckFactors,
-  story:
-    "The deck is still in a miscellaneous slot, but the last joke from the pot landed wrong, and the clovers count it.",
 };
 
 export const skills: Skill[] = [
@@ -229,7 +223,7 @@ export const skills: Skill[] = [
     tone: "adventure",
     icon: "canasta",
     hover: view("Expert Canasta"),
-    rule: "When two allied stacks share a flank, each gains +2 Attack. Once each combat, the first retaliatory strike made by this army may be taken back and played again.",
+    rule: "When two allied stacks share a flank, each gains +10 Attack.",
     story:
       "The real game is the one he plays well. Two decks, a partnership, and a canasta of seven before anyone goes out. The deck itself sits in a miscellaneous slot, where the luck can work.",
   },
@@ -375,8 +369,8 @@ const greenThumb: Entry = {
   caption: "Green Thumb",
   image: "/artifacts/green-thumb.png",
   hover: view("Ring of the Green Thumb"),
-  rule: "No combat bonus. A gold vine set with green stones, worn on the right hand.",
-  story: "The rake does the beds. This sits opposite the wedding band, for the garden.",
+  rule: "A gold vine set with green stones, this ring doubles dendroid soldier and dendroid guard growth.",
+  story: "",
 };
 
 const marshmallow: Entry = {
@@ -386,15 +380,15 @@ const marshmallow: Entry = {
   caption: "Marshmallow",
   icon: "marshmallow",
   hover: view("Pendant of the Keeper of the Marshmallow Tree"),
-  rule: "No combat bonus. A marshmallow on a string, worn about the neck.",
-  story: "One marshmallow, threaded. He keeps the tree.",
+  rule: "Worn about the neck, this pendant increases speed of Grandchildren by one.",
+  story: "",
 };
 
 const boatShoes: Entry = {
   id: "boat-shoes",
   reading: "artifact",
-  title: "Brown Leather Boat Shoes",
-  caption: "Boat Shoes",
+  title: "Brown Leather Shoes",
+  caption: "Brown Leather Shoes",
   icon: "boatShoes",
   image: "/artifacts/boat-shoes.png",
   hover: view("Brown Leather Boat Shoes"),
@@ -404,21 +398,21 @@ const boatShoes: Entry = {
 const deck: Entry = {
   id: "deck",
   reading: "artifact",
-  title: "Canasta Deck",
-  caption: "Canasta Deck",
+  title: "Rigged Canasta Deck",
+  caption: "Rigged Canasta Deck",
   icon: "deck",
-  hover: view("Canasta Deck"),
-  rule: "Luck +1. Equipped in a miscellaneous slot.",
+  hover: view("Rigged Canasta Deck"),
+  rule: "Luck +1",
 };
 
 const pot: Entry = {
   id: "pot",
   reading: "artifact",
-  title: "Everflow Pot of Long Jokes",
-  caption: "Everflow Pot",
+  title: "Everflowing Pot of Long Jokes",
+  caption: "Everflowing Pot of Long Jokes",
   icon: "pot",
-  hover: view("Everflow Pot of Long Jokes"),
-  rule: "Morale +1, and the joke is still going. Equipped in a miscellaneous slot.",
+  hover: view("Everflowing Pot of Long Jokes"),
+  rule: "Morale +1, and the joke is still going.",
 };
 
 /**
@@ -429,10 +423,10 @@ const geode: Entry = {
   id: "geode",
   reading: "artifact",
   title: "Diamond Hill Geode",
-  caption: "Geode",
+  caption: "Diamond Hill Geode",
   image: "/artifacts/geode.png",
-  hover: view("Geode"),
-  rule: "Earth Magic damage +10%. Equipped in a miscellaneous slot.",
+  hover: view("Diamond Hill Geode"),
+  rule: "This powerful stone causes the hero's earth spells to inflict an additional 40% damage.",
 };
 
 /**
@@ -443,11 +437,10 @@ const relicFinder: Entry = {
   id: "relic-finder",
   reading: "artifact",
   title: "Futuristic Relic Finder",
-  caption: "Relic Finder",
+  caption: "Futuristic Relic Finder",
   image: "/artifacts/relic-finder.png",
   hover: view("Futuristic Relic Finder"),
-  rule: "No combat bonus. Carried in the backpack.",
-  story: "A coil, a shaft, and a box with numbers. It listens for what the ground still holds.",
+  rule: "Whenever a Dig action results in no grail, reveals a grail puzzle piece.",
 };
 
 export const spellbook: Entry = {
