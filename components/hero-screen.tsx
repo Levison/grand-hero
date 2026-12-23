@@ -222,6 +222,9 @@ export function HeroScreen() {
         if (target.closest(".overlay, .dialog, .book-wrap, button, a, input")) return;
         dismissOverlays();
       }}
+      onContextMenu={(event) => {
+        event.preventDefault();
+      }}
     >
       <StageViewport>
       <div className="screen">
@@ -323,24 +326,23 @@ export function HeroScreen() {
                   </span>
                 </Clickable>
                 {skills.map((skill, index) => (
-                  <div
+                  <Clickable
                     key={skill.id}
+                    entry={skill}
                     className="skill seated"
                     style={infoColumn(index % 2 === 1 ? "right" : "left", 276 + Math.floor(index / 2) * 48)}
-                    // mouseover bubbles back from the icon after the inner button's mouseleave.
-                    onMouseOver={() => preview(skill)}
-                    onMouseLeave={() => preview(null)}
+                    preview={preview}
+                    open={open}
+                    peek={setPeek}
                   >
                     <ItemIcon icon={skill.icon} image={skill.image} />
-                    <Clickable entry={skill} className="skill-hit" preview={preview} open={open} peek={setPeek}>
-                      <span className="cell-text">
-                        <span className="skill-level" data-level={skill.level}>
-                          {skill.level}
-                        </span>
-                        <span className="skill-name">{skill.caption}</span>
+                    <span className="cell-text">
+                      <span className="skill-level" data-level={skill.level}>
+                        {skill.level}
                       </span>
-                    </Clickable>
-                  </div>
+                      <span className="skill-name">{skill.caption}</span>
+                    </span>
+                  </Clickable>
                 ))}
               </div>
             </section>
@@ -518,6 +520,7 @@ export function HeroScreen() {
                   className="side-portrait"
                   src={publicPath("/portrait.png")}
                   alt=""
+                  draggable={false}
                 />
               ) : (
                 <span key={slot.id} className="side-portrait is-empty" />

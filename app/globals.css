@@ -42,6 +42,27 @@ button {
   font: inherit;
 }
 
+/* iOS treats a held <img> as a picture to save, which steals the hero-screen long-press. */
+.desk,
+.overlay {
+  -webkit-touch-callout: none;
+}
+
+.screen,
+.screen button {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+img,
+svg {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
 button:focus-visible {
   outline: 2px solid var(--gold-0);
   outline-offset: 2px;
@@ -337,6 +358,7 @@ button:focus-visible {
   box-shadow: none;
   color: var(--cream);
   text-align: left;
+  font: inherit;
 }
 
 /* Experience, spell points, specialty, and skills share one icon column. */
@@ -376,23 +398,6 @@ button:focus-visible {
 .skill.seated > svg {
   margin-right: calc(42px - var(--sq-w, 44px));
 }
-
-.skill-hit {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  margin: 0;
-  padding: 0;
-  background: transparent;
-  border: 0;
-  box-shadow: none;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
 
 .cell-text {
   min-width: 0;
