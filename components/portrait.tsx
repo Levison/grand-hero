@@ -30,7 +30,7 @@ export function Portrait({
         {src ? (
           // A dropped-in portrait.png is not a next/image source.
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={src} alt="" onError={() => setBroken(true)} />
+          <img src={src} alt="" draggable={false} onError={() => setBroken(true)} />
         ) : (
           <PortraitEmblem />
         )}

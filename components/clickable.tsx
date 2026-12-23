@@ -6,6 +6,7 @@ import { playButtonSound } from "@/lib/ui-sound";
 import type { Entry } from "@/lib/types";
 
 const LONG_PRESS_MS = 480;
+const LONG_PRESS_SLOP_PX = 12;
 
 export function Clickable({
   entry,
@@ -39,6 +40,12 @@ export function Clickable({
   const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const longPressed = useRef(false);
   const pointerId = useRef<number | null>(null);
+  const pressOrigin = useRef<{ x: number; y: number } | null>(null);
+  const suppressClickTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const suppressRelease = useRef(false);
+  const swallowClick = useRef<((event: MouseEvent) => void) | null>(null);
+  const pressMove = useRef<((event: globalThis.PointerEvent) => void) | null>(null);
+  const pressEnd = useRef<((event: globalThis.PointerEvent) => void) | null>(null);
   // Set while this button is the source of the bar text (mouse over it, or keyboard focus).
   const showing = useRef(false);
   const latest = useRef({ entry, preview });
@@ -56,6 +63,20 @@ export function Clickable({
   useEffect(
     () => () => {
       if (showing.current) latest.current.preview(null);
+      if (pressMove.current) window.removeEventListener("pointermove", pressMove.current);
+      if (pressEnd.current) {
+        window.removeEventListener("pointerup", pressEnd.current);
+        window.removeEventListener("pointercancel", pressEnd.current);
+      }
+      if (longPressTimer.current) {
+        clearTimeout(longPressTimer.current);
+        longPressTimer.current = null;
+      }
+      if (suppressClickTimer.current) {
+        clearTimeout(suppressClickTimer.current);
+        suppressClickTimer.current = null;
+      }
+      if (swallowClick.current) window.removeEventListener("click", swallowClick.current, true);
     },
     [],
   );
@@ -78,13 +99,84 @@ export function Clickable({
     }
   }
 
+  function clearSuppressClick() {
+    if (suppressClickTimer.current) {
+      clearTimeout(suppressClickTimer.current);
+      suppressClickTimer.current = null;
+    }
+    if (swallowClick.current) {
+      window.removeEventListener("click", swallowClick.current, true);
+      swallowClick.current = null;
+    }
+  }
+
+  function armClickSwallow() {
+    clearSuppressClick();
+    const swallow = (event: MouseEvent) => {
+      event.preventDefault();
+      event.stopPropagation();
+      clearSuppressClick();
+    };
+    swallowClick.current = swallow;
+    window.addEventListener("click", swallow, true);
+    suppressClickTimer.current = setTimeout(() => {
+      clearSuppressClick();
+    }, 400);
+  }
+
+  function finishPress(id: number) {
+    if (pointerId.current !== null && id !== pointerId.current) return;
+    stopPressTracking();
+    clearLongPress();
+    pointerId.current = null;
+    pressOrigin.current = null;
+    if (suppressRelease.current) {
+      suppressRelease.current = false;
+      armClickSwallow();
+    }
+  }
+
+  function startPressTracking() {
+    stopPressTracking();
+    const move = (event: globalThis.PointerEvent) => {
+      if (pointerId.current !== null && event.pointerId !== pointerId.current) return;
+      if (!pressOrigin.current) return;
+      const dx = event.clientX - pressOrigin.current.x;
+      const dy = event.clientY - pressOrigin.current.y;
+      if (Math.hypot(dx, dy) > LONG_PRESS_SLOP_PX) clearLongPress();
+    };
+    const end = (event: globalThis.PointerEvent) => {
+      finishPress(event.pointerId);
+    };
+    pressMove.current = move;
+    pressEnd.current = end;
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", end);
+    window.addEventListener("pointercancel", end);
+  }
+
+  function stopPressTracking() {
+    if (pressMove.current) {
+      window.removeEventListener("pointermove", pressMove.current);
+      pressMove.current = null;
+    }
+    if (pressEnd.current) {
+      window.removeEventListener("pointerup", pressEnd.current);
+      window.removeEventListener("pointercancel", pressEnd.current);
+      pressEnd.current = null;
+    }
+  }
+
   function startLongPress() {
     if (noPopup) return;
     clearLongPress();
     longPressed.current = false;
+    suppressRelease.current = false;
     longPressTimer.current = setTimeout(() => {
       longPressed.current = true;
       if (chromeSound) playButtonSound();
+      // The dialog opens under the finger; the release click must not land on it and dismiss it.
+      suppressRelease.current = true;
       open(entry);
     }, LONG_PRESS_MS);
   }
@@ -104,13 +196,19 @@ export function Clickable({
     }
     if (event.pointerType === "mouse" && event.button !== 0) return;
     pointerId.current = event.pointerId;
+    pressOrigin.current = { x: event.clientX, y: event.clientY };
+    startPressTracking();
     startLongPress();
   }
 
   function onPointerUp(event: PointerEvent<HTMLButtonElement>) {
-    if (pointerId.current !== null && event.pointerId !== pointerId.current) return;
-    clearLongPress();
-    pointerId.current = null;
+    finishPress(event.pointerId);
+  }
+
+  function onPointerLeave(event: PointerEvent<HTMLButtonElement>) {
+    // Touch pointers leave as soon as the stage captures them; that is not a cancelled hold.
+    if (event.pointerType !== "mouse") return;
+    finishPress(event.pointerId);
   }
 
   function onClick() {
@@ -160,7 +258,7 @@ export function Clickable({
       onPointerDown={onPointerDown}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
-      onPointerLeave={onPointerUp}
+      onPointerLeave={onPointerLeave}
       onClick={onClick}
       onContextMenu={(event) => {
         event.preventDefault();
