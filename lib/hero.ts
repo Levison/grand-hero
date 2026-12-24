@@ -109,7 +109,7 @@ export const specialty: Entry = {
   icon: "specialty",
   image: "/specialty/disguise.png",
   hover: "View Special Ability Info",
-  rule: "Makes all units in your army look like your most powerful unit to enemies trying to view your hero. Numbers in each group appear as zero.",
+  rule: "Allows the hero to appear as though his leg is missing.",
 };
 
 export const experience: Entry = {
