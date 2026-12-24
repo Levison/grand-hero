@@ -351,10 +351,10 @@ const sash: Entry = {
 const band: Entry = {
   id: "band",
   reading: "artifact",
-  title: "Wedding Band",
-  caption: "Wedding Band",
+  title: "The Solemn Vow of Grammy Good Witch",
+  caption: "The Solemn Vow of Grammy Good Witch",
   icon: "band",
-  hover: view("Wedding Band"),
+  hover: view("The Solemn Vow of Grammy Good Witch"),
   rule: "Defense +1.",
 };
 
