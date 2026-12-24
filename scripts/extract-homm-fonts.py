@@ -37,14 +37,14 @@ FONTS = (
 )
 
 SAMPLES = (
-    "Bupah",
+    "Nessie",
     "Knowledge",
     "Attack",
     "Earth Magic",
     "Disguise",
     "29,200",
     "80/80",
-    "Level 14 Knight",
+    "Level 14 Bupah",
     "20",
 )
 

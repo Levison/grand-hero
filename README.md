@@ -1,10 +1,10 @@
-# Bupah
+# Nessie
 
 A hero screen in the manner of Heroes of Might and Magic III. Hover any skill, stat, spell, or possession and the bar at the bottom names the action, such as "View Advanced Tactics Info"; with nothing under the cursor the bar is empty. Hold right-click on any non-empty target to peek at its longer account while held. Left-click opens persistent details on stats, skills, and equipped gear, opens the biography from the portrait, the spell book, the (empty) quest log from the scroll, and the whole backpack from the chest, scrolls the backpack row, toggles tight/loose formation, or selects a troop stack (click again to inspect); empty slots ignore clicks. As in the game, the backpack window has no close button: click outside it.
 
 The box layout matches the reference screenshot in [`public/reference/homm3-hero-screen.jpg`](public/reference/homm3-hero-screen.jpg): **65** recessed boxes in the same places. See [`public/reference/BOXES.md`](public/reference/BOXES.md).
 
-His name is **Bupah**. The class line reads knight /kə-nĭg′ĭt/. He was a seaman in the navy. That is the work, not the class on this sheet.
+The hero's name is **Nessie**. The class line reads Bupah. He was a seaman in the navy. That is the work, not the class on this sheet.
 
 ## What he carries
 

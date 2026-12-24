@@ -303,7 +303,7 @@ export function HeroScreen() {
                   <ItemIcon icon={experience.icon} image={experience.image} />
                   <span className="cell-text">
                     <span className="cell-kicker">Experience</span>
-                    <span className="cell-value">{fmt(hero.experience)}</span>
+                    <span className="cell-value is-plain">{fmt(hero.experience)}</span>
                     <span className="meter" style={{ ["--p" as string]: progress }}>
                       <span />
                     </span>
@@ -320,7 +320,7 @@ export function HeroScreen() {
                   <ItemIcon icon={manaEntry.icon} image={manaEntry.image} />
                   <span className="cell-text">
                     <span className="cell-kicker">Spell Points</span>
-                    <span className="cell-value">
+                    <span className="cell-value is-plain">
                       {manaEntry.value}/{manaEntry.value}
                     </span>
                   </span>

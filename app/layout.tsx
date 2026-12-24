@@ -10,7 +10,7 @@ const body = Source_Serif_4({
 });
 
 export const metadata: Metadata = {
-  title: "Bupah",
+  title: "Nessie",
   description:
     "A hero screen in the manner of Heroes of Might and Magic III, for a seaman and a father of three.",
 };
