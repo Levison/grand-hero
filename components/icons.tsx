@@ -652,29 +652,6 @@ function SeamenIcon(props: IconProps) {
   );
 }
 
-function LookoutsIcon(props: IconProps) {
-  return (
-    <Plate tone="magic" shape="square" {...props}>
-      <Bust
-        mark={
-          <g stroke="#1b3f66" strokeWidth="1.6" fill="none">
-            <circle cx="40" cy="30" r="4" />
-            <path d="M36 33 L30 40" />
-          </g>
-        }
-      />
-    </Plate>
-  );
-}
-
-function DeckhandsIcon(props: IconProps) {
-  return (
-    <Plate tone="magic" shape="square" {...props}>
-      <Bust mark={<circle cx="32" cy="44" r="4" fill="none" stroke="#1b3f66" strokeWidth="1.5" />} />
-    </Plate>
-  );
-}
-
 function GrandElvesIcon(props: IconProps) {
   return (
     <Plate tone="earth" shape="square" {...props}>
@@ -877,8 +854,6 @@ const icons = {
   catapult: CatapultIcon,
   tent: TentIcon,
   seamen: SeamenIcon,
-  lookouts: LookoutsIcon,
-  deckhands: DeckhandsIcon,
   grandElves: GrandElvesIcon,
   shieldSpell: ShieldSpellIcon,
   slow: SlowIcon,

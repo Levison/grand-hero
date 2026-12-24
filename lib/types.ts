@@ -33,8 +33,6 @@ export type IconName =
   | "catapult"
   | "tent"
   | "seamen"
-  | "lookouts"
-  | "deckhands"
   | "grandElves"
   | "shieldSpell"
   | "slow"
