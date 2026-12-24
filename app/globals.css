@@ -433,6 +433,12 @@ button:focus-visible {
   -webkit-font-smoothing: none;
 }
 
+/* Experience and spell points use the same small face as skill names. */
+.cell-value.is-plain {
+  font-family: var(--font-small);
+  font-size: 16px;
+}
+
 .skill-name {
   color: var(--cream);
   white-space: nowrap;

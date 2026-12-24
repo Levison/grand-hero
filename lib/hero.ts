@@ -9,7 +9,7 @@ import type {
 } from "@/lib/types";
 
 /**
- * Bupah. The class line is the word knight with the pronunciation he uses.
+ * Nessie. The class line is Bupah.
  * He was a seaman in the navy. That is the work, not the class on this sheet.
  *
  * Experience is 29,200 (80 × 365 days). On the Heroes III table that is
@@ -21,8 +21,8 @@ import type {
  * Power 4, Knowledge 7 before gear), not recomputed for level 14.
  */
 export const hero = {
-  name: "Bupah",
-  heroClass: "Knight /kə-nĭg′ĭt/",
+  name: "Nessie",
+  heroClass: "Bupah",
   level: 14,
   experience: 29200,
   experienceFloor: 28784,
@@ -92,8 +92,8 @@ function view(name: string) {
   return `View ${name} Info`;
 }
 
-/** The class as the game prints it in "%s the %s"; heroClass carries the pronunciation. */
-const gameClass = "Knight";
+/** The class as the game prints it in "%s the %s". */
+const gameClass = "Bupah";
 const heroTitle = `${hero.name} the ${gameClass}`;
 
 function rankWord(value: number) {
